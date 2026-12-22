@@ -13,7 +13,7 @@ Keep in mind this is NOT the same code as Reflex NextGen
 Early dev. Version `0.0.1-beta`. Expect things to be missing or broken.
 
 
-##Bulding
+## Bulding
 ```powershell
 .\gradlew.bat generateJavaScript
 .\gradlew.bat makeOfflineDownload
