@@ -11,7 +11,7 @@ Built on [EaglercraftX](https://github.com/lax1dude/eaglercraft-1.8) by lax1dude
 Early dev. Version `0.0.1-beta`. Expect things to be missing or broken.
 
 
-##Bulding"
+##Bulding
 ```powershell
 .\gradlew.bat generateJavaScript
 .\gradlew.bat makeOfflineDownload
