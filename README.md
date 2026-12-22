@@ -14,10 +14,7 @@ Early dev. Version `0.0.1-beta`. Expect things to be missing or broken.
 
 
 ## Bulding
-```powershell
-.\gradlew.bat generateJavaScript
-.\gradlew.bat makeOfflineDownload
-```
+.\gradlew.bat :target_teavm_javascript:makeMainOfflineDownload
 
 The offline HTML file ends up in `javascript/` and runs in any modernish browser.
 
