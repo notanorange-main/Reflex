@@ -200,6 +200,7 @@ import net.minecraft.world.WorldProviderHell;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.storage.ISaveFormat;
 import net.optifine.Config;
+import reflex.client.Reflex;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -562,6 +563,9 @@ public class Minecraft implements IThreadListener {
 			;
 		while (Touch.next())
 			;
+
+		//Minecraft.startGame() hook, runs after the game has finished loading everything
+		Reflex.INSTANCE.init();
 	}
 
 	private void registerMetadataSerializers() {
