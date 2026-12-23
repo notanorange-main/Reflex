@@ -5,6 +5,9 @@
 
 package reflex.client;
 
+import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
+import net.minecraft.client.Minecraft;
+import reflex.client.feature.gui.clickgui.ClickGui;
 import reflex.client.feature.hud.Hud;
 import reflex.client.feature.module.ModuleManager;
 
@@ -42,5 +45,15 @@ public class Reflex {
     // Called in GuiIngame.renderGameOverlay() to draw stuff on screen
     public void renderHud() {
         hud.render();
+    }
+
+    // Called in Minecraft.runTick() when a key gets pressed
+    public void onKey(int key) {
+        Minecraft mc = Minecraft.getMinecraft();
+
+        //Only opens if you aren't already in some other menu
+        if (key == KeyboardConstants.KEY_RSHIFT && mc.currentScreen == null) {
+            mc.displayGuiScreen(new ClickGui(moduleManager));
+        }
     }
 }

@@ -204,12 +204,12 @@ import reflex.client.Reflex;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
- * 
+ *
  * Minecraft 1.8.8 bytecode is (c) 2015 Mojang AB. "Do not distribute!"
  * Mod Coder Pack v9.18 deobfuscation configs are (c) Copyright by the MCP Team
- * 
+ *
  * EaglercraftX 1.8 patch files (c) 2022-2025 lax1dude, ayunami2000. All Rights Reserved.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
@@ -220,7 +220,7 @@ import reflex.client.Reflex;
  * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
  * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
- * 
+ *
  */
 public class Minecraft implements IThreadListener {
 	private static final Logger logger = LogManager.getLogger();
@@ -718,7 +718,7 @@ public class Minecraft implements IThreadListener {
 	}
 
 	public void func_181536_a(int parInt1, int parInt2, int parInt3, int parInt4, int parInt5, int parInt6, int parInt7,
-			int parInt8, int parInt9, int parInt10) {
+							  int parInt8, int parInt9, int parInt10) {
 		float f = 0.00390625F;
 		float f1 = 0.00390625F;
 		WorldRenderer worldrenderer = Tessellator.getInstance().getWorldRenderer();
@@ -914,7 +914,7 @@ public class Minecraft implements IThreadListener {
 									.getValueMax() ? "inf" : Integer.valueOf(this.gameSettings.limitFramerate),
 							this.gameSettings.enableVsync ? " vsync" : "",
 							this.gameSettings.fancyGraphics ? "" : " fast", this.gameSettings.clouds == 0 ? ""
-									: (this.gameSettings.clouds == 1 ? " fast-clouds" : " fancy-clouds") });
+							: (this.gameSettings.clouds == 1 ? " fast-clouds" : " fancy-clouds") });
 			RenderChunk.renderChunksUpdated = 0;
 			this.debugUpdateTime += 1000L;
 			this.fpsCounter = 0;
@@ -1056,20 +1056,20 @@ public class Minecraft implements IThreadListener {
 
 			} else {
 				switch (this.objectMouseOver.typeOfHit) {
-				case ENTITY:
-					this.playerController.attackEntity(this.thePlayer, this.objectMouseOver.entityHit);
-					break;
-				case BLOCK:
-					BlockPos blockpos = this.objectMouseOver.getBlockPos();
-					if (this.theWorld.getBlockState(blockpos).getBlock().getMaterial() != Material.air) {
-						this.playerController.clickBlock(blockpos, this.objectMouseOver.sideHit);
+					case ENTITY:
+						this.playerController.attackEntity(this.thePlayer, this.objectMouseOver.entityHit);
 						break;
-					}
-				case MISS:
-				default:
-					if (this.playerController.isNotCreative()) {
-						this.leftClickCounter = 10;
-					}
+					case BLOCK:
+						BlockPos blockpos = this.objectMouseOver.getBlockPos();
+						if (this.theWorld.getBlockState(blockpos).getBlock().getMaterial() != Material.air) {
+							this.playerController.clickBlock(blockpos, this.objectMouseOver.sideHit);
+							break;
+						}
+					case MISS:
+					default:
+						if (this.playerController.isNotCreative()) {
+							this.leftClickCounter = 10;
+						}
 				}
 
 			}
@@ -1088,35 +1088,35 @@ public class Minecraft implements IThreadListener {
 				logger.warn("Null returned as \'hitResult\', this shouldn\'t happen!");
 			} else {
 				switch (this.objectMouseOver.typeOfHit) {
-				case ENTITY:
-					if (this.playerController.func_178894_a(this.thePlayer, this.objectMouseOver.entityHit,
-							this.objectMouseOver)) {
-						flag = false;
-					} else if (this.playerController.interactWithEntitySendPacket(this.thePlayer,
-							this.objectMouseOver.entityHit)) {
-						flag = false;
-					}
-					break;
-				case BLOCK:
-					BlockPos blockpos = this.objectMouseOver.getBlockPos();
-					if (this.theWorld.getBlockState(blockpos).getBlock().getMaterial() != Material.air) {
-						int i = itemstack != null ? itemstack.stackSize : 0;
-						if (this.playerController.onPlayerRightClick(this.thePlayer, this.theWorld, itemstack, blockpos,
-								this.objectMouseOver.sideHit, this.objectMouseOver.hitVec)) {
+					case ENTITY:
+						if (this.playerController.func_178894_a(this.thePlayer, this.objectMouseOver.entityHit,
+								this.objectMouseOver)) {
 							flag = false;
-							this.thePlayer.swingItem();
+						} else if (this.playerController.interactWithEntitySendPacket(this.thePlayer,
+								this.objectMouseOver.entityHit)) {
+							flag = false;
 						}
+						break;
+					case BLOCK:
+						BlockPos blockpos = this.objectMouseOver.getBlockPos();
+						if (this.theWorld.getBlockState(blockpos).getBlock().getMaterial() != Material.air) {
+							int i = itemstack != null ? itemstack.stackSize : 0;
+							if (this.playerController.onPlayerRightClick(this.thePlayer, this.theWorld, itemstack, blockpos,
+									this.objectMouseOver.sideHit, this.objectMouseOver.hitVec)) {
+								flag = false;
+								this.thePlayer.swingItem();
+							}
 
-						if (itemstack == null) {
-							return;
-						}
+							if (itemstack == null) {
+								return;
+							}
 
-						if (itemstack.stackSize == 0) {
-							this.thePlayer.inventory.mainInventory[this.thePlayer.inventory.currentItem] = null;
-						} else if (itemstack.stackSize != i || this.playerController.isInCreativeMode()) {
-							this.entityRenderer.itemRenderer.resetEquippedProgress();
+							if (itemstack.stackSize == 0) {
+								this.thePlayer.inventory.mainInventory[this.thePlayer.inventory.currentItem] = null;
+							} else if (itemstack.stackSize != i || this.playerController.isInCreativeMode()) {
+								this.entityRenderer.itemRenderer.resetEquippedProgress();
+							}
 						}
-					}
 				}
 			}
 
@@ -1322,22 +1322,22 @@ public class Minecraft implements IThreadListener {
 							int x = Touch.getEventTouchX(i);
 							int y = Touch.getEventTouchY(i);
 							switch (Touch.getEventType()) {
-							case TOUCHSTART:
-								if (TouchControls.handleTouchBegin(uid, x, y)) {
-									break;
-								}
-								touch = true;
-								handlePlaceTouchStart();
-								break;
-							case TOUCHEND:
-								if (TouchControls.handleTouchEnd(uid, x, y)) {
+								case TOUCHSTART:
+									if (TouchControls.handleTouchBegin(uid, x, y)) {
+										break;
+									}
 									touch = true;
+									handlePlaceTouchStart();
 									break;
-								}
-								handlePlaceTouchEnd();
-								break;
-							default:
-								break;
+								case TOUCHEND:
+									if (TouchControls.handleTouchEnd(uid, x, y)) {
+										touch = true;
+										break;
+									}
+									handlePlaceTouchEnd();
+									break;
+								default:
+									break;
 							}
 						}
 						TouchControls.handleInput();
@@ -1446,6 +1446,10 @@ public class Minecraft implements IThreadListener {
 					if (this.currentScreen != null) {
 						this.currentScreen.handleKeyboardInput();
 					} else {
+
+						//key hook, oopens the menu on rshift
+						Reflex.INSTANCE.onKey(k);
+
 						if (k == 1 || (k > -1 && k == this.gameSettings.keyBindClose.getKeyCode())) {
 							this.displayInGameMenu();
 						}
@@ -1723,9 +1727,9 @@ public class Minecraft implements IThreadListener {
 						ingameGUI.getChatGUI()
 								.printChatMessage((new ChatComponentText(pfx + " " + EnumChatFormatting.GREEN
 										+ EnumChatFormatting.UNDERLINE + "https://lax1dude.net/eaglerxserver"))
-												.setChatStyle((new ChatStyle())
-														.setChatClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL,
-																"https://lax1dude.net/eaglerxserver"))));
+										.setChatStyle((new ChatStyle())
+												.setChatClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL,
+														"https://lax1dude.net/eaglerxserver"))));
 						ingameGUI.getChatGUI().printChatMessage(
 								new ChatComponentText(pfx + " ---------------------------------------"));
 					}
@@ -1856,9 +1860,9 @@ public class Minecraft implements IThreadListener {
 				new GuiScreenSingleplayerConnecting(new GuiMainMenu(), "Connecting to " + folderName),
 				"singleplayer.busy.startingIntegratedServer", "singleplayer.failed.startingIntegratedServer",
 				() -> SingleplayerServerController.isWorldReady(), (t, u) -> {
-					Minecraft.this.displayGuiScreen(GuiScreenIntegratedServerBusy.createException(new GuiMainMenu(),
-							((GuiScreenIntegratedServerBusy) t).failMessage, u));
-				}));
+			Minecraft.this.displayGuiScreen(GuiScreenIntegratedServerBusy.createException(new GuiMainMenu(),
+					((GuiScreenIntegratedServerBusy) t).failMessage, u));
+		}));
 	}
 
 	/**+
@@ -2046,23 +2050,23 @@ public class Minecraft implements IThreadListener {
 				} else if (this.objectMouseOver.entityHit instanceof EntityMinecart) {
 					EntityMinecart entityminecart = (EntityMinecart) this.objectMouseOver.entityHit;
 					switch (entityminecart.getMinecartType()) {
-					case FURNACE:
-						object = Items.furnace_minecart;
-						break;
-					case CHEST:
-						object = Items.chest_minecart;
-						break;
-					case TNT:
-						object = Items.tnt_minecart;
-						break;
-					case HOPPER:
-						object = Items.hopper_minecart;
-						break;
-					case COMMAND_BLOCK:
-						object = Items.command_block_minecart;
-						break;
-					default:
-						object = Items.minecart;
+						case FURNACE:
+							object = Items.furnace_minecart;
+							break;
+						case CHEST:
+							object = Items.chest_minecart;
+							break;
+						case TNT:
+							object = Items.tnt_minecart;
+							break;
+						case HOPPER:
+							object = Items.hopper_minecart;
+							break;
+						case COMMAND_BLOCK:
+							object = Items.command_block_minecart;
+							break;
+						default:
+							object = Items.minecart;
 					}
 				} else if (this.objectMouseOver.entityHit instanceof EntityBoat) {
 					object = Items.boat;
@@ -2347,11 +2351,11 @@ public class Minecraft implements IThreadListener {
 		return this.thePlayer != null ? (this.thePlayer.worldObj.provider instanceof WorldProviderHell
 				? MusicTicker.MusicType.NETHER
 				: (this.thePlayer.worldObj.provider instanceof WorldProviderEnd
-						? (BossStatus.bossName != null && BossStatus.statusBarTime > 0 ? MusicTicker.MusicType.END_BOSS
-								: MusicTicker.MusicType.END)
-						: (this.thePlayer.capabilities.isCreativeMode && this.thePlayer.capabilities.allowFlying
-								? MusicTicker.MusicType.CREATIVE
-								: MusicTicker.MusicType.GAME)))
+				? (BossStatus.bossName != null && BossStatus.statusBarTime > 0 ? MusicTicker.MusicType.END_BOSS
+				: MusicTicker.MusicType.END)
+				: (this.thePlayer.capabilities.isCreativeMode && this.thePlayer.capabilities.allowFlying
+				? MusicTicker.MusicType.CREATIVE
+				: MusicTicker.MusicType.GAME)))
 				: MusicTicker.MusicType.MENU;
 	}
 
