@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import reflex.client.feature.module.Module;
 
 /**
- * Shows your fpss
+ * Shows your FPS in the top left corner
  */
 public class FpsModule extends Module {
     public FpsModule() {
@@ -22,12 +22,7 @@ public class FpsModule extends Module {
     public void draw() {
         Minecraft mc = Minecraft.getMinecraft();
 
-        // Dont draw when it's off or when the F3 screen is on
-        if (!enabled || mc.gameSettings.showDebugInfo) {
-            return;
-        }
-
-        // 2 2 is the spot on screen and 0xFFFFFF is white <3
+        // 2 2 is the spot on screen and 0xFFFFFF is white
         mc.fontRendererObj.drawStringWithShadow("FPS: " + Minecraft.getDebugFPS(), 2, 2, 0xFFFFFF);
     }
 }

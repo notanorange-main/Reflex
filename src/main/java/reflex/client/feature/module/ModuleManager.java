@@ -5,6 +5,8 @@
 
 package reflex.client.feature.module;
 
+import reflex.client.feature.module.impl.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +17,11 @@ import java.util.List;
 public class ModuleManager {
     // All the modules
     public final List<Module> modules = new ArrayList<Module>();
+
+    // lets other places load mods
+    public void loadMods() {
+        register(new FpsModule());
+    }
 
     // adds a module to the list
     public void register(Module module) {

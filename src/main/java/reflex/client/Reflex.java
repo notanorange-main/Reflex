@@ -5,8 +5,8 @@
 
 package reflex.client;
 
+import reflex.client.feature.hud.Hud;
 import reflex.client.feature.module.ModuleManager;
-import reflex.client.feature.module.impl.FpsModule;
 
 /**
  * The main file for starting and managing all systems
@@ -20,14 +20,9 @@ public class Reflex {
     // The instance for Reflex, the game reaches Reflex through this,
     // so nothing else ever needs to create an object
     public static final Reflex INSTANCE = new Reflex();
-    /**
-     * This is temp to test if a module
-     * will load; ima remove this later
-     */
-    private ModuleManager moduleManager;
 
-    // Kept here too so renderHud() can draw it
-    private FpsModule fps;
+    private ModuleManager moduleManager;
+    private Hud hud;
 
     // Private so a second copy can't be built by accident
     private Reflex() {
@@ -35,20 +30,17 @@ public class Reflex {
 
     // Called in Minecraft.startGame() after the game finishes loading
     public void init() {
-        /**
-         * This is temp
-         */
         moduleManager = new ModuleManager();
+        moduleManager.loadMods();
 
-        fps = new FpsModule();
-        moduleManager.register(fps);
+        hud = new Hud(moduleManager);
 
         // Console log saying the Name, Edition, and Client version
         System.out.println(CLIENT_NAME + " " + EDITION + " " + CLIENT_VERSION + " started");
     }
 
-    // Called in GuiIngame.renderGameOverlay() to draw stuff on screen, STILL TEMP
+    // Called in GuiIngame.renderGameOverlay() to draw stuff on screen
     public void renderHud() {
-        fps.draw();
+        hud.render();
     }
 }

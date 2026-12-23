@@ -5,6 +5,10 @@
 
 package reflex.client.feature.module;
 
+/**
+ * One thing in Reflex that can be turned on or off,
+ * like an FPS counter
+ */
 public class Module {
     // What the module is called
     public final String name;
@@ -20,5 +24,8 @@ public class Module {
     // Flips it on or off
     public void toggle() {
         enabled = !enabled;
+    }
+
+    public void draw() {
     }
 }
