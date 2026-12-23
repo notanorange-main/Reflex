@@ -7,6 +7,7 @@ package reflex.client.feature.gui.clickgui;
 
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
+import reflex.client.feature.gui.hudeditor.HudEditor;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
 
@@ -14,6 +15,9 @@ import reflex.client.feature.module.ModuleManager;
  * The menu for turning modules on and off
  */
 public class ClickGui extends GuiScreen {
+    //modules never to <0 or was it 1 uhh should collide w this tho
+    private static final int EDIT_HUD_ID = -1;
+
     private final ModuleManager moduleManager;
 
     public ClickGui(ModuleManager moduleManager) {
@@ -29,10 +33,19 @@ public class ClickGui extends GuiScreen {
 
             buttonList.add(new GuiButton(i, width / 2 - 100, 40 + i * 24, 200, 20, label(module)));
         }
+
+        //goes under the last module, opens the hud editorr
+        int editY = 48 + moduleManager.modules.size() * 24;
+        buttonList.add(new GuiButton(EDIT_HUD_ID, width / 2 - 100, editY, 200, 20, "Edit HUD"));
     }
 
     // Runs when a button gets clicked
     protected void actionPerformed(GuiButton button) {
+        if (button.id == EDIT_HUD_ID) {
+            mc.displayGuiScreen(new HudEditor(moduleManager));
+            return;
+        }
+
         Module module = moduleManager.modules.get(button.id);
         module.toggle();
 
