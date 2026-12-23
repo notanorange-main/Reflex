@@ -14,3 +14,6 @@ bin
 /desktopRuntime/filesystem/*
 /desktopRuntime/downloads/*
 /desktopRuntime/screenshots/*
+
+.idea/
+*.temp

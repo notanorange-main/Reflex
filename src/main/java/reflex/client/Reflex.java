@@ -10,7 +10,6 @@ package reflex.client;
  * and all lifecycle events in Reflex
  */
 public class Reflex {
-    //Change the Strings below if you want to skid this <3
     public static final String CLIENT_NAME = "Reflex";
     public static final String EDITION = "Public";
     public static final String CLIENT_VERSION = "0.0.1-beta";
@@ -23,7 +22,7 @@ public class Reflex {
     private Reflex() {
     }
 
-    // Called in from Minecraft.startGame() after the game finishes loading
+    // Called in Minecraft.startGame() after the game finishes loading
     public void init() {
         // Console log saying the Name, Edition, and Client version
         System.out.println(CLIENT_NAME + " " + EDITION + " " + CLIENT_VERSION + " started");
