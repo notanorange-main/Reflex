@@ -5,6 +5,9 @@
 
 package reflex.client.feature.module;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * One thing in Reflex that can be turned on or off,
  * like an FPS counter
@@ -20,9 +23,18 @@ public class Module {
     public int x;
     public int y;
 
+    // stuffs you can change about it
+    public final List<Setting> settings = new ArrayList<Setting>();
+
     // Give it a name when you make it, ex. new Module("Monk")
     public Module(String name) {
         this.name = name;
+    }
+
+    // mdos call this to add their settings
+    protected Setting addSetting(Setting setting) {
+        settings.add(setting);
+        return setting;
     }
 
     // Flips it on or off
@@ -33,7 +45,7 @@ public class Module {
     public void draw() {
     }
 
-    // How big it is on screen and uh zero means theres nth there
+    // How big it is on screen, 0 means theres nothing to drag
     public int getWidth() {
         return 0;
     }

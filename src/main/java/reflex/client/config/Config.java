@@ -1,0 +1,85 @@
+/*
+ * Copyright © 2026 Reflex Team. Licensed under the MIT License.
+ * See the LICENSE file in the project root for details.
+ */
+
+package reflex.client.config;
+
+import java.nio.charset.StandardCharsets;
+
+import net.lax1dude.eaglercraft.v1_8.EagRuntime;
+import reflex.client.feature.module.Module;
+import reflex.client.feature.module.ModuleManager;
+import reflex.client.feature.module.Setting;
+
+/**
+ * Saves and loads everything
+ */
+public class Config {
+    private static final String KEY = "reflex_config";
+
+    public static void save(ModuleManager moduleManager) {
+        StringBuilder out = new StringBuilder();
+
+        for (Module module : moduleManager.modules) {
+            line(out, module, "enabled", String.valueOf(module.enabled));
+            line(out, module, "x", String.valueOf(module.x));
+            line(out, module, "y", String.valueOf(module.y));
+
+            for (Setting setting : module.settings) {
+                line(out, module, setting.name, setting.get());
+            }
+        }
+
+        EagRuntime.setStorage(KEY, out.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    public static void load(ModuleManager moduleManager) {
+        byte[] data = EagRuntime.getStorage(KEY);
+
+        // Nothing saved yet, keep the defaults
+        if (data == null) {
+            return;
+        }
+
+        for (String entry : new String(data, StandardCharsets.UTF_8).split("\n")) {
+            int dot = entry.indexOf('.');
+            int equals = entry.indexOf('=');
+
+            // skip anything that looks broken
+            if (dot < 0 || equals < dot) {
+                continue;
+            }
+
+            String moduleName = entry.substring(0, dot);
+            String key = entry.substring(dot + 1, equals);
+            String value = entry.substring(equals + 1);
+
+            for (Module module : moduleManager.modules) {
+                if (module.name.equals(moduleName)) {
+                    apply(module, key, value);
+                }
+            }
+        }
+    }
+
+    private static void line(StringBuilder out, Module module, String key, String value) {
+        out.append(module.name).append('.').append(key).append('=').append(value).append('\n');
+    }
+
+    private static void apply(Module module, String key, String value) {
+        if (key.equals("enabled")) {
+            module.enabled = Boolean.parseBoolean(value);
+        } else if (key.equals("x")) {
+            module.x = Integer.parseInt(value);
+        } else if (key.equals("y")) {
+            module.y = Integer.parseInt(value);
+        } else {
+            for (Setting setting : module.settings) {
+                if (setting.name.equals(key)) {
+                    setting.set(value);
+                }
+            }
+        }
+    }
+}

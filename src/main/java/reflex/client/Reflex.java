@@ -7,6 +7,7 @@ package reflex.client;
 
 import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
 import net.minecraft.client.Minecraft;
+import reflex.client.config.Config;
 import reflex.client.feature.gui.clickgui.ClickGui;
 import reflex.client.feature.hud.Hud;
 import reflex.client.feature.module.ModuleManager;
@@ -35,6 +36,9 @@ public class Reflex {
     public void init() {
         moduleManager = new ModuleManager();
         moduleManager.loadMods();
+
+        // Has to be after loadMods so there are mods to load into
+        Config.load(moduleManager);
 
         hud = new Hud(moduleManager);
 
