@@ -91,6 +91,7 @@ import net.minecraft.util.Vec3i;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.optifine.Config;
+import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChat;
 import reflex.client.feature.module.impl.tab.TabSlide;
 
@@ -1342,6 +1343,8 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		if (entity.posY + (double) entity.getEyeHeight() >= 128.0D) {
 			this.renderCloudsCheck(renderglobal, partialTicks, pass);
 		}
+  		//motion blur hooks
+		MotionBlurModule.blur();
 
 		if (this.renderHand) {
 			GlStateManager.clear(GL_DEPTH_BUFFER_BIT);

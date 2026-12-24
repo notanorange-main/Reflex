@@ -6,6 +6,7 @@
 package reflex.client.feature.module;
 
 import reflex.client.feature.module.impl.*;
+import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChatModule;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
 
@@ -25,6 +26,7 @@ public class ModuleManager {
         register(new FpsModule());
         register(new TabSlideModule());
         register(new SmoothChatModule());
+        register(new MotionBlurModule());
     }
 
     // adds a module to the list
