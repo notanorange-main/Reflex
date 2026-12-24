@@ -17,6 +17,9 @@ public class Fade {
         alpha = amount;
     }
 
+    public static double get() {
+        return alpha;
+    }
     public static int color(int color) {
         return Colors.fade(color, alpha);
     }
