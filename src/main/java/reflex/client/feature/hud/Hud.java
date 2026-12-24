@@ -6,6 +6,8 @@
 package reflex.client.feature.hud;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
+import reflex.client.feature.gui.hudeditor.HudEditor;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
 
@@ -21,6 +23,10 @@ public class Hud {
     }
 
     public void render() {
+        GuiScreen screen = Minecraft.getMinecraft().currentScreen;
+        if (screen instanceof HudEditor && ((HudEditor) screen).isOpen()) {
+            return;
+        }
         // Go threw every module and draw the ones that are on
         for (Module module : moduleManager.modules) {
             if (module.enabled) {

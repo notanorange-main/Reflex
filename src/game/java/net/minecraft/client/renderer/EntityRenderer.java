@@ -93,6 +93,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.optifine.Config;
 import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChat;
+import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlide;
 
 /**+
@@ -490,7 +491,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 	 */
 	private void orientCamera(float partialTicks) {
 		Entity entity = this.mc.getRenderViewEntity();
-		float f = entity.getEyeHeight();
+		float f = SmoothSneak.height(entity);
 		double d0 = entity.prevPosX + (entity.posX - entity.prevPosX) * (double) partialTicks;
 		double d1 = entity.prevPosY + (entity.posY - entity.prevPosY) * (double) partialTicks + (double) f;
 		double d2 = entity.prevPosZ + (entity.posZ - entity.prevPosZ) * (double) partialTicks;

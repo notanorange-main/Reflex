@@ -9,6 +9,10 @@ import net.minecraft.client.gui.GuiScreen;
 import reflex.client.config.Config;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
+import velour.color.Colors;
+import velour.effect.MenuBlur;
+import velour.motion.Animation;
+import velour.theme.Style;
 
 /**
  * The screen for dragging HUD stuff around
@@ -23,11 +27,27 @@ public class HudEditor extends GuiScreen {
     private int grabX;
     private int grabY;
 
+    private final Animation show = Style.slide();
+    private boolean open = true;
+
     public HudEditor(ModuleManager moduleManager) {
         this.moduleManager = moduleManager;
     }
 
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        show.to(open ? 1 : 0);
+
+        if (gone()) {
+            mc.displayGuiScreen(null);
+            return;
+        }
+
+        if (open) {
+            MenuBlur.draw(1);
+        } else {
+            MenuBlur.fadeOut(1);
+        }
+
         if (dragging != null) {
             // follow the mouse but stay on the screen
             dragging.x = Math.max(0, Math.min(mouseX - grabX, width - dragging.getWidth()));
@@ -37,14 +57,16 @@ public class HudEditor extends GuiScreen {
         for (Module module : moduleManager.modules) {
             if (module.enabled && module.getWidth() > 0) {
                 drawRect(module.x - 2, module.y - 2, module.x + module.getWidth() + 2,
-                        module.y + module.getHeight() + 2, 0x66FFFFFF);
+                        module.y + module.getHeight() + 2, Colors.fade(0x66FFFFFF, show.get()));
+
+                module.draw();
             }
         }
     }
 
     protected void mouseClicked(int mouseX, int mouseY, int button) {
         // 0 is left click i think
-        if (button != 0) {
+        if (button != 0 || !open) {
             return;
         }
 
@@ -63,11 +85,26 @@ public class HudEditor extends GuiScreen {
         dragging = null;
     }
 
+    protected void keyTyped(char letter, int code) {
+        if (code == 1) {
+            open = false;
+            dragging = null;
+        }
+    }
+
     public void onGuiClosed() {
         Config.save(moduleManager);
     }
 
     public boolean doesGuiPauseGame() {
         return false;
+    }
+
+    public boolean isOpen() {
+        return open;
+    }
+
+    private boolean gone() {
+        return !open && show.get() <= 0;
     }
 }
