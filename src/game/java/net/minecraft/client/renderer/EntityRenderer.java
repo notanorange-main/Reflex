@@ -96,6 +96,7 @@ import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChat;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlide;
+import reflex.client.feature.module.impl.zoom.SmoothZoomModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -426,6 +427,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			float f = 70.0F;
 			if (parFlag) {
 				f = this.mc.isZoomKey ? this.mc.adjustedZoomValue : this.mc.gameSettings.fovSetting;
+				f = SmoothZoomModule.smooth(f);
 				f = f * (this.fovModifierHandPrev + (this.fovModifierHand - this.fovModifierHandPrev) * partialTicks);
 			}
 

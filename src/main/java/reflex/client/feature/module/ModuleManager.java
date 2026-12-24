@@ -11,6 +11,7 @@ import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChatModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
+import reflex.client.feature.module.impl.zoom.SmoothZoomModule;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +32,7 @@ public class ModuleManager {
         register(new MotionBlurModule());
         register(new SmoothSneak());
         register(new MenuBlurModule());
+        register(new SmoothZoomModule());
     }
 
     // adds a module to the list
