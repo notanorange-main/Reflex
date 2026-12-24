@@ -78,7 +78,7 @@ public class GuiNewChat extends Gui {
 					if (chatline != null) {
 						int j1 = parInt1 - chatline.getUpdatedCounter();
 						if (j1 < 200 || flag) {
-							double d0 = (double) j1 / 200.0D;
+							double d0 = SmoothChat.oldness(parInt1, chatline.getUpdatedCounter(), flag) / 200.0D;
 							d0 = 1.0D - d0;
 							d0 = d0 * 10.0D;
 							d0 = MathHelper.clamp_double(d0, 0.0D, 1.0D);

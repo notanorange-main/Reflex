@@ -17,6 +17,7 @@ public class FpsModule extends Module {
 
     private final Setting color = addSetting(new Setting("Color", "White", "Red", "Green", "Aqua", "Yellow"));
     private final Setting shadow = addSetting(new Setting("Shadow", "ON", "OFF"));
+    private final Setting lower = addSetting(new Setting("lower fps", "OFF", "ON"));
 
     public FpsModule() {
         super("FPS");
@@ -47,6 +48,11 @@ public class FpsModule extends Module {
     }
 
     private String text() {
-        return "FPS: " + Minecraft.getDebugFPS();
+        int fps = Minecraft.getDebugFPS();
+        if (lower.get().equals("ON")) {
+            fps = Math.max(0, fps - 20);
+        }
+
+        return "FPS: " + fps;
     }
 }
