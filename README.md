@@ -6,7 +6,7 @@ The code is heavily commented so you can read it and learn how a client works, f
 
 Built on [EaglercraftX](https://github.com/lax1dude/eaglercraft-1.8) by lax1dude (alt since it's down: [EaglercraftX 1.8 Workspace](https://github.com/Eaglercraft-Archive/EaglercraftX-1_8-workspace)). Not affiliated with Mojang or Microsoft.
 
-Keep in mind this is NOT the same code as Reflex NextGen.
+This is now Reflex Nextgen
 
 ## Status
 
