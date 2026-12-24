@@ -8,12 +8,13 @@ package reflex.client.config;
 import java.nio.charset.StandardCharsets;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
+import reflex.client.feature.gui.clickgui.ClickGui;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
 import reflex.client.feature.module.Setting;
 
 /**
- * Saves and loads everything
+ * saves and loads everything
  */
 public class Config {
     private static final String KEY = "reflex_config";
@@ -23,6 +24,7 @@ public class Config {
 
         for (Module module : moduleManager.modules) {
             line(out, module, "enabled", String.valueOf(module.enabled));
+            line(out, module, "starred", String.valueOf(module.starred));
             line(out, module, "x", String.valueOf(module.x));
             line(out, module, "y", String.valueOf(module.y));
 
@@ -31,6 +33,7 @@ public class Config {
             }
         }
 
+        ClickGui.save(out);
         EagRuntime.setStorage(KEY, out.toString().getBytes(StandardCharsets.UTF_8));
     }
 
@@ -55,6 +58,10 @@ public class Config {
             String key = entry.substring(dot + 1, equals);
             String value = entry.substring(equals + 1);
 
+            if (moduleName.equals(ClickGui.CONFIG)) {
+                ClickGui.load(key, value);
+            }
+
             for (Module module : moduleManager.modules) {
                 if (module.name.equals(moduleName)) {
                     apply(module, key, value);
@@ -70,6 +77,8 @@ public class Config {
     private static void apply(Module module, String key, String value) {
         if (key.equals("enabled")) {
             module.enabled = Boolean.parseBoolean(value);
+        } else if (key.equals("starred")) {
+            module.starred = Boolean.parseBoolean(value);
         } else if (key.equals("x")) {
             module.x = Integer.parseInt(value);
         } else if (key.equals("y")) {

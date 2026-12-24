@@ -7,12 +7,11 @@ package velour.ui;
 
 import net.minecraft.util.ChatAllowedCharacters;
 import velour.color.Colors;
-import velour.draw.Circles;
-import velour.draw.Lines;
 import velour.draw.Rects;
 import velour.draw.Text;
 import velour.motion.Animation;
 import velour.motion.Clock;
+import velour.svg.Svg;
 import velour.theme.Fade;
 import velour.theme.Palette;
 import velour.theme.Style;
@@ -25,6 +24,8 @@ public class SearchField {
 
     private static final int SMALL = 66;
     private static final int BIG = 150;
+    private static final Svg SEARCH = new Svg("search", false);
+    private static final Svg CLOSE = new Svg("x", false);
 
     private String typed = "";
     private boolean open = false;
@@ -52,8 +53,7 @@ public class SearchField {
         Rects.fill(x + (width - line) / 2, y + HEIGHT - 1, line, 1, Fade.color(Palette.WINE));
 
         //magnifying glass
-        Circles.ring(x + 9, y + 8, 3.8, 1.1, Fade.color(bright));
-        Lines.draw(x + 12, y + 11, x + 14.4, y + 13.4, 1.1, Fade.color(bright));
+        SEARCH.draw(x + 5, y + 4, 10, Fade.color(bright));
         if (typed.length() == 0) {
             Text.draw("Search", x + 21, y + 5, Fade.color(open ? Colors.fade(Palette.QUIET, 0.6) : bright));
         } else {
@@ -65,8 +65,7 @@ public class SearchField {
         }
         if (open) {
             int cross = Fade.color(Colors.fade(clearSpot.has(mouseX, mouseY) ? Palette.TEXT : Palette.QUIET, t));
-            Lines.draw(right - 13.4, y + 5.6, right - 6.6, y + 12.4, 1.1, cross);
-            Lines.draw(right - 13.4, y + 12.4, right - 6.6, y + 5.6, 1.1, cross);
+            CLOSE.draw(right - 15, y + 4, 10, cross);
         }
     }
 

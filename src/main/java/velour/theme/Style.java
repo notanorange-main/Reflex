@@ -13,8 +13,8 @@ import velour.motion.Follow;
  * hwo round and how fast everything is
  */
 public class Style {
-    public static double PANEL_ROUND = 8;
-    public static double ROUND = 5;
+    public static double PANEL_ROUND = 3;
+    public static double ROUND = 3;
 
     public static double SPEED = 300;
 

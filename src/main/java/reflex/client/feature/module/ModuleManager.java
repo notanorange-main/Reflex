@@ -15,6 +15,7 @@ import reflex.client.feature.module.impl.pacing.chunk.ChunkSlideModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
 import reflex.client.feature.module.impl.zoom.SmoothZoomModule;
+import velour.svg.Svg;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,20 +30,22 @@ public class ModuleManager {
 
     // lets other places load mods
     public void loadMods() {
-        register(new FpsModule());
-        register(new TabSlideModule());
-        register(new SmoothChatModule());
-        register(new MotionBlurModule());
-        register(new SmoothSneak());
-        register(new MenuBlurModule());
-        register(new SmoothZoomModule());
-        register(new SmoothHotbarModule());
-        register(new FramePacingModule());
+        register(new FpsModule(), "HUD", "chart-no-axes-column");
+        register(new TabSlideModule(), "Smooth", "list");
+        register(new SmoothChatModule(), "Smooth", "message-square");
+        register(new MotionBlurModule(), "Visual", "wind");
+        register(new SmoothSneak(), "Smooth", "chevrons-down");
+        register(new MenuBlurModule(), "Visual", "app-window");
+        register(new SmoothZoomModule(), "Smooth", "zoom-in");
+        register(new SmoothHotbarModule(), "Smooth", "rectangle-ellipsis");
+        register(new FramePacingModule(), "FPS", "gauge");
         // register(new ChunkSlideModule()); This is too buggy i'll fix this later
-    }
+    }//yes I am so fucking lazy im not making a category and manually typing it and im using icons i found off lucide
 
     // adds a module to the list
-    public void register(Module module) {
+    public void register(Module module, String category, String icon) {
+        module.category = category;
+        module.icon = new Svg(icon, false);
         modules.add(module);
     }
 }

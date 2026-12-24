@@ -28,4 +28,7 @@ public class Spot {
     public double across(int mouseX, int edge) {
         return (mouseX - x - edge) / (double) (width - edge * 2);
     }
+    public double down(int mouseY, int edge) {
+        return (mouseY - y - edge) / (double) (height - edge * 2);
+    }
 }

@@ -38,4 +38,37 @@ public class Colors {
         int b = Numbers.between(from & 255, to & 255, t);
         return a << 24 | r << 16 | g << 8 | b;
     }
+
+    public static int hsv(double hue, double saturation, double brightness) {
+        int r = channel(hue * 6, saturation, brightness);
+        int g = channel(hue * 6 + 4, saturation, brightness);
+        int b = channel(hue * 6 + 2, saturation, brightness);
+        return 0xFF000000 | r << 16 | g << 8 | b;
+    }
+
+    private static int channel(double spot, double saturation, double brightness) {
+        double pure = Numbers.clamp(Math.abs(spot % 6 - 3) - 1);
+        return (int) Math.round(255 * brightness * (1 + saturation * (pure - 1)));
+    }
+
+    public static String hex(int color) {
+        String text = "#";
+        for (int shift = 20; shift >= 0; shift -= 4) {
+            text += "0123456789ABCDEF".charAt(color >> shift & 15);
+        }
+        return text;
+    }
+
+    public static int parse(String digits) {
+        int value = 0;
+        for (int i = 0; i < digits.length(); i++) {
+            value = value << 4 | digit(digits.charAt(i));
+        }
+        return digits.length() == 8 ? value >>> 8 | value << 24 : 0xFF000000 | value;
+    }
+
+    public static int digit(char letter) {
+        int small = "0123456789abcdef".indexOf(letter);
+        return small >= 0 ? small : "0123456789ABCDEF".indexOf(letter);
+    }
 }

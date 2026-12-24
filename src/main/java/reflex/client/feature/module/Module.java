@@ -8,6 +8,8 @@ package reflex.client.feature.module;
 import java.util.ArrayList;
 import java.util.List;
 
+import velour.svg.Svg;
+
 /**
  * One thing in Reflex that can be turned on or off,
  * like an FPS counter
@@ -18,6 +20,13 @@ public class Module {
 
     // If the module is enabled
     public boolean enabled;
+
+    // which tab its in + its icon
+    public String category = "HUD";
+    public Svg icon;
+
+    //starred ones go to the top
+    public boolean starred;
 
     // Where it sits on screen, from the top left corner
     public int x;

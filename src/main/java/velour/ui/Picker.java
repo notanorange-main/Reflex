@@ -22,6 +22,7 @@ public class Picker {
 
     private final String[] options;
     private int picked;
+    private boolean plain = false;
 
     private final Spot spot = new Spot();
     private final Animation pill = Style.slide();
@@ -40,7 +41,8 @@ public class Picker {
         double each = (width - 4) / (double) options.length;
 
         Rects.rounded(x, y, width, HEIGHT, Style.ROUND, Fade.color(Palette.ROW));
-        Rects.rounded(x + 2 + p * each, y + 2, each, HEIGHT - 4, Style.ROUND - 1, Fade.color(Palette.WINE));
+        Rects.rounded(x + 2 + p * each, y + 2, each, HEIGHT - 4, Style.ROUND - 1,
+                Fade.color(plain ? Palette.PLAIN_HOVER : Palette.WINE));
 
         for (int i = 0; i < options.length; i++) {
             double near = 1 - Numbers.clamp(Math.abs(p - i));
@@ -65,5 +67,10 @@ public class Picker {
 
     public void set(int index) {
         picked = index;
+    }
+
+    //gray instead of red
+    public void setPlain(boolean value) {
+        plain = value;
     }
 }

@@ -5,74 +5,78 @@
 
 package reflex.client.feature.gui.clickgui;
 
+import java.io.IOException;
+
+import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.minecraft.client.gui.GuiScreen;
 import reflex.client.config.Config;
 import reflex.client.feature.gui.hudeditor.HudEditor;
-import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
-import reflex.client.feature.module.Setting;
+import velour.color.Colors;
 import velour.draw.Rects;
 import velour.draw.Text;
 import velour.draw.Transform;
 import velour.effect.MenuBlur;
 import velour.motion.Animation;
+import velour.svg.Svg;
 import velour.theme.Fade;
 import velour.theme.Palette;
 import velour.theme.Style;
-import velour.ui.Button;
-import velour.ui.Choice;
+import velour.ui.ColorPicker;
+import velour.ui.ColorRow;
+import velour.ui.Favorites;
 import velour.ui.ModRow;
 import velour.ui.Panel;
+import velour.ui.Scroll;
+import velour.ui.SearchField;
+import velour.ui.SideButton;
+import velour.ui.Tabs;
+import velour.ui.Toggle;
 
 /**
  * The menu for turning modules on and off
  */
 public class ClickGui extends GuiScreen {
-    private static final int LIST = 118;
-    private static final int EACH = 20;
+    public static final String CONFIG = "clickgui";
+
+    private static final String[] CATEGORIES = { "All", "HUD", "Smooth", "Visual", "FPS" };
+    private static final int SIDE = 96;
+    private static final int GAP = 2;
+
+    private static final ColorRow mainColor = new ColorRow("Main color", Palette.WINE);
+    private static final Toggle blur = new Toggle("Blur behind menu", true);
+    private static final ColorPicker picker = new ColorPicker();
 
     private final ModuleManager moduleManager;
+    private final ModEntry[] entries;
 
     private Panel panel;
     private int panelWidth;
     private int panelHeight;
 
-    private ModRow[] rows;
-    private Choice[] choices;
-    private int picked = 0;
+    private final Tabs tabs = new Tabs(CATEGORIES);
+    private static final SideButton editHud = new SideButton(new Svg("move", false), "Edit HUD");
+    private static final SideButton options = new SideButton(new Svg("settings", false), "Options");
+    private boolean inOptions = false;
 
-    private final Button editHud = new Button("Edit HUD", false);
-    private final Animation highlight = Style.slide();
+    private final SearchField search = new SearchField();
+    private final Scroll list = new Scroll();
     private final Animation slideIn = Style.slide();
 
     public ClickGui(ModuleManager moduleManager) {
         this.moduleManager = moduleManager;
         slideIn.set(1);
+
+        entries = new ModEntry[moduleManager.modules.size()];
+        for (int i = 0; i < entries.length; i++) {
+            entries[i] = new ModEntry(moduleManager.modules.get(i));
+        }
     }
 
     public void initGui() {
-        panelWidth = Math.min(340, width - 12);
-        panelHeight = Math.max(180, moduleManager.modules.size() * EACH + 66);
-        panel = new Panel("Mods", panelWidth, panelHeight);
-
-        rows = new ModRow[moduleManager.modules.size()];
-        for (int i = 0; i < rows.length; i++) {
-            Module module = moduleManager.modules.get(i);
-            rows[i] = new ModRow(module.name, module.enabled);
-        }
-
-        pick(picked);
-    }
-
-    private void pick(int index) {
-        picked = index;
-
-        Module module = moduleManager.modules.get(index);
-        choices = new Choice[module.settings.size()];
-        for (int i = 0; i < choices.length; i++) {
-            Setting setting = module.settings.get(i);
-            choices[i] = new Choice(setting.name, setting.options, setting.index);
-        }
+        panelWidth = Math.min(390, width - 12);
+        panelHeight = Math.min(234, height - 12);
+        panel = new Panel("", panelWidth, panelHeight);
     }
 
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
@@ -81,7 +85,8 @@ public class ClickGui extends GuiScreen {
             return;
         }
 
-        if (panel.isOpen()) {
+        updateColor();
+        if (blur.isOn() && panel.isOpen()) {
             MenuBlur.draw(1);
         } else {
             MenuBlur.fadeOut(1);
@@ -90,46 +95,111 @@ public class ClickGui extends GuiScreen {
         int x = (width - panelWidth) / 2;
         int y = (height - panelHeight) / 2;
 
+        int hoverX = picker.has(mouseX, mouseY) ? -1 : mouseX;
+
+        // everything b4 end() slides + fades w/ the panel
         panel.begin(x, y);
-        drawMods(x + 10, y + 28, mouseX, mouseY);
-        editHud.draw(x + 10, y + panelHeight - 30, LIST, mouseX, mouseY);
-        Rects.fill(x + LIST + 20, y + 10, 1, panelHeight - 20, Fade.color(Palette.EDGE));
-        drawSettings(x + LIST + 32, y + 11, panelWidth - LIST - 42);
+        drawSide(x, y, hoverX, mouseY);
+        drawRight(x + SIDE + 8, y + 8, panelWidth - SIDE - 18, panelHeight - 16, hoverX, mouseY);
         panel.end();
+
+        picker.draw(mouseX, mouseY, width, height);
     }
 
-    private void drawMods(int x, int y, int mouseX, int mouseY) {
-        highlight.to(picked);
-        Rects.rounded(x, y + highlight.get() * EACH, LIST, ModRow.HEIGHT, Style.ROUND, Fade.color(Palette.ROW_HOVER));
+    private static void updateColor() {
+        Palette.WINE = mainColor.get();
+        Palette.WINE_HOVER = Colors.mix(Palette.WINE, 0xFFFFFFFF, 0.16);
+    }
 
-        for (int i = 0; i < rows.length; i++) {
-            rows[i].draw(x, y + i * EACH, LIST, mouseX, mouseY);
+    private void drawSide(int x, int y, int mouseX, int mouseY) {
+        int color = Fade.color(Palette.BAR);
+        Rects.rounded(x, y, SIDE, panelHeight, Style.PANEL_ROUND, color);
+        Rects.fill(x + SIDE - 4, y, 4, panelHeight, color);
+
+        Text.draw("Reflex", x + 14, y + 13, Fade.color(Palette.TEXT));
+        tabs.draw(x + 7, y + 34, SIDE - 14);
+        editHud.draw(x + 7, y + panelHeight - 44, SIDE - 14, mouseX, mouseY, false);
+        options.draw(x + 7, y + panelHeight - 25, SIDE - 14, mouseX, mouseY, inOptions);
+    }
+
+    private void drawRight(int x, int y, int width, int height, int mouseX, int mouseY) {
+        String title = inOptions ? "Options" : search.isEmpty() ? tabs.name() : "Results";
+        Text.draw(title, x + 2, y + 5, Fade.color(Palette.TEXT));
+        if (!inOptions) {
+            search.draw(x + width, y, mouseX, mouseY);
         }
-    }
 
-    private void drawSettings(int x, int y, int width) {
         slideIn.to(1);
         double s = slideIn.get();
         double before = Fade.get();
 
         Fade.set(before * s);
         Transform.push();
-        Transform.move(8 * (1 - s), 0);
+        Transform.move(0, 8 * (1 - s));
 
-        Text.draw(moduleManager.modules.get(picked).name, x, y, Fade.color(Palette.TEXT));
-        if (choices.length == 0) {
-            Text.draw("No settings", x, y + 17, Fade.color(Palette.QUIET));
-        }
-        for (int i = 0; i < choices.length; i++) {
-            choices[i].draw(x, y + 17 + i * (Choice.HEIGHT + 6), width);
+        if (inOptions) {
+            mainColor.draw(x, y + 24, width, mouseX, mouseY);
+            blur.draw(x, y + 46, width, mouseX, mouseY);
+        } else {
+            drawMods(x, y + 24, width, height - 24, mouseX, mouseY);
         }
 
         Transform.pop();
         Fade.set(before);
     }
 
+    private void drawMods(int x, int y, int width, int height, int mouseX, int mouseY) {
+        int shown = 0;
+        double open = 0;
+        for (ModEntry entry : entries) {
+            if (shows(entry)) {
+                shown++;
+                open += entry.row.extra();
+            }
+        }
+        if (shown == 0) {
+            Text.centered("Nothing called that", x + width / 2, y + 40, Fade.color(Palette.QUIET));
+        }
+
+        list.begin(x, y, width, height, shown * (ModRow.HEIGHT + GAP) - GAP + (int) Math.round(open));
+        int listY = list.mouse(mouseX, mouseY);
+
+        // starred ones 1st then the rest
+        int nextY = y;
+        double pushed = 0;
+        for (int pass = 0; pass < 2; pass++) {
+            for (ModEntry entry : entries) {
+                ModRow row = entry.row;
+                if (row.isStarred() != (pass == 0)) {
+                    continue;
+                }
+                if (!shows(entry)) {
+                    row.hide();
+                    continue;
+                }
+
+                int under = row.draw(x, nextY, pushed, width, mouseX, listY);
+                entry.drawSettings(x + 8, under, width - 16);
+                nextY += ModRow.HEIGHT + GAP;
+                pushed += row.extra();
+            }
+        }
+        list.end();
+    }
+
+    private boolean shows(ModEntry entry) {
+        if (!search.isEmpty()) {
+            return search.matches(entry.module.name);
+        }
+        return tabs.get() == 0 || tabs.name().equals(entry.module.category);
+    }
+
     protected void mouseClicked(int mouseX, int mouseY, int button) {
         if (button != 0 || !panel.isOpen()) {
+            return;
+        }
+
+        if (picker.click(mouseX, mouseY)) {
             return;
         }
 
@@ -138,31 +208,102 @@ public class ClickGui extends GuiScreen {
             return;
         }
 
-        Module module = moduleManager.modules.get(picked);
-        for (int i = 0; i < choices.length; i++) {
-            if (choices[i].click(mouseX, mouseY)) {
-                module.settings.get(i).index = choices[i].get();
+        if (!inOptions && search.click(mouseX, mouseY)) {
+            list.top();
+        } else if (tabs.click(mouseX, mouseY)) {
+            search.close();
+            list.top();
+            slideIn.set(0);
+            inOptions = false;
+        } else if (options.click(mouseX, mouseY)) {
+            slideIn.set(0);
+            inOptions = !inOptions;
+        } else if (inOptions) {
+            blur.click(mouseX, mouseY);
+            if (mainColor.click(mouseX, mouseY)) {
+                picker.open(mainColor);
+            }
+        } else {
+            int listY = list.mouse(mouseX, mouseY);
+            for (ModEntry entry : entries) {
+                if (shows(entry) && entry.click(mouseX, listY)) {
+                    return;
+                }
             }
         }
+    }
 
-        for (int i = 0; i < rows.length; i++) {
-            if (rows[i].clickSwitch(mouseX, mouseY)) {
-                moduleManager.modules.get(i).toggle();
-            } else if (rows[i].click(mouseX, mouseY) && i != picked) {
-                pick(i);
-                slideIn.set(0);
-            }
+    protected void mouseReleased(int mouseX, int mouseY, int state) {
+        picker.release();
+    }
+
+    //scroll wheel
+    public void handleMouseInput() throws IOException {
+        super.handleMouseInput();
+
+        int wheel = Mouse.getEventDWheel();
+        if (wheel != 0 && !picker.isOpen()) {
+            list.wheel(wheel > 0 ? 1 : -1);
         }
     }
 
     protected void keyTyped(char letter, int code) {
-        if (code == 1) {
-            panel.close();
+        if (picker.key(letter, code)) {
+            return;
         }
+
+        if (code == 1) {
+            if (inOptions) {
+                inOptions = false;
+                slideIn.set(0);
+            } else if (search.isOpen()) {
+                search.close();
+            } else {
+                panel.close();
+            }
+            return;
+        }
+
+        if (!inOptions && search.key(letter, code)) {
+            list.top();
+        }
+    }
+
+    //the color + favorites, Config calls this
+    public static void save(StringBuilder out) {
+        line(out, "color", String.valueOf(mainColor.tint().plain()));
+        line(out, "chroma", String.valueOf(mainColor.tint().isChroma()));
+        line(out, "speed", String.valueOf(mainColor.tint().getSpeed()));
+        line(out, "blur", String.valueOf(blur.isOn()));
+
+        Favorites favorites = picker.favorites();
+        for (int i = 0; i < favorites.size(); i++) {
+            line(out, "favorite", String.valueOf(favorites.at(i)));
+        }
+    }
+
+    private static void line(StringBuilder out, String key, String value) {
+        out.append(CONFIG).append('.').append(key).append('=').append(value).append('\n');
+    }
+
+    public static void load(String key, String value) {
+        if (key.equals("color")) {
+            mainColor.tint().set(Integer.parseInt(value));
+        } else if (key.equals("chroma")) {
+            mainColor.tint().setChroma(Boolean.parseBoolean(value));
+        } else if (key.equals("speed")) {
+            mainColor.tint().setSpeed(Double.parseDouble(value));
+        } else if (key.equals("blur")) {
+            blur.set(Boolean.parseBoolean(value));
+        } else if (key.equals("favorite")) {
+            picker.favorites().add(Integer.parseInt(value));
+        }
+        updateColor();
     }
 
     // saves whenever the menu closes
     public void onGuiClosed() {
+        picker.close();
         Config.save(moduleManager);
     }
 
