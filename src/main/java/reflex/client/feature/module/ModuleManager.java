@@ -6,6 +6,7 @@
 package reflex.client.feature.module;
 
 import reflex.client.feature.module.impl.*;
+import reflex.client.feature.module.impl.chat.SmoothChatModule;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
 
 import java.util.ArrayList;
@@ -23,6 +24,7 @@ public class ModuleManager {
     public void loadMods() {
         register(new FpsModule());
         register(new TabSlideModule());
+        register(new SmoothChatModule());
     }
 
     // adds a module to the list

@@ -13,15 +13,16 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.MathHelper;
+import reflex.client.feature.module.impl.chat.SmoothChat;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
- * 
+ *
  * Minecraft 1.8.8 bytecode is (c) 2015 Mojang AB. "Do not distribute!"
  * Mod Coder Pack v9.18 deobfuscation configs are (c) Copyright by the MCP Team
- * 
+ *
  * EaglercraftX 1.8 patch files (c) 2022-2025 lax1dude, ayunami2000. All Rights Reserved.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
  * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
@@ -32,7 +33,7 @@ import net.minecraft.util.MathHelper;
  * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
  * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
- * 
+ *
  */
 public class GuiNewChat extends Gui {
 	private static final Logger logger = LogManager.getLogger();
@@ -68,6 +69,7 @@ public class GuiNewChat extends Gui {
 				float f1 = this.getChatScale();
 				int l = MathHelper.ceiling_float_int((float) this.getChatWidth() / f1);
 				GlStateManager.pushMatrix();
+				SmoothChat.slide(this.isScrolled, this.getChatScale());
 				GlStateManager.translate(2.0F, 20.0F, 0.0F);
 				GlStateManager.scale(f1, f1, 1.0F);
 
@@ -94,6 +96,7 @@ public class GuiNewChat extends Gui {
 								drawRect(b0, i2 - 9, b0 + l + 4, i2, l1 / 2 << 24);
 								String s = chatline.getChatComponent().getFormattedText();
 								GlStateManager.enableBlend();
+								l1 = SmoothChat.fade(l1, i1 + this.scrollPos);
 								this.mc.fontRendererObj.drawStringWithShadow(s, (float) b0, (float) (i2 - 8),
 										16777215 + (l1 << 24));
 								GlStateManager.disableAlpha();
@@ -141,6 +144,7 @@ public class GuiNewChat extends Gui {
 	 * an existing Chat Line of that ID from the GUI
 	 */
 	public void printChatMessageWithOptionalDeletion(IChatComponent parIChatComponent, int parInt1) {
+		SmoothChat.newMessage();
 		this.setChatLine(parIChatComponent, parInt1, this.mc.ingameGUI.getUpdateCounter(), false);
 		logger.info("[CHAT] " + parIChatComponent.getUnformattedText());
 	}
@@ -153,6 +157,8 @@ public class GuiNewChat extends Gui {
 		int i = MathHelper.floor_float((float) this.getChatWidth() / this.getChatScale());
 		List list = GuiUtilRenderComponents.func_178908_a(parIChatComponent, i, this.mc.fontRendererObj, false, false);
 		boolean flag = this.getChatOpen();
+
+		SmoothChat.setNewLines(list.size() - 1);
 
 		for (int j = 0, l = list.size(); j < l; ++j) {
 			if (flag && this.scrollPos > 0) {
