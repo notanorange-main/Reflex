@@ -6,6 +6,7 @@
 package reflex.client.feature.module;
 
 import reflex.client.feature.module.impl.*;
+import reflex.client.feature.module.impl.tab.TabSlideModule;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,7 @@ public class ModuleManager {
     // lets other places load mods
     public void loadMods() {
         register(new FpsModule());
+        register(new TabSlideModule());
     }
 
     // adds a module to the list

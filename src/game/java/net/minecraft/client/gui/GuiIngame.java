@@ -58,6 +58,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StringUtils;
 import net.minecraft.world.border.WorldBorder;
 import reflex.client.Reflex;
+import reflex.client.feature.module.impl.tab.TabSlide;
+import reflex.client.feature.module.impl.tab.TabSlideModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -315,11 +317,18 @@ public class GuiIngame extends Gui {
 		this.persistantChatGUI.drawChat(this.updateCounter);
 		GlStateManager.popMatrix();
 		scoreobjective1 = scoreboard.getObjectiveInDisplaySlot(0);
-		if (!this.mc.gameSettings.keyBindPlayerList.isKeyDown() || this.mc.isIntegratedServerRunning()
-				&& this.mc.thePlayer.sendQueue.getPlayerInfoMap().size() <= 1 && scoreobjective1 == null) {
-			this.overlayPlayerList.updatePlayerList(false);
-		} else {
-			this.overlayPlayerList.updatePlayerList(true);
+		boolean tabHeld = this.mc.gameSettings.keyBindPlayerList.isKeyDown()
+				&& !(this.mc.isIntegratedServerRunning()
+				&& this.mc.thePlayer.sendQueue.getPlayerInfoMap().size() <= 1
+				&& scoreobjective1 == null);
+		this.overlayPlayerList.updatePlayerList(tabHeld);
+
+		if (TabSlideModule.on()) {
+			if (TabSlide.pushIt(tabHeld)) {
+				this.overlayPlayerList.renderPlayerlist(i, scoreboard, scoreobjective1);
+				TabSlide.pop();
+			}
+		} else if (tabHeld) {
 			this.overlayPlayerList.renderPlayerlist(i, scoreboard, scoreobjective1);
 		}
 
@@ -342,7 +351,6 @@ public class GuiIngame extends Gui {
 			this.drawTexturedModalRect(scaledResWidth / 2 - 7, scaledResHeight / 2 - 7, 0, 0, 16, 16);
 		}
 	}
-
 	protected void renderTooltip(ScaledResolution sr, float partialTicks) {
 		if (this.mc.getRenderViewEntity() instanceof EntityPlayer) {
 			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
