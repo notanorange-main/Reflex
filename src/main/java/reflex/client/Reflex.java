@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import reflex.client.config.Config;
 import reflex.client.feature.gui.clickgui.ClickGui;
 import reflex.client.feature.hud.Hud;
+import reflex.client.feature.hud.impl.music.MusicScreen;
 import reflex.client.feature.module.ModuleManager;
 
 /**
@@ -58,6 +59,9 @@ public class Reflex {
         //Only opens if you aren't already in some other menu
         if (key == KeyboardConstants.KEY_RSHIFT && mc.currentScreen == null) {
             mc.displayGuiScreen(new ClickGui(moduleManager));
+        }
+        if (key == KeyboardConstants.KEY_M && mc.currentScreen == null && moduleManager.music.enabled) {
+            mc.displayGuiScreen(new MusicScreen(moduleManager.music));
         }
     }
 }

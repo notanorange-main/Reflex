@@ -972,4 +972,8 @@ public class PlatformOpenGL {
 		WebGLBackBuffer.enterVAOEmulationPhase();
 	}
 
+
+
+	@Import(module = "platformOpenGL", name = "glScissor")
+	public static native void _wglScissor(int x, int y, int w, int h);
 }

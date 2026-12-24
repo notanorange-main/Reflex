@@ -5,6 +5,7 @@
 
 package reflex.client.feature.module;
 
+import reflex.client.feature.hud.impl.music.MusicModule;
 import reflex.client.feature.module.impl.*;
 import reflex.client.feature.module.impl.blur.MenuBlurModule;
 import reflex.client.feature.module.impl.blur.MotionBlurModule;
@@ -27,6 +28,7 @@ import java.util.List;
 public class ModuleManager {
     // All the modules
     public final List<Module> modules = new ArrayList<Module>();
+    public final MusicModule music = new MusicModule();
 
     // lets other places load mods
     public void loadMods() {
@@ -39,6 +41,7 @@ public class ModuleManager {
         register(new SmoothZoomModule(), "Smooth", "zoom-in");
         register(new SmoothHotbarModule(), "Smooth", "rectangle-ellipsis");
         register(new FramePacingModule(), "FPS", "gauge");
+        register(music, "HUD", "sixteenth-notes");
         // register(new ChunkSlideModule()); This is too buggy i'll fix this later
     }//yes I am so fucking lazy im not making a category and manually typing it and im using icons i found off lucide
 

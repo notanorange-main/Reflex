@@ -18,8 +18,7 @@ import velour.theme.Palette;
 public class TextBox {
     public static final int HEIGHT = 20;
 
-    private static final int LONGEST = 32;
-
+    private final int longest;
     private String typed;
     private boolean typing = false;
 
@@ -32,6 +31,11 @@ public class TextBox {
     private final Row row = new Row();
 
     public TextBox(String text) {
+        this(text, 32);
+    }
+
+    public TextBox(String text, int longest) {
+        this.longest = longest;
         typed = text;
     }
 
@@ -99,11 +103,20 @@ public class TextBox {
         } else if (code == 14) {
             typed = all || typed.length() == 0 ? "" : typed.substring(0, typed.length() - 1);
             all = false;
-        } else if (ChatAllowedCharacters.isAllowedCharacter(letter) && (all || typed.length() < LONGEST)) {
+        } else if (ChatAllowedCharacters.isAllowedCharacter(letter) && (all || typed.length() < longest)) {
             typed = all ? "" + letter : typed + letter;
             all = false;
         }
         return true;
+    }
+
+    public void paste(String text) {
+        String next = all ? "" : typed;
+        if (text != null) {
+            next += ChatAllowedCharacters.filterAllowedCharacters(text);
+        }
+        typed = next.substring(0, Math.min(longest, next.length()));
+        all = false;
     }
 
     public boolean isTyping() {
