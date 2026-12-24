@@ -91,6 +91,7 @@ import net.minecraft.util.Vec3i;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.optifine.Config;
+import reflex.client.feature.module.impl.blur.MenuBlurModule;
 import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChat;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
@@ -998,6 +999,8 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 				this.setupOverlayRendering();
 				this.renderEndNanoTime = EagRuntime.nanoTime();
 			}
+
+			MenuBlurModule.fadeOut();
 
 			this.mc.notifRenderer.renderOverlay(j1, k1);
 

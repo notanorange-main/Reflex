@@ -6,6 +6,7 @@
 package reflex.client.feature.module;
 
 import reflex.client.feature.module.impl.*;
+import reflex.client.feature.module.impl.blur.MenuBlurModule;
 import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChatModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
@@ -29,6 +30,7 @@ public class ModuleManager {
         register(new SmoothChatModule());
         register(new MotionBlurModule());
         register(new SmoothSneak());
+        register(new MenuBlurModule());
     }
 
     // adds a module to the list

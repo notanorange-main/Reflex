@@ -52,6 +52,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.ResourceLocation;
+import reflex.client.feature.module.impl.blur.MenuBlurModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -751,7 +752,7 @@ public abstract class GuiScreen extends Gui implements GuiYesNoCallback {
 				worldrenderer.pos(0.0D, 0.0D, 0.0D).tex(0.0D, (double) 0).color(64, 64, 64, 192).endVertex();
 				tessellator.draw();
 				GlStateManager.enableAlpha();
-			} else {
+			} else if (!MenuBlurModule.blur()) {
 				this.drawGradientRect(0, 0, this.width, this.height, -1072689136, -804253680);
 			}
 			if (!(this instanceof GuiScreenServerInfo)) {
