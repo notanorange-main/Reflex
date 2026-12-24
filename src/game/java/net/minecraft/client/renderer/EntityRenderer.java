@@ -91,6 +91,7 @@ import net.minecraft.util.Vec3i;
 import net.minecraft.world.WorldSettings;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.optifine.Config;
+import reflex.client.feature.module.impl.chat.SmoothChat;
 import reflex.client.feature.module.impl.tab.TabSlide;
 
 /**+
@@ -940,8 +941,8 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 				if (b) {
 					GlStateManager.alphaFunc(GL_GREATER, 0.1F);
 					long framebufferAge = this.overlayFramebuffer.getAge();
-					if (framebufferAge == -1l || reflex.client.feature.module.impl.tab.TabSlide.moving()
-							|| reflex.client.feature.module.impl.chat.SmoothChat.moving()
+					if (framebufferAge == -1l || TabSlide.moving()
+							|| SmoothChat.moving()
 							|| framebufferAge > (Minecraft.getDebugFPS() < 25 ? 125l : 75l)) {
 						this.overlayFramebuffer.beginRender(mc.displayWidth, mc.displayHeight);
 						GlStateManager.colorMask(true, true, true, true);
