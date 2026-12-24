@@ -94,6 +94,7 @@ import net.optifine.Config;
 import reflex.client.feature.module.impl.blur.MenuBlurModule;
 import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChat;
+import reflex.client.feature.module.impl.hotbar.SmoothHotbarModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlide;
 import reflex.client.feature.module.impl.zoom.SmoothZoomModule;
@@ -946,8 +947,10 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 				if (b) {
 					GlStateManager.alphaFunc(GL_GREATER, 0.1F);
 					long framebufferAge = this.overlayFramebuffer.getAge();
-					if (framebufferAge == -1l || TabSlide.moving()
+					if (framebufferAge == -1l
+							|| TabSlide.moving()
 							|| SmoothChat.moving()
+							|| SmoothHotbarModule.moving()
 							|| framebufferAge > (Minecraft.getDebugFPS() < 25 ? 125l : 75l)) {
 						this.overlayFramebuffer.beginRender(mc.displayWidth, mc.displayHeight);
 						GlStateManager.colorMask(true, true, true, true);

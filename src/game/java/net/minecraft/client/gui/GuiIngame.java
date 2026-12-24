@@ -58,6 +58,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StringUtils;
 import net.minecraft.world.border.WorldBorder;
 import reflex.client.Reflex;
+import reflex.client.feature.module.impl.hotbar.SmoothHotbarModule;
 import reflex.client.feature.module.impl.tab.TabSlide;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
 
@@ -377,8 +378,8 @@ public class GuiIngame extends Gui {
 			}
 
 			this.mc.getTextureManager().bindTexture(widgetsTexPath);
-			this.drawTexturedModalRect(i - 91 - 1 + entityplayer.inventory.currentItem * 20,
-					sr.getScaledHeight() - 22 - 1, 0, 22, 24, 22);
+			float slot = SmoothHotbarModule.slot(entityplayer.inventory.currentItem);
+			this.drawTexturedModalRect(i - 91 - 1 + slot * 20, (float) (sr.getScaledHeight() - 22 - 1), 0, 22, 24, 22);
 			this.zLevel = f;
 			GlStateManager.enableRescaleNormal();
 			GlStateManager.enableBlend();

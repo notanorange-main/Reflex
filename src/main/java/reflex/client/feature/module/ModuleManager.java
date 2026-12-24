@@ -9,6 +9,7 @@ import reflex.client.feature.module.impl.*;
 import reflex.client.feature.module.impl.blur.MenuBlurModule;
 import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChatModule;
+import reflex.client.feature.module.impl.hotbar.SmoothHotbarModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
 import reflex.client.feature.module.impl.zoom.SmoothZoomModule;
@@ -33,6 +34,7 @@ public class ModuleManager {
         register(new SmoothSneak());
         register(new MenuBlurModule());
         register(new SmoothZoomModule());
+        register(new SmoothHotbarModule());
     }
 
     // adds a module to the list
