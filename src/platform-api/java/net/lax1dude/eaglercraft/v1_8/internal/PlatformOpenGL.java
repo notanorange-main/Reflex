@@ -298,6 +298,8 @@ public class PlatformOpenGL {
 
 	public static native boolean checkLinearHDRFilteringSupport(int bits);
 
+	public static native void _wglScissor(int x, int y, int w, int h);
+
 	// legacy
 	public static native boolean checkLinearHDR32FSupport();
 

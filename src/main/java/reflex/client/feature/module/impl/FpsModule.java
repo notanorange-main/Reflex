@@ -10,7 +10,7 @@ import reflex.client.feature.module.Module;
 import reflex.client.feature.module.Setting;
 
 /**
- * Shows your FPS, starts in the top left corner
+ * Shows your fps
  */
 public class FpsModule extends Module {
     private static final int[] COLORS = { 0xFFFFFF, 0xFF5555, 0x55FF55, 0x55FFFF, 0xFFFF55 };
@@ -27,7 +27,6 @@ public class FpsModule extends Module {
         y = 2;
     }
 
-    // Draws the text, called every frame
     public void draw() {
         Minecraft mc = Minecraft.getMinecraft();
         int rgb = COLORS[color.index];

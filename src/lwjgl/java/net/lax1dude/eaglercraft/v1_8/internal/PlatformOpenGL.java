@@ -133,6 +133,12 @@ public class PlatformOpenGL {
 		return exts;
 	}
 
+	//scissor for desktop
+	public static final void _wglScissor(int x, int y, int w, int h) {
+		glScissor(x, y, w, h);
+	}
+
+
 	public static void _wglEnable(int glEnum) {
 		glEnable(glEnum);
 	}

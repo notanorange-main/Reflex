@@ -14,6 +14,7 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.MathHelper;
 import reflex.client.feature.module.impl.chat.SmoothChat;
+import reflex.client.feature.module.impl.chat.SmoothChatModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -78,11 +79,15 @@ public class GuiNewChat extends Gui {
 					if (chatline != null) {
 						int j1 = parInt1 - chatline.getUpdatedCounter();
 						if (j1 < 200 || flag) {
-							double d0 = SmoothChat.oldness(parInt1, chatline.getUpdatedCounter(), flag) / 200.0D;
+							double d0 = (double) j1 / 200.0D;
 							d0 = 1.0D - d0;
 							d0 = d0 * 10.0D;
 							d0 = MathHelper.clamp_double(d0, 0.0D, 1.0D);
 							d0 = d0 * d0;
+
+							if (SmoothChatModule.on()) {
+								d0 = 1.0D;
+							}
 							int l1 = (int) (255.0D * d0);
 							if (flag) {
 								l1 = 255;
@@ -93,14 +98,26 @@ public class GuiNewChat extends Gui {
 							if (l1 > 3) {
 								byte b0 = 0;
 								int i2 = -i1 * 9;
+
+								float cut = 0.0F;
+								if (!flag && SmoothChatModule.on()) {
+									cut = SmoothChat.cut(parInt1, chatline.getUpdatedCounter());
+								}
+								if (cut > 0.0F) {
+									SmoothChat.startCut(this.getCutEdge(i1 + this.scrollPos, i, cut));
+								}
+
 								drawRect(b0, i2 - 9, b0 + l + 4, i2, l1 / 2 << 24);
 								String s = chatline.getChatComponent().getFormattedText();
 								GlStateManager.enableBlend();
-								l1 = SmoothChat.fade(l1, i1 + this.scrollPos);
 								this.mc.fontRendererObj.drawStringWithShadow(s, (float) b0, (float) (i2 - 8),
 										16777215 + (l1 << 24));
 								GlStateManager.disableAlpha();
 								GlStateManager.disableBlend();
+
+								if (cut > 0.0F) {
+									SmoothChat.stopCut();
+								}
 							}
 						}
 					}
@@ -124,6 +141,24 @@ public class GuiNewChat extends Gui {
 				GlStateManager.popMatrix();
 			}
 		}
+	}
+
+	private float getCutEdge(int index, int visible, float cut) {
+		int madeAt = ((ChatLine) this.field_146253_i.get(index)).getUpdatedCounter();
+		int first = index;
+		int last = index;
+
+		while (first > this.scrollPos && ((ChatLine) this.field_146253_i.get(first - 1)).getUpdatedCounter() == madeAt) {
+			--first;
+		}
+		while (last + 1 < this.field_146253_i.size() && last + 1 < this.scrollPos + visible
+				&& ((ChatLine) this.field_146253_i.get(last + 1)).getUpdatedCounter() == madeAt) {
+			++last;
+		}
+
+		int top = -(last - this.scrollPos + 1) * 9;
+		int tall = (last - first + 1) * 9;
+		return (float) top + (float) tall * cut;
 	}
 
 	/**+
@@ -157,8 +192,6 @@ public class GuiNewChat extends Gui {
 		int i = MathHelper.floor_float((float) this.getChatWidth() / this.getChatScale());
 		List list = GuiUtilRenderComponents.func_178908_a(parIChatComponent, i, this.mc.fontRendererObj, false, false);
 		boolean flag = this.getChatOpen();
-
-		SmoothChat.setNewLines(list.size() - 1);
 
 		for (int j = 0, l = list.size(); j < l; ++j) {
 			if (flag && this.scrollPos > 0) {

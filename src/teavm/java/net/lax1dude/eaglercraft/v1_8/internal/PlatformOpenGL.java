@@ -202,6 +202,11 @@ public class PlatformOpenGL {
 	public static void _wglViewport(int x, int y, int w, int h) {
 		ctx.viewport(x, y, w, h);
 	}
+
+	// adding a scissor method for clipping stuff (needa add this for desktop later)
+	public static final void _wglScissor(int x, int y, int w, int h) {
+		ctx.scissor(x, y, w, h);
+	}
 	
 	public static void _wglBlendFunc(int src, int dst) {
 		ctx.blendFunc(src, dst);
