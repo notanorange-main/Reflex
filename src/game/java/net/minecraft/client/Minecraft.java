@@ -201,6 +201,7 @@ import net.minecraft.world.WorldSettings;
 import net.minecraft.world.storage.ISaveFormat;
 import net.optifine.Config;
 import reflex.client.Reflex;
+import reflex.client.feature.module.impl.pacing.FramePacingModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -933,11 +934,13 @@ public class Minecraft implements IThreadListener {
 		} else {
 			this.gameSettings.enableVsync = false;
 		}
-		if (!this.gameSettings.enableVsync && this.isFramerateLimitBelowMax()) {
-			Display.update(this.getLimitFramerate());
+		int limit = FramePacingModule.cap(this.getLimitFramerate());
+		if (!this.gameSettings.enableVsync && (float) limit < GameSettings.Options.FRAMERATE_LIMIT.getValueMax()) {
+			Display.update(limit);
 		} else {
 			Display.update(0);
 		}
+		FramePacingModule.frame();
 		this.checkWindowResize();
 	}
 

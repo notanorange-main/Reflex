@@ -100,6 +100,7 @@ import net.minecraft.world.IWorldAccess;
 import net.minecraft.world.border.WorldBorder;
 import net.minecraft.world.chunk.Chunk;
 import net.optifine.CustomSky;
+import reflex.client.feature.module.impl.pacing.FramePacingModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -1491,6 +1492,9 @@ public class RenderGlobal implements IWorldAccess, IResourceManagerReloadListene
 	}
 
 	public void updateChunks(long finishTimeNano) {
+		if (FramePacingModule.chunksCanWait()) {
+			return;
+		}
 		this.displayListEntitiesDirty |= this.renderDispatcher.updateChunks(finishTimeNano);
 		if (!this.chunksToUpdate.isEmpty()) {
 			Iterator iterator = this.chunksToUpdate.iterator();

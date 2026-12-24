@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.chunk.RenderChunk;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.util.MathHelper;
+import reflex.client.feature.module.impl.pacing.chunk.ChunkSlideModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -52,6 +53,9 @@ public abstract class ChunkRenderContainer {
 		float posX = (float) ((double) blockpos.getX() - this.viewEntityX);
 		float posY = (float) ((double) blockpos.getY() - this.viewEntityY);
 		float posZ = (float) ((double) blockpos.getZ() - this.viewEntityZ);
+
+		posY += ChunkSlideModule.slide(renderChunkIn.builtAt, posX, posZ);
+
 		GlStateManager.translate(posX, posY, posZ);
 		if (DeferredStateManager.isInForwardPass()) {
 			posX = (float) (blockpos.getX() - (MathHelper.floor_double(this.viewEntityX / 16.0) << 4));

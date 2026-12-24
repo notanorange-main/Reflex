@@ -62,6 +62,9 @@ public class RenderChunk {
 	public AxisAlignedBB boundingBox;
 	private int frameIndex = -1;
 	private boolean needsUpdate = true;
+
+	public long builtAt;
+
 	public int shadowLOD0FrameIndex = -1;
 	public int shadowLOD1FrameIndex = -1;
 	public int shadowLOD2FrameIndex = -1;
@@ -126,6 +129,7 @@ public class RenderChunk {
 	public void rebuildChunk(float x, float y, float z, ChunkCompileTaskGenerator generator) {
 		if (compiledChunk == CompiledChunk.DUMMY) {
 			compiledChunk = new CompiledChunk(this);
+			builtAt = Minecraft.getSystemTime();
 		} else {
 			compiledChunk.reset();
 		}
