@@ -551,4 +551,22 @@ public class PlatformRuntime {
 				HString.format("%08x", MemoryStack.stackMax.toInt()));
 	}
 
+	@JSBody(params = { }, script = "if(window.reflexPage) { window.reflexPage.hide(); return; } var e = document.getElementById(\"launch_screen\"); if(e) e.parentNode.removeChild(e);")
+	public static native void hideLaunchScreen();
+
+	@JSBody(params = { }, script = "return !!(window.reflexPage && window.reflexPage.on);")
+	public static native boolean hasPageIntro();
+
+	@JSBody(params = { "amount" }, script = "window.reflexPage.goal(amount);")
+	public static native void pageProgress(double amount);
+
+	@JSBody(params = { }, script = "return window.reflexPage.done;")
+	public static native boolean isPageDone();
+
+	@JSBody(params = { }, script = "return window.reflexPage.turned();")
+	public static native double getPageSpin();
+
+	@JSBody(params = { "volume" }, script = "try { localStorage.setItem(\"reflex.volume\", \"\" + volume); } catch(e) { }")
+	public static native void saveSongVolume(double volume);
+
 }

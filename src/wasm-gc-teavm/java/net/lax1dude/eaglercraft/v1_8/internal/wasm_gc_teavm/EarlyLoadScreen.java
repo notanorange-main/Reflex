@@ -89,6 +89,15 @@ public class EarlyLoadScreen {
 		_wglUniform1i(_wglGetUniformLocation(program, "tex"), 0);
 	}
 
+	private static float flowerSize(int width, int height) {
+		int most = Math.round(3 * Math.max(PlatformInput.getDPI(), 0.5f));
+		int scale = 1;
+		while(scale < most && width / (scale + 1) >= 320 && height / (scale + 1) >= 240) {
+			++scale;
+		}
+		return 360.0f * scale;
+	}
+
 	public static void loadFinal(byte[] finalLoadScreen) {
 		ImageData img = PlatformAssets.loadImageFile(finalLoadScreen);
 		if(img == null) {
@@ -97,8 +106,8 @@ public class EarlyLoadScreen {
 		finalTexture = _wglGenTextures();
 		_wglActiveTexture(GL_TEXTURE0);
 		_wglBindTexture(GL_TEXTURE_2D, finalTexture);
-		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		MemoryStack.push();
@@ -121,20 +130,15 @@ public class EarlyLoadScreen {
 
 		int width = PlatformInput.getWindowWidth();
 		int height = PlatformInput.getWindowHeight();
-		float x, y;
-		if(width > height) {
-			x = (float)width / (float)height;
-			y = 1.0f;
-		}else {
-			x = 1.0f;
-			y = (float)height / (float)width;
-		}
+		float size = flowerSize(width, height);
+		float x = width / size;
+		float y = height / size;
 		
 		_wglActiveTexture(GL_TEXTURE0);
 		_wglBindTexture(GL_TEXTURE_2D, finalTexture);
 		
 		_wglViewport(0, 0, width, height);
-		_wglClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+		_wglClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		_wglClear(GL_COLOR_BUFFER_BIT);
 		
 		_wglUniform2f(_wglGetUniformLocation(program, "aspect"), x, y);

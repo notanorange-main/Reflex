@@ -1,0 +1,59 @@
+Dec 25
++ New main menu.
++ New intro.
++ New panorama.
++ Menu music.
++ Lotus logo.
+- Old R logo.
++ Velour V2.
+/ Move Velour V1 and V2 under diff packages.
+/ Click Gui now uses V2.
++ Custom mouse.
+
+Dec 24
++ Music player.
++ Velour HUD.
+/ Fix WASM build.
+/ Reflex is now Reflex Nextgen.
+/ New Click Gui.
++ Search and favorites.
++ Color picker.
++ SVG icons.
++ Font renderer.
++ SVG renderer.
++ Text box and search bar.
++ Frame pacing.
++ Chunk slide.
++ Smooth hotbar.
++ Smooth zoom.
++ Smooth sneak.
++ Menu blur.
++ HUD editor blur.
++ Motion blur.
+/ Fix smooth chat.
+/ Fix missing shaders.
++ Velour.
+
+Dec 23
+/ Chat slides out now.
++ Low FPS option.
+/ Clean up imports.
++ Smooth chat.
++ Sliding tab list.
++ Mod settings.
++ Settings save now.
++ HUD editor.
++ Click Gui.
++ HUD.
+/ Better module loading.
++ FPS mod.
++ Module system.
+
+Dec 22
++ Reflex.java.
++ Desktop runtime.
++ Eaglercraft 1.8 workspace.
++ License.
++ Readme.
+/ Readme fixes.
++ First commit.

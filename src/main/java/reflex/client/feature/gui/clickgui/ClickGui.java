@@ -11,27 +11,29 @@ import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.minecraft.client.gui.GuiScreen;
 import reflex.client.config.Config;
 import reflex.client.feature.gui.hudeditor.HudEditor;
+import reflex.client.feature.gui.mainmenu.MainMenu;
 import reflex.client.feature.module.ModuleManager;
 import velour.base.color.Colors;
+import velour.base.draw.Clip;
 import velour.base.draw.Rects;
-import velour.base.draw.Text;
 import velour.base.draw.Transform;
 import velour.base.effect.MenuBlur;
 import velour.base.motion.Animation;
 import velour.base.svg.Svg;
-import velour.v1.theme.Fade;
-import velour.v1.theme.Palette;
-import velour.v1.theme.Style;
-import velour.v1.ui.ColorPicker;
-import velour.v1.ui.ColorRow;
-import velour.v1.ui.Favorites;
-import velour.v1.ui.ModRow;
-import velour.v1.ui.Panel;
-import velour.v1.ui.Scroll;
-import velour.v1.ui.SearchField;
-import velour.v1.ui.SideButton;
-import velour.v1.ui.Tabs;
-import velour.v1.ui.Toggle;
+import velour.v2.theme.Fade;
+import velour.v2.theme.Palette;
+import velour.v2.theme.Style;
+import velour.v2.theme.Words;
+import velour.v2.ui.ColorPicker;
+import velour.v2.ui.ColorRow;
+import velour.v2.ui.Favorites;
+import velour.v2.ui.ModRow;
+import velour.v2.ui.Panel;
+import velour.v2.ui.Scroll;
+import velour.v2.ui.SearchField;
+import velour.v2.ui.SideButton;
+import velour.v2.ui.Tabs;
+import velour.v2.ui.Toggle;
 
 /**
  * The menu for turning modules on and off
@@ -43,7 +45,7 @@ public class ClickGui extends GuiScreen {
     private static final int SIDE = 96;
     private static final int GAP = 2;
 
-    private static final ColorRow mainColor = new ColorRow("Main color", Palette.WINE);
+    private static final ColorRow mainColor = new ColorRow("Main color", velour.v1.theme.Palette.WINE);
     private static final Toggle blur = new Toggle("Blur behind menu", true);
     private static final ColorPicker picker = new ColorPicker();
 
@@ -86,7 +88,9 @@ public class ClickGui extends GuiScreen {
         }
 
         updateColor();
-        if (blur.isOn() && panel.isOpen()) {
+        if (mc.theWorld == null) {
+            MainMenu.drawWorld();
+        } else if (blur.isOn() && panel.isOpen()) {
             MenuBlur.draw(1);
         } else {
             MenuBlur.fadeOut(1);
@@ -98,7 +102,7 @@ public class ClickGui extends GuiScreen {
         int hoverX = picker.has(mouseX, mouseY) ? -1 : mouseX;
 
         // everything b4 end() slides + fades w/ the panel
-        panel.begin(x, y);
+        panel.begin(x, y, mc.theWorld != null);
         drawSide(x, y, hoverX, mouseY);
         drawRight(x + SIDE + 8, y + 8, panelWidth - SIDE - 18, panelHeight - 16, hoverX, mouseY);
         panel.end();
@@ -107,16 +111,17 @@ public class ClickGui extends GuiScreen {
     }
 
     private static void updateColor() {
-        Palette.WINE = mainColor.get();
-        Palette.WINE_HOVER = Colors.mix(Palette.WINE, 0xFFFFFFFF, 0.16);
+        velour.v1.theme.Palette.WINE = mainColor.get();
+        velour.v1.theme.Palette.WINE_HOVER = Colors.mix(velour.v1.theme.Palette.WINE, 0xFFFFFFFF, 0.16);
     }
 
     private void drawSide(int x, int y, int mouseX, int mouseY) {
-        int color = Fade.color(Palette.BAR);
-        Rects.rounded(x, y, SIDE, panelHeight, Style.PANEL_ROUND, color);
-        Rects.fill(x + SIDE - 4, y, 4, panelHeight, color);
+        Clip.start(x, y, SIDE, panelHeight);
+        Rects.rounded(x, y, SIDE + 10, panelHeight, Style.PANEL_ROUND, Fade.color(Palette.SIDE));
+        Clip.stop();
+        Rects.fill(x + SIDE - 1, y + 1, 1, panelHeight - 2, Fade.color(Palette.LINE));
 
-        Text.draw("Reflex", x + 14, y + 13, Fade.color(Palette.TEXT));
+        Words.draw("Reflex", x + 14, y + 13, Fade.color(Palette.TEXT));
         tabs.draw(x + 7, y + 34, SIDE - 14);
         editHud.draw(x + 7, y + panelHeight - 44, SIDE - 14, mouseX, mouseY, false);
         options.draw(x + 7, y + panelHeight - 25, SIDE - 14, mouseX, mouseY, inOptions);
@@ -124,7 +129,7 @@ public class ClickGui extends GuiScreen {
 
     private void drawRight(int x, int y, int width, int height, int mouseX, int mouseY) {
         String title = inOptions ? "Options" : search.isEmpty() ? tabs.name() : "Results";
-        Text.draw(title, x + 2, y + 5, Fade.color(Palette.TEXT));
+        Words.draw(title, x + 2, y + 5, Fade.color(Palette.TEXT));
         if (!inOptions) {
             search.draw(x + width, y, mouseX, mouseY);
         }
@@ -158,7 +163,7 @@ public class ClickGui extends GuiScreen {
             }
         }
         if (shown == 0) {
-            Text.centered("Nothing called that", x + width / 2, y + 40, Fade.color(Palette.QUIET));
+            Words.centered("Nothing called that", x + width / 2, y + 40, Fade.color(Palette.QUIET));
         }
 
         list.begin(x, y, width, height, shown * (ModRow.HEIGHT + GAP) - GAP + (int) Math.round(open));

@@ -110,3 +110,5 @@ eaglercraftBuild {
 		}
 	}
 }
+
+apply(from = "../gradle/pack.gradle.kts")

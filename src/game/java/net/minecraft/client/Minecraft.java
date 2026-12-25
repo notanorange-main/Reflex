@@ -62,7 +62,6 @@ import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.texture.PBRTextureMapUt
 import net.lax1dude.eaglercraft.v1_8.opengl.ext.deferred.texture.TemperaturesLUT;
 import net.lax1dude.eaglercraft.v1_8.profanity_filter.GuiScreenContentWarning;
 import net.lax1dude.eaglercraft.v1_8.profile.EaglerProfile;
-import net.lax1dude.eaglercraft.v1_8.profile.GuiScreenEditProfile;
 import net.lax1dude.eaglercraft.v1_8.profile.SkinPreviewRenderer;
 import net.lax1dude.eaglercraft.v1_8.socket.AddressResolver;
 import net.lax1dude.eaglercraft.v1_8.socket.EaglercraftNetworkManager;
@@ -201,6 +200,8 @@ import net.minecraft.world.WorldSettings;
 import net.minecraft.world.storage.ISaveFormat;
 import net.optifine.Config;
 import reflex.client.Reflex;
+import reflex.client.feature.gui.mainmenu.Loading;
+import reflex.client.feature.gui.mainmenu.MainMenu;
 import reflex.client.feature.module.impl.pacing.FramePacingModule;
 
 /**+
@@ -225,7 +226,6 @@ import reflex.client.feature.module.impl.pacing.FramePacingModule;
  */
 public class Minecraft implements IThreadListener {
 	private static final Logger logger = LogManager.getLogger();
-	private static final ResourceLocation locationMojangPng = new ResourceLocation("textures/gui/title/mojang.png");
 	public static final boolean isRunningOnMac = false;
 	private ServerData currentServerData;
 	private TextureManager renderEngine;
@@ -293,7 +293,6 @@ public class Minecraft implements IThreadListener {
 	private TextureMap textureMapBlocks;
 	private SoundHandler mcSoundHandler;
 	private MusicTicker mcMusicTicker;
-	private ResourceLocation mojangLogo;
 	private final List<FutureTask<?>> scheduledTasks = new LinkedList<>();
 	private long field_175615_aJ = 0L;
 	private final Thread mcThread = Thread.currentThread();
@@ -431,10 +430,10 @@ public class Minecraft implements IThreadListener {
 		this.refreshResources();
 		this.renderEngine = new TextureManager(this.mcResourceManager);
 		this.mcResourceManager.registerReloadListener(this.renderEngine);
-		this.drawSplashScreen(this.renderEngine);
 		this.mcSoundHandler = new SoundHandler(this.mcResourceManager, this.gameSettings);
 		this.mcResourceManager.registerReloadListener(this.mcSoundHandler);
 		this.mcMusicTicker = new MusicTicker(this);
+		Loading.start();
 		this.fontRendererObj = EaglerFontRenderer.createSupportedFontRenderer(this.gameSettings,
 				new ResourceLocation("textures/font/ascii.png"), this.renderEngine, false);
 		if (this.gameSettings.language != null) {
@@ -530,9 +529,8 @@ public class Minecraft implements IThreadListener {
 			mainMenu = new GuiConnecting(mainMenu, this, this.serverName, this.serverPort);
 		}
 
-		mainMenu = new GuiScreenEditProfile(mainMenu);
-
-		if (!EagRuntime.getConfiguration().isForceProfanityFilter() && !gameSettings.hasShownProfanityFilter) {
+		if ((this.serverName != null || isDemo()) && !EagRuntime.getConfiguration().isForceProfanityFilter()
+				&& !gameSettings.hasShownProfanityFilter) {
 			mainMenu = new GuiScreenContentWarning(mainMenu);
 		}
 
@@ -552,10 +550,8 @@ public class Minecraft implements IThreadListener {
 			mainMenu = new GuiScreenVSyncReEnabled(mainMenu);
 		}
 
-		this.displayGuiScreen(mainMenu);
+		this.displayGuiScreen(isDemo() ? mainMenu : MainMenu.start(mainMenu));
 
-		this.renderEngine.deleteTexture(this.mojangLogo);
-		this.mojangLogo = null;
 		this.loadingScreen = new LoadingScreenRenderer(this);
 
 		while (Mouse.next())
@@ -567,6 +563,7 @@ public class Minecraft implements IThreadListener {
 
 		//Minecraft.startGame() hook, runs after the game has finished loading everything
 		Reflex.INSTANCE.init();
+		Loading.done();
 	}
 
 	private void registerMetadataSerializers() {
@@ -661,61 +658,11 @@ public class Minecraft implements IThreadListener {
 
 	}
 
-	private void updateDisplayMode() {
+	public void updateDisplayMode() {
 		this.displayWidth = Display.getWidth();
 		this.displayHeight = Display.getHeight();
 		this.displayDPI = Display.getDPI();
 		this.scaledResolution = new ScaledResolution(this);
-	}
-
-	private void drawSplashScreen(TextureManager textureManagerInstance) {
-		Display.update();
-		updateDisplayMode();
-		GlStateManager.viewport(0, 0, displayWidth, displayHeight);
-		GlStateManager.matrixMode(GL_PROJECTION);
-		GlStateManager.loadIdentity();
-		GlStateManager.ortho(0.0D, (double) scaledResolution.getScaledWidth(),
-				(double) scaledResolution.getScaledHeight(), 0.0D, 1000.0D, 3000.0D);
-		GlStateManager.matrixMode(GL_MODELVIEW);
-		GlStateManager.loadIdentity();
-		GlStateManager.translate(0.0F, 0.0F, -2000.0F);
-		GlStateManager.disableLighting();
-		GlStateManager.disableFog();
-		GlStateManager.disableDepth();
-		GlStateManager.enableTexture2D();
-		InputStream inputstream = null;
-
-		try {
-			inputstream = this.mcDefaultResourcePack.getInputStream(locationMojangPng);
-			this.mojangLogo = textureManagerInstance.getDynamicTextureLocation("logo",
-					new DynamicTexture(ImageData.loadImageFile(inputstream)));
-			textureManagerInstance.bindTexture(this.mojangLogo);
-		} catch (IOException ioexception) {
-			logger.error("Unable to load logo: " + locationMojangPng, ioexception);
-		} finally {
-			IOUtils.closeQuietly(inputstream);
-		}
-
-		Tessellator tessellator = Tessellator.getInstance();
-		WorldRenderer worldrenderer = tessellator.getWorldRenderer();
-		worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-		worldrenderer.pos(0.0D, (double) this.displayHeight, 0.0D).tex(0.0D, 0.0D).color(255, 255, 255, 255)
-				.endVertex();
-		worldrenderer.pos((double) this.displayWidth, (double) this.displayHeight, 0.0D).tex(0.0D, 0.0D)
-				.color(255, 255, 255, 255).endVertex();
-		worldrenderer.pos((double) this.displayWidth, 0.0D, 0.0D).tex(0.0D, 0.0D).color(255, 255, 255, 255).endVertex();
-		worldrenderer.pos(0.0D, 0.0D, 0.0D).tex(0.0D, 0.0D).color(255, 255, 255, 255).endVertex();
-		tessellator.draw();
-		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-		short short1 = 256;
-		short short2 = 256;
-		this.func_181536_a((scaledResolution.getScaledWidth() - short1) / 2,
-				(scaledResolution.getScaledHeight() - short2) / 2, 0, 0, short1, short2, 255, 255, 255, 255);
-		GlStateManager.disableLighting();
-		GlStateManager.disableFog();
-		GlStateManager.enableAlpha();
-		GlStateManager.alphaFunc(GL_GREATER, 0.1F);
-		this.updateDisplay();
 	}
 
 	public void func_181536_a(int parInt1, int parInt2, int parInt3, int parInt4, int parInt5, int parInt6, int parInt7,
@@ -752,6 +699,10 @@ public class Minecraft implements IThreadListener {
 			guiScreenIn = new GuiMainMenu();
 		} else if (guiScreenIn == null && this.thePlayer.getHealth() <= 0.0F) {
 			guiScreenIn = new GuiGameOver();
+		}
+
+		if (guiScreenIn instanceof GuiMainMenu && !(guiScreenIn instanceof MainMenu) && !this.isDemo()) {
+			guiScreenIn = new MainMenu();
 		}
 
 		if (guiScreenIn instanceof GuiMainMenu) {

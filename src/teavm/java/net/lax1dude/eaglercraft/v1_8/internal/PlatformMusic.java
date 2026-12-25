@@ -103,20 +103,21 @@ public class PlatformMusic {
             music.input = input;
             input.onchange = function() {
                 var first = music.list.length;
+                var add = function(file) {
+                    var song = { name: file.name.replace(/\\.[^.]*$/, ""), file: file };
+                    music.list.push(song);
+                    try {
+                        music.store().add({ name: song.name, file: file }).onsuccess = function(e) {
+                            song.id = e.target.result;
+                            if (music.list.indexOf(song) < 0) {
+                                music.store()["delete"](song.id);
+                            }
+                        };
+                    } catch (e) {
+                    }
+                };
                 for (var i = 0; i < input.files.length; i++) {
-                    (function(file) {
-                        var song = { name: file.name.replace(/\\.[^.]*$/, ""), file: file };
-                        music.list.push(song);
-                        try {
-                            music.store().add({ name: song.name, file: file }).onsuccess = function(e) {
-                                song.id = e.target.result;
-                                if (music.list.indexOf(song) < 0) {
-                                    music.store()["delete"](song.id);
-                                }
-                            };
-                        } catch (e) {
-                        }
-                    })(input.files[i]);
+                    add(input.files[i]);
                 }
                 input.remove();
                 if (first === 0 && music.list.length > 0) {

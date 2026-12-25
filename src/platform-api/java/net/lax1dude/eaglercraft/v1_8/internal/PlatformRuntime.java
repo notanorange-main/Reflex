@@ -138,4 +138,16 @@ public class PlatformRuntime {
 
 	public static native InputStream newGZIPInputStream(InputStream is) throws IOException;
 
+	public static native void hideLaunchScreen();
+
+	public static native boolean hasPageIntro();
+
+	public static native void pageProgress(double amount);
+
+	public static native boolean isPageDone();
+
+	public static native double getPageSpin();
+
+	public static native void saveSongVolume(double volume);
+
 }

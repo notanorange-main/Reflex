@@ -435,7 +435,7 @@ public class PlatformRuntime {
 		WebGLBackBuffer.initBackBuffer(webgl, mainFramebuffer, new OpenGLObjects.FramebufferGL(mainFramebuffer), sw, sh);
 		PlatformInput.initWindowSize(sw, sh, (float)r);
 		
-		EarlyLoadScreen.paintScreen(glesVer, PlatformOpenGL.checkVAOCapable(), allowBootMenu);
+		EarlyLoadScreen.paintScreen(glesVer, PlatformOpenGL.checkVAOCapable(), false);
 		
 		if(PlatformAssets.assets == null || !PlatformAssets.assets.isEmpty()) {
 			PlatformAssets.assets = new HashMap<>();
@@ -456,7 +456,7 @@ public class PlatformRuntime {
 
 		if(finalLoadScreen != null) {
 			EarlyLoadScreen.loadFinal(finalLoadScreen);
-			EarlyLoadScreen.paintFinal(PlatformOpenGL.checkVAOCapable(), false, allowBootMenu);
+			EarlyLoadScreen.paintFinal(PlatformOpenGL.checkVAOCapable(), false, false);
 		}else {
 			PlatformOpenGL._wglClearColor(1.0f, 0.0f, 1.0f, 1.0f);
 			PlatformOpenGL._wglClear(RealOpenGLEnums.GL_COLOR_BUFFER_BIT);
@@ -479,7 +479,7 @@ public class PlatformRuntime {
 
 		logger.info("Initializing sound engine...");
 
-		PlatformInput.pressAnyKeyScreen();
+		PlatformInput.skipPressAnyKey();
 
 		if(allowBootMenu) {
 			checkBootMenu();
@@ -488,7 +488,7 @@ public class PlatformRuntime {
 		PlatformAudio.initialize();
 
 		if(finalLoadScreen != null) {
-			EarlyLoadScreen.paintFinal(PlatformOpenGL.checkVAOCapable(), false, allowBootMenu);
+			EarlyLoadScreen.paintFinal(PlatformOpenGL.checkVAOCapable(), false, false);
 		}else {
 			PlatformOpenGL._wglClearColor(1.0f, 0.0f, 1.0f, 1.0f);
 			PlatformOpenGL._wglClear(RealOpenGLEnums.GL_COLOR_BUFFER_BIT);
@@ -1251,5 +1251,23 @@ public class PlatformRuntime {
 			SingleplayerServerController.autoSave();
 		}
 	}
+
+	@JSBody(params = { }, script = "if(window.reflexPage) { window.reflexPage.hide(); return; } var e = document.getElementById(\"launch_screen\"); if(e) e.parentNode.removeChild(e);")
+	public static native void hideLaunchScreen();
+
+	@JSBody(params = { }, script = "return !!(window.reflexPage && window.reflexPage.on);")
+	public static native boolean hasPageIntro();
+
+	@JSBody(params = { "amount" }, script = "window.reflexPage.goal(amount);")
+	public static native void pageProgress(double amount);
+
+	@JSBody(params = { }, script = "return window.reflexPage.done;")
+	public static native boolean isPageDone();
+
+	@JSBody(params = { }, script = "return window.reflexPage.turned();")
+	public static native double getPageSpin();
+
+	@JSBody(params = { "volume" }, script = "try { localStorage.setItem(\"reflex.volume\", \"\" + volume); } catch(e) { }")
+	public static native void saveSongVolume(double volume);
 
 }

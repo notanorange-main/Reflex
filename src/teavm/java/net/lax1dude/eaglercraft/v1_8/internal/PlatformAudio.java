@@ -220,7 +220,11 @@ public class PlatformAudio {
 		loadViaWAV16Support = false;
 		
 		try {
-			audioctx = AudioContext.create();
+			audioctx = pageAudio();
+			if(audioctx == null) {
+				audioctx = AudioContext.create();
+			}
+			wakeOnPress(audioctx);
 		}catch(Throwable t) {
 			audioctx = null;
 			logger.error("Could not initialize audio context!");
@@ -274,6 +278,43 @@ public class PlatformAudio {
 			}
 		}
 	}
+
+	@JSBody(params = { "ctx" }, script = """
+			try {
+				if (navigator.audioSession) {
+					navigator.audioSession.type = "playback";
+				}
+			} catch (e) {
+			}
+			var wake = function() {
+				if (ctx.state !== "running" && ctx.state !== "closed") {
+					var going = ctx.resume();
+					if (going) {
+						going["catch"](function() {});
+					}
+				}
+			};
+			["keydown", "mousedown", "touchend", "click"].forEach(function(name) {
+				window.addEventListener(name, wake, true);
+			});
+			""")
+	private static native void wakeOnPress(AudioContext ctx);
+
+	@JSBody(params = { }, script = "return window.reflexAudio || null;")
+	private static native AudioContext pageAudio();
+
+	@JSBody(params = { "ctx", "source", "repeat" }, script = """
+			var song = window.reflexSong;
+			if (repeat && song) {
+				window.reflexSong = null;
+				var at = ctx.currentTime + 0.05;
+				source.start(at, (at - song.from) % 20);
+				song.source.stop(at);
+			} else {
+				source.start();
+			}
+			""")
+	private static native void startSource(AudioContext ctx, AudioBufferSourceNode source, boolean repeat);
 
 	static void handleVisibilityChange() {
 		if (silenceElement != null) {
@@ -596,7 +637,7 @@ public class PlatformAudio {
 			gain.connect(gameRecGain);
 		}
 		
-		src.start();
+		startSource(audioctx, src, repeat);
 		
 		BrowserAudioHandle ret = new BrowserAudioHandle(internalTrack, src, null, gain, pitch, repeat);
 		activeSounds.add(ret);

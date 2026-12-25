@@ -40,6 +40,7 @@ import net.optifine.BetterGrass;
 import net.optifine.ConnectedTextures;
 import net.optifine.CustomItems;
 import net.optifine.util.CounterInt;
+import reflex.client.feature.gui.mainmenu.Loading;
 
 import static net.lax1dude.eaglercraft.v1_8.internal.PlatformOpenGL.*;
 
@@ -217,6 +218,7 @@ public class TextureMap extends AbstractTexture implements ITickableTextureObjec
 		}
 
 		for (Entry entry : this.mapRegisteredSprites.entrySet()) {
+			Loading.step(40);
 			EaglerTextureAtlasSprite textureatlassprite = (EaglerTextureAtlasSprite) entry.getValue();
 			textureatlassprite.updateIndexInMap(this.counterIndexInMap);
 			ResourceLocation resourcelocation = new ResourceLocation(textureatlassprite.getIconName());
@@ -396,6 +398,7 @@ public class TextureMap extends AbstractTexture implements ITickableTextureObjec
 		}
 
 		for (final EaglerTextureAtlasSprite textureatlassprite1 : this.mapRegisteredSprites.values()) {
+			Loading.step(2);
 			try {
 				textureatlassprite1.generateMipmaps(this.mipmapLevels);
 			} catch (Throwable throwable1) {
@@ -469,6 +472,7 @@ public class TextureMap extends AbstractTexture implements ITickableTextureObjec
 
 		List<EaglerTextureAtlasSprite> spriteList = stitcher.getStichSlots();
 		for (int l = 0, m = spriteList.size(); l < m; ++l) {
+			Loading.step(1);
 			EaglerTextureAtlasSprite textureatlassprite2 = spriteList.get(l);
 			String s = textureatlassprite2.getIconName();
 			hashmap.remove(s);

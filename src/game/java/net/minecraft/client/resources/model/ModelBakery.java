@@ -52,6 +52,7 @@ import net.minecraft.util.IRegistry;
 import net.minecraft.util.RegistrySimple;
 import net.minecraft.util.ResourceLocation;
 import net.optifine.CustomItems;
+import reflex.client.feature.gui.mainmenu.Loading;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -145,6 +146,7 @@ public class ModelBakery {
 
 	private void loadVariants(Collection<ModelResourceLocation> parCollection) {
 		for (ModelResourceLocation modelresourcelocation : parCollection) {
+			Loading.step(1);
 			try {
 				ModelBlockDefinition modelblockdefinition = this.getModelBlockDefinition(modelresourcelocation);
 
@@ -211,6 +213,7 @@ public class ModelBakery {
 
 	private void loadVariantModels() {
 		for (ModelResourceLocation modelresourcelocation : this.variants.keySet()) {
+			Loading.step(1);
 			for (ModelBlockDefinition.Variant modelblockdefinition$variant : ((ModelBlockDefinition.Variants) this.variants
 					.get(modelresourcelocation)).getVariants()) {
 				ResourceLocation resourcelocation = modelblockdefinition$variant.getModelLocation();
@@ -271,6 +274,7 @@ public class ModelBakery {
 		this.registerVariantNames();
 
 		for (Item item : Item.itemRegistry) {
+			Loading.step(1);
 			for (String s : this.getVariantNames(item)) {
 				ResourceLocation resourcelocation = this.getItemLocation(s);
 				this.itemLocations.put(s, resourcelocation);
@@ -434,6 +438,7 @@ public class ModelBakery {
 	private void bakeBlockModels() {
 		boolean deferred = Minecraft.getMinecraft().gameSettings.shaders;
 		for (ModelResourceLocation modelresourcelocation : this.variants.keySet()) {
+			Loading.step(3);
 			WeightedBakedModel.Builder weightedbakedmodel$builder = new WeightedBakedModel.Builder();
 			int i = 0;
 
@@ -722,6 +727,7 @@ public class ModelBakery {
 
 	private void bakeItemModels() {
 		for (ResourceLocation resourcelocation : this.itemLocations.values()) {
+			Loading.step(3);
 			ModelBlock modelblock = (ModelBlock) this.models.get(resourcelocation);
 			if (this.hasItemModel(modelblock)) {
 				ModelBlock modelblock1 = this.makeItemModel(modelblock);

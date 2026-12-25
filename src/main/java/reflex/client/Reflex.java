@@ -19,8 +19,8 @@ import reflex.client.feature.module.ModuleManager;
  */
 public class Reflex {
     public static final String CLIENT_NAME = "Reflex";
-    public static final String EDITION = "Public";
-    public static final String CLIENT_VERSION = "0.0.1-beta";
+    public static final String EDITION = "Nextgen";
+    public static final String CLIENT_VERSION = "0.0.1";
 
     // The instance for Reflex, the game reaches Reflex through this,
     // so nothing else ever needs to create an object
@@ -50,6 +50,14 @@ public class Reflex {
     // Called in GuiIngame.renderGameOverlay() to draw stuff on screen
     public void renderHud() {
         hud.render();
+    }
+
+    public static String fullName() {
+        return (CLIENT_NAME + "-" + EDITION + "-" + CLIENT_VERSION).toLowerCase();
+    }
+
+    public void openMods() {
+        Minecraft.getMinecraft().displayGuiScreen(new ClickGui(moduleManager));
     }
 
     // Called in Minecraft.runTick() when a key gets pressed

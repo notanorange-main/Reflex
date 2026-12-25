@@ -7,6 +7,7 @@ package reflex.client.feature.gui.hudeditor;
 
 import net.minecraft.client.gui.GuiScreen;
 import reflex.client.config.Config;
+import reflex.client.feature.gui.mainmenu.MainMenu;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
 import velour.base.color.Colors;
@@ -42,6 +43,9 @@ public class HudEditor extends GuiScreen {
             return;
         }
 
+        if (mc.theWorld == null) {
+            MainMenu.drawWorld();
+        }
         if (open) {
             MenuBlur.draw(1);
         } else {

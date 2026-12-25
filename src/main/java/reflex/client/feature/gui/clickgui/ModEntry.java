@@ -7,9 +7,9 @@ package reflex.client.feature.gui.clickgui;
 
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.Setting;
-import velour.v1.theme.Fade;
-import velour.v1.ui.Choice;
-import velour.v1.ui.ModRow;
+import velour.v2.theme.Fade;
+import velour.v2.ui.Choice;
+import velour.v2.ui.ModRow;
 
 /**
  * 1 module in the clickgui, its row + all its settings

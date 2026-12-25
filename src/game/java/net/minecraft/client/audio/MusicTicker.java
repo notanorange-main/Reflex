@@ -6,6 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
+import reflex.client.feature.gui.mainmenu.MainMenu;
+import reflex.client.feature.gui.mainmenu.MenuMusic;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -41,6 +43,9 @@ public class MusicTicker implements ITickable {
 	 * Like the old updateEntity(), except more generic.
 	 */
 	public void update() {
+		if (MainMenu.waiting()) {
+			return;
+		}
 		MusicTicker.MusicType musicticker$musictype = this.mc.getAmbientMusicType();
 		if (this.currentMusic != null) {
 			if (!musicticker$musictype.getMusicLocation().equals(this.currentMusic.getSoundLocation())) {
@@ -57,6 +62,10 @@ public class MusicTicker implements ITickable {
 			}
 		}
 
+		if (musicticker$musictype == MusicTicker.MusicType.MENU && this.currentMusic == null) {
+			this.timeUntilNextMusic = Math.min(this.timeUntilNextMusic, 20);
+		}
+
 		if (this.currentMusic == null && this.timeUntilNextMusic-- <= 0) {
 			this.func_181558_a(musicticker$musictype);
 		}
@@ -64,7 +73,8 @@ public class MusicTicker implements ITickable {
 	}
 
 	public void func_181558_a(MusicTicker.MusicType parMusicType) {
-		this.currentMusic = PositionedSoundRecord.create(parMusicType.getMusicLocation());
+		this.currentMusic = parMusicType == MusicTicker.MusicType.MENU ? new MenuMusic()
+				: PositionedSoundRecord.create(parMusicType.getMusicLocation());
 		this.mc.getSoundHandler().playSound(this.currentMusic);
 		this.timeUntilNextMusic = Integer.MAX_VALUE;
 	}

@@ -92,6 +92,7 @@ function setCurrentGLContext(ctx, glesVersIn, allowExts, glImports) {
 	glImports["glDepthMask"] = ctx.depthMask.bind(ctx);
 	glImports["glCullFace"] = ctx.cullFace.bind(ctx);
 	glImports["glViewport"] = ctx.viewport.bind(ctx);
+	glImports["glScissor"] = ctx.scissor.bind(ctx);
 	glImports["glBlendFunc"] = ctx.blendFunc.bind(ctx);
 	glImports["glBlendFuncSeparate"] = ctx.blendFuncSeparate.bind(ctx);
 	glImports["glBlendEquation"] = ctx.blendEquation.bind(ctx);

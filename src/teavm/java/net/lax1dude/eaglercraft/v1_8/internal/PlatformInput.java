@@ -1576,6 +1576,10 @@ public class PlatformInput {
 		ClientMain.removeErrorHandler(win);
 	}
 
+	public static void skipPressAnyKey() {
+		hasShownPressAnyKey = true;
+	}
+
 	public static void pressAnyKeyScreen() {
 		IClientConfigAdapter cfgAdapter = PlatformRuntime.getClientConfigAdapter();
 		boolean allowBootMenu = cfgAdapter.isAllowBootMenu();
@@ -1770,17 +1774,21 @@ public class PlatformInput {
 	@JSBody(params = { "doc" }, script = "doc.mozCancelFullscreen();")
 	private	static native void mozCancelFullscreen(HTMLDocument doc);
 
+	private static final String MOUSE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3.8 3.8 20.6 9.7 12.6 12.6 9.7 20.6Z' fill='%2320232b' stroke='%2320232b' stroke-width='5' opacity='.55'/%3E%3Cpath d='M3.8 3.8 20.6 9.7 12.6 12.6 9.7 20.6Z' fill='%23fff' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E\") 3 3, default";
+	private static final String MOUSE_OVER = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='27' viewBox='0 -2 24 24' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='rotate(-14 4 4)'%3E%3Cpath d='M3.8 3.8 20.6 9.7 12.6 12.6 9.7 20.6Z' fill='%2320232b' stroke='%2320232b' stroke-width='5' opacity='.55'/%3E%3Cpath d='M3.8 3.8 20.6 9.7 12.6 12.6 9.7 20.6Z' fill='%23fff' stroke='%23fff' stroke-width='2.6'/%3E%3C/g%3E%3C/svg%3E\") 4 6, pointer";
+	private static final String MOUSE_TYPE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='23' viewBox='0 0 12 22' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 2.5h6M6 2.5v17M3 19.5h6' fill='none' stroke='%2320232b' stroke-width='4.5' opacity='.55'/%3E%3Cpath d='M3 2.5h6M6 2.5v17M3 19.5h6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E\") 6 11, text";
+
 	public static void showCursor(EnumCursorType cursor) {
 		switch(cursor) {
 		case DEFAULT:
 		default:
-			canvas.getStyle().setProperty("cursor", "default");
+			canvas.getStyle().setProperty("cursor", MOUSE);
 			break;
 		case HAND:
-			canvas.getStyle().setProperty("cursor", "pointer");
+			canvas.getStyle().setProperty("cursor", MOUSE_OVER);
 			break;
 		case TEXT:
-			canvas.getStyle().setProperty("cursor", "text");
+			canvas.getStyle().setProperty("cursor", MOUSE_TYPE);
 			break;
 		}
 	}

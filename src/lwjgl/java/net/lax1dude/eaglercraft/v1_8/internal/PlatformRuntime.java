@@ -684,4 +684,25 @@ public class PlatformRuntime {
 		return false;
 	}
 
+	public static void hideLaunchScreen() {
+	}
+
+	public static boolean hasPageIntro() {
+		return false;
+	}
+
+	public static void pageProgress(double amount) {
+	}
+
+	public static boolean isPageDone() {
+		return true;
+	}
+
+	public static double getPageSpin() {
+		return 0;
+	}
+
+	public static void saveSongVolume(double volume) {
+	}
+
 }

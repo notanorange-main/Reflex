@@ -38,7 +38,7 @@ import net.lax1dude.eaglercraft.v1_8.EagUtils;
 
 public class EarlyLoadScreen {
 
-	public static final String loadScreen = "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";
+	public static final String loadScreen = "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";
 	public static final String enableScreen = "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAACXBIWXMAAC4jAAAuIwF4pT92AAAEAklEQVR42u2dvXbjIBBG7T0+xw+gTp06v//LmE6dO/VR5a3wGZNh+BGSFeveJgkIBrDy8TGKds8/Pz/PExyW8/P55AY4MP9YgmNzmeeZVUABAA8AKADgAQAFADwAoACABwAUAPAAgAIAHgBQAMADAAoAeABAAY7LOI7fpQDX65VPtZCt18w5d7rdbigAbOgBxnE8DcPwJnnDMCTrNJlsUVcizTnj9HWxeVvINfN9y361OdTEk30551ZZt3PsvYDYxOSChoPQ6sJ21mRLBm61jY0lpy61gDKWNdfcNcv5wErWLbfPF88I9/s9WtayzopXS85YtPqcMeT23SqedV1pucal1V4iTUooV/IaWSfbWHU5JmkvpmzrsayaB9DqfJnVTpMff72sc869/WzVlcjjOI7mOOVYfBzfT05exLfT5pqae008a71Ly6tPASV79CfPylvFjpm+teLH+tXiF5nA2LOAUMpCibckWpPBUOJT20btFuDjyK8p+S45Z4fX+ti+LDb3pef62PosWbfkDbBW8mFPhB/gt8Vr7gG+kZK9+C/GM2+ArffnnKRHbT5gSdJoK0+ydrziGyCW115LolLxnHOr59q3lt89b6U8Czg4pgdI5bUtKY3VzfOclGBtTLVSmmqn1cdyC7Iud+5791KX1MLJDz3Mg2s59pK6sM/asdTmLrRx5pzjS+e+awWw9lstVeuv1/a10rqwT8sn5LQr8RzaMVfmKrR2qfnFjs57/puLS0nyoTZp0fL8XGq+ap8v4AES+3Msx74kN2/tmblewWoXPl9o+RykZH5/5hTQYv+y+vj084XcPHpJbHmt1s7yGbV1q+UBnHO/gnoZje2RmuzK/Vr2F3sWEF6TGkvutqH5CG08qTmk5u77tLyK5Qtq62rgxRA8AO8FHBkygQeHLQAFADwAoACABwAUAPAAgAIAHgBQAMADAAoAeABAAQAPACgA4AEABQA8AKAAgAcAFAC+3gNM03Tqum7VQSyN4dtvMdZDKcBWC9oqhr8JoIEHeDwep77vf5VJfL0vl9fLa/u+f+vPfx9eszSGNXZo5AH6vlcXW36gsqykrzViwAIPYL3r3nXd63v5m6i9J2+VaT8viWGNHZQbYE97+KdjHPIGKH0XPSyL7eXSjPk2YZlsN03Tq21OjLAs598ZggIT2MpMbW3IMICFN0Dsv4xpfUbfAvIAK9wAcOAtAMgDwJHzAIACAB4AUADAAwAKAHgAQAEADwAoAOABAAUAPACgAIAHABQA8ACAAgAeAFAAwAMACgB4AEABAA8AKADgAQAFADwAoACABwAUAPAAgAIAHgBQAMADAAoAeABAAQAPACgA4AEABQA8AKAAgAcAFADwANCe/0of1jQ8XY5YAAAAAElFTkSuQmCC";
 	public static final String pressDeleteText = "iVBORw0KGgoAAAANSUhEUgAAAYAAAAAQCAYAAAAf1qhIAAAAxHpUWHRSYXcgcHJvZmlsZSB0eXBlIGV4aWYAAHjabVBbDsMgDPvnFDtCXoVwHLp20m6w489AkNZtlnDcJDUh6Xw9H+nWIWzJtuK55kyAVavSIJwm2mAmGzzgS/E1nyISCVKKqPFDnpFXfjVG5Aa1fRj5PQr7tVAt/P3LKC7SPpFAHGFUw0hlFjgM2nwW5erl8wn7SVf4PKnTHq5jIvr9toLtHRvuUZFTWQmsmucA2o8lbRAFjERvREPP+GCOSbCQf3taSG9BflnMtBtpAwAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAilJREFUeNrtXFsSgyAMrI735GyetP1yhnEoCWQDUXb/HApsXiQg9vMhCIIglsSWUvqWGs7z3J4gQIl/zv2ffNfv7u0WuVNK38h6i85vBf6z4mvE3D32GamT2f4T0X/3nNB5ntv1XFs4I+HOv+ZUuXy1/qhEFD1RPnXxfCpmBv+IxTWyTmb7j2b+lNJ3NM/9bVsaTQJ7chVJEASBwrGq4EwCBEGsviaJCeCqpO/n5dI5O7IdvRVDjn3nnusLJV+tv2QfKz+N/S38tfP/49/yjOJf4i6Nb9nae8ePp3165UStHwh+3vFXkx0Rn7X+GyqopKDobW8xkMRXUjDiHYBm7Jb5NP2lZys/zfi9/LVctfx75LHa2RovI/TXolekfazxO5ufd/xZ7WPV36HNQsjqXOrvVf2Xbv0Q47eqKx2/IYqLaPrj8el74vdAGbZ2nbT0dvuaS2qn89qPEGaOr7Vv5MQ8k9so/bEweu9iX/OfAzmRtu0ilCeBWjvhn7g8x9fYN6qtpePEGbb30B9jbZ21I/effVWlSIHMioggiLfDJQHkWw7p4wb0xw8tL1u8Fn/vDzqs44+0Sc9Yo30meqGC1p+3/qPbZza/kfNLc22tZ4ulhXXmNVD0X0FYtsW919hQMkq3XHr4Id7NoOyv4V+6+YDUf2187S20ET7eEsfe9vGWLzo/zfwI+7T4H4/8iGWw0o6BoH9NPwIiCIIg4oPbAOL11Rm3vgT9q4wf9EvmXAdD8AMAAAAASUVORK5CYII=";
 
@@ -50,6 +50,15 @@ public class EarlyLoadScreen {
 
 	private static ITextureGL finalTexture = null;
 
+	private static float flowerSize(int width, int height) {
+		int most = Math.round(3 * Math.max(PlatformInput.getDPI(), 0.5f));
+		int scale = 1;
+		while(scale < most && width / (scale + 1) >= 320 && height / (scale + 1) >= 240) {
+			++scale;
+		}
+		return 360.0f * scale;
+	}
+
 	public static void paintScreen(int glesVers, boolean vaos, boolean showPressDeleteText) {
 		boolean gles3 = glesVers >= 300;
 		
@@ -58,17 +67,17 @@ public class EarlyLoadScreen {
 		ITextureGL tex = _wglGenTextures();
 		_wglActiveTexture(GL_TEXTURE0);
 		_wglBindTexture(GL_TEXTURE_2D, tex);
-		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		
 		ImageData img = PlatformAssets.loadImageFile(Base64.decodeBase64(loadScreen));
-		ByteBuffer upload = PlatformRuntime.allocateByteBuffer(192*192*4);
+		ByteBuffer upload = PlatformRuntime.allocateByteBuffer(img.width * img.height * 4);
 		IntBuffer pixelUpload = upload.asIntBuffer();
 		pixelUpload.put(img.pixels);
 		pixelUpload.flip();
-		_wglTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 192, 192, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixelUpload);
+		_wglTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, img.width, img.height, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixelUpload);
 		
 		pressDeleteTexture = _wglGenTextures();
 		_wglBindTexture(GL_TEXTURE_2D, pressDeleteTexture);
@@ -165,20 +174,15 @@ public class EarlyLoadScreen {
 
 		int width = PlatformInput.getWindowWidth();
 		int height = PlatformInput.getWindowHeight();
-		float x, y;
-		if(width > height) {
-			x = (float)width / (float)height;
-			y = 1.0f;
-		}else {
-			x = 1.0f;
-			y = (float)height / (float)width;
-		}
+		float size = flowerSize(width, height);
+		float x = width / size;
+		float y = height / size;
 		
 		_wglActiveTexture(GL_TEXTURE0);
 		_wglBindTexture(GL_TEXTURE_2D, tex);
 		
 		_wglViewport(0, 0, width, height);
-		_wglClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+		_wglClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		_wglClear(GL_COLOR_BUFFER_BIT);
 
 		_wglUseProgram(program);
@@ -245,7 +249,7 @@ public class EarlyLoadScreen {
 		_wglBindTexture(GL_TEXTURE_2D, tex);
 		
 		_wglViewport(0, 0, width, height);
-		_wglClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+		_wglClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		_wglClear(GL_COLOR_BUFFER_BIT);
 		
 		_wglUniform2f(_wglGetUniformLocation(program, "aspect"), x, y);
@@ -287,8 +291,8 @@ public class EarlyLoadScreen {
 		finalTexture = _wglGenTextures();
 		_wglActiveTexture(GL_TEXTURE0);
 		_wglBindTexture(GL_TEXTURE_2D, finalTexture);
-		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
 		_wglTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 		IntBuffer upload = PlatformRuntime.allocateIntBuffer(img.width * img.height);
@@ -306,20 +310,15 @@ public class EarlyLoadScreen {
 
 		int width = PlatformInput.getWindowWidth();
 		int height = PlatformInput.getWindowHeight();
-		float x, y;
-		if(width > height) {
-			x = (float)width / (float)height;
-			y = 1.0f;
-		}else {
-			x = 1.0f;
-			y = (float)height / (float)width;
-		}
+		float size = flowerSize(width, height);
+		float x = width / size;
+		float y = height / size;
 		
 		_wglActiveTexture(GL_TEXTURE0);
 		_wglBindTexture(GL_TEXTURE_2D, finalTexture);
 		
 		_wglViewport(0, 0, width, height);
-		_wglClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+		_wglClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		_wglClear(GL_COLOR_BUFFER_BIT);
 		
 		_wglUniform2f(_wglGetUniformLocation(program, "aspect"), x, y);
