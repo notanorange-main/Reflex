@@ -13,7 +13,10 @@ import reflex.client.feature.module.ModuleManager;
 import velour.base.color.Colors;
 import velour.base.effect.MenuBlur;
 import velour.base.motion.Animation;
-import velour.v1.theme.Style;
+import velour.v2.theme.Fade;
+import velour.v2.theme.Palette;
+import velour.v2.theme.Style;
+import velour.v2.theme.Words;
 
 /**
  * The screen for dragging HUD stuff around
@@ -66,6 +69,10 @@ public class HudEditor extends GuiScreen {
                 module.draw();
             }
         }
+
+        Fade.set(show.get());
+        Words.centered("Drag to move", width / 2.0, height - 18, Fade.color(Palette.TEXT));
+        Fade.set(1);
     }
 
     protected void mouseClicked(int mouseX, int mouseY, int button) {
