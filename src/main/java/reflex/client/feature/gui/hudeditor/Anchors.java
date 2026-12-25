@@ -17,7 +17,7 @@ import velour.v2.theme.Palette;
 import velour.v2.theme.Style;
 
 public class Anchors {
-    private static final int REACH = 60;
+    private static final int REACH = 150;
     private static final int EDGE = 13;
     private static final double SIZE = 7.5;
 
