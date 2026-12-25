@@ -49,7 +49,7 @@ public class SearchField {
         double line = (width - 6) * t;
         Rects.fill(x + (width - line) / 2, y + HEIGHT - 1, line, 1, Fade.color(Palette.ON));
 
-        SEARCH.draw(x + 5, y + 4, 10, Fade.color(bright));
+        SEARCH.middle(x + 10, y + 9, 10, Fade.color(bright));
         if (typed.length() == 0) {
             Words.draw("Search", x + 21, y + 5.5, Fade.color(open ? Colors.fade(Palette.QUIET, 0.6) : bright));
         } else {
@@ -61,7 +61,7 @@ public class SearchField {
         }
         if (open) {
             int cross = Fade.color(Colors.fade(clearSpot.has(mouseX, mouseY) ? Palette.TEXT : Palette.QUIET, t));
-            CLOSE.draw(right - 15, y + 4, 10, cross);
+            CLOSE.middle(right - 9, y + 9, 10, cross);
         }
     }
 

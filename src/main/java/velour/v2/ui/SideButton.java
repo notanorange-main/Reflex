@@ -14,7 +14,7 @@ import velour.v2.theme.Style;
 import velour.v2.theme.Words;
 
 public class SideButton {
-    public static final int HEIGHT = 18;
+    public static final int HEIGHT = 17;
 
     private final Svg icon;
     private final String name;
@@ -31,8 +31,8 @@ public class SideButton {
         glow.to(lit || spot.has(mouseX, mouseY) ? 1 : 0);
 
         int color = Fade.color(Colors.mix(Palette.QUIET, Palette.TEXT, glow.get()));
-        icon.draw(x + 4, y + 4, 10, color);
-        Words.draw(name, x + 20, y + 5.5, color);
+        icon.middle(x + 10, y + 8.5, 10, color);
+        Words.draw(name, x + 19, y + 5.2, color);
     }
 
     public boolean click(int mouseX, int mouseY) {

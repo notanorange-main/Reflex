@@ -5,46 +5,33 @@
 
 package velour.v2.ui;
 
-import velour.base.color.Colors;
 import velour.base.draw.Rects;
 import velour.base.draw.Transform;
-import velour.base.effect.Glass;
 import velour.base.motion.Animation;
 import velour.v2.theme.Fade;
 import velour.v2.theme.Palette;
 import velour.v2.theme.Style;
-import velour.v2.theme.Words;
 
 public class Panel {
-    private final String title;
     private final int width;
     private final int height;
 
     private final Animation show = Style.slide();
     private boolean open = true;
 
-    public Panel(String title, int width, int height) {
-        this.title = title;
+    public Panel(int width, int height) {
         this.width = width;
         this.height = height;
     }
 
-    public void begin(int x, int y, boolean blur) {
+    public void begin(double x, double y) {
         show.to(open ? 1 : 0);
         double s = show.get();
 
         Fade.set(s);
         Transform.push();
-        Transform.move(0, 12 * (1 - s));
-
-        if (blur) {
-            Glass.draw(x, y, width, height, Style.PANEL_ROUND, Palette.GLASS, s);
-        } else {
-            Rects.rounded(x, y, width, height, Style.PANEL_ROUND, Colors.fade(0xFF000000, Palette.GLASS * s));
-        }
+        Transform.move(0, 10 * (1 - s));
         Rects.rounded(x, y, width, height, Style.PANEL_ROUND, Fade.color(Palette.PANEL));
-        Rects.outline(x, y, width, height, Style.PANEL_ROUND, 1, Fade.color(Palette.EDGE));
-        Words.draw(title, x + 12, y + 11, Fade.color(Palette.TEXT));
     }
 
     public void end() {
@@ -58,6 +45,14 @@ public class Panel {
 
     public void close() {
         open = false;
+    }
+
+    public void jump(double amount) {
+        show.set(amount);
+    }
+
+    public double shown() {
+        return show.get();
     }
 
     public boolean isOpen() {

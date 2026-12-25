@@ -15,6 +15,9 @@ public class Setting {
     // Which option is picked
     public int index;
 
+    private Setting needs;
+    private int needsPicked;
+
     public Setting(String name, String... options) {
         this.name = name;
         this.options = options;
@@ -27,6 +30,19 @@ public class Setting {
 
     public String get() {
         return options[index];
+    }
+
+    public void onlyWhen(Setting other, int picked) {
+        needs = other;
+        needsPicked = picked;
+    }
+
+    public boolean shows() {
+        return needs == null || needs.index == needsPicked;
+    }
+
+    public boolean saves() {
+        return true;
     }
 
     //Used when loading, does nothing if the option doesnt exist anymore

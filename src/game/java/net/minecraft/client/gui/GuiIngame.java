@@ -58,6 +58,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StringUtils;
 import net.minecraft.world.border.WorldBorder;
 import reflex.client.Reflex;
+import reflex.client.feature.hud.impl.bossbar.BossBarModule;
 import reflex.client.feature.module.impl.hotbar.SmoothHotbarModule;
 import reflex.client.feature.module.impl.tab.TabSlide;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
@@ -780,6 +781,9 @@ public class GuiIngame extends Gui {
 	private void renderBossHealth() {
 		if (BossStatus.bossName != null && BossStatus.statusBarTime > 0) {
 			--BossStatus.statusBarTime;
+			if (BossBarModule.on()) {
+				return;
+			}
 			int i = mc.scaledResolution.getScaledWidth();
 			short short1 = 182;
 			int j = i / 2 - short1 / 2;

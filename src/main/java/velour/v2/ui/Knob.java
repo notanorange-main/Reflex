@@ -27,8 +27,8 @@ public class Knob {
         slide.to(on ? 1 : 0);
         double t = slide.get();
 
-        Rects.rounded(x, y, WIDTH, HEIGHT, HEIGHT / 2.0, Fade.color(Colors.mix(Palette.BOX_HOVER, Palette.ON, t)));
-        Circles.fill(x + 6 + 11 * t, y + 6, 4, Fade.color(Colors.mix(Palette.TEXT, Palette.DOT, t)));
+        Rects.rounded(x, y, WIDTH, HEIGHT, HEIGHT / 2.0, Fade.color(Colors.mix(0x29FFFFFF, 0x8FFFFFFF, t)));
+        Circles.fill(x + 6 + 11 * t, y + 6, 4, Fade.color(Palette.TEXT));
         return t;
     }
 }

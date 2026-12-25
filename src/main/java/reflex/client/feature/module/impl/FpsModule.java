@@ -6,52 +6,35 @@
 package reflex.client.feature.module.impl;
 
 import net.minecraft.client.Minecraft;
-import reflex.client.feature.module.Module;
+import reflex.client.feature.hud.TextHud;
 import reflex.client.feature.module.Setting;
+import reflex.client.feature.module.setting.SwitchSetting;
 
 /**
  * Shows your fps
  */
-public class FpsModule extends Module {
-    private static final int[] COLORS = { 0xFFFFFF, 0xFF5555, 0x55FF55, 0x55FFFF, 0xFFFF55 };
-
-    private final Setting color = addSetting(new Setting("Color", "White", "Red", "Green", "Aqua", "Yellow"));
-    private final Setting shadow = addSetting(new Setting("Shadow", "ON", "OFF"));
-    private final Setting lower = addSetting(new Setting("lower fps", "OFF", "ON"));
+public class FpsModule extends TextHud {
+    private final Setting text = new Setting("Text", "FPS: 60", "60 FPS", "60");
+    private final SwitchSetting lower = new SwitchSetting("lower fps", false);
 
     public FpsModule() {
         super("FPS");
+        addSetting(color);
+        addSetting(text);
+        addLook();
+        addSetting(lower);
 
         enabled = true;
         x = 2;
         y = 2;
     }
 
-    public void draw() {
-        Minecraft mc = Minecraft.getMinecraft();
-        int rgb = COLORS[color.index];
-
-        if (shadow.get().equals("ON")) {
-            mc.fontRendererObj.drawStringWithShadow(text(), x, y, rgb);
-        } else {
-            mc.fontRendererObj.drawString(text(), x, y, rgb);
-        }
-    }
-
-    public int getWidth() {
-        return Minecraft.getMinecraft().fontRendererObj.getStringWidth(text());
-    }
-
-    public int getHeight() {
-        return 9;
-    }
-
-    private String text() {
+    protected String[] lines() {
         int fps = Minecraft.getDebugFPS();
-        if (lower.get().equals("ON")) {
+        if (lower.isOn()) {
             fps = Math.max(0, fps - 20);
         }
 
-        return "FPS: " + fps;
+        return new String[] { text.get().replace("60", String.valueOf(fps)) };
     }
 }

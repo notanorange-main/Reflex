@@ -15,28 +15,36 @@ import velour.v2.theme.Style;
 import velour.v2.theme.Words;
 
 public class Tabs {
-    public static final int EACH = 20;
+    public static final int EACH = 19;
+    private static final int TALL = 17;
 
     private final String[] names;
     private int picked = 0;
 
     private final Spot spot = new Spot();
     private final Animation box = Style.slide();
+    private final Animation show = Style.slide();
 
     public Tabs(String[] names) {
         this.names = names;
+        show.set(1);
     }
 
-    public void draw(int x, int y, int width) {
+    public void draw(int x, int y, int width, int mouseX, int mouseY, boolean lit) {
         spot.set(x, y, width, names.length * EACH);
         box.to(picked);
+        show.to(lit ? 1 : 0);
         double at = box.get();
+        int hovered = spot.has(mouseX, mouseY) ? (mouseY - y) / EACH : -1;
 
-        Rects.rounded(x, y + at * EACH, width, EACH - 2, Style.ROUND, Fade.color(Palette.BOX_HOVER));
+        Rects.rounded(x, y + at * EACH, width, TALL, Style.ROUND, Colors.fade(Fade.color(0x3DFFFFFF), show.get()));
         for (int i = 0; i < names.length; i++) {
-            double near = 1 - Numbers.clamp(Math.abs(at - i));
+            if (i == hovered && i != picked) {
+                Rects.rounded(x, y + i * EACH, width, TALL, Style.ROUND, Fade.color(Palette.BOX));
+            }
+            double near = i == hovered ? 1 : (1 - Numbers.clamp(Math.abs(at - i))) * show.get();
             int color = Colors.mix(Palette.QUIET, Palette.TEXT, near);
-            Words.draw(names[i], x + 7, y + i * EACH + 5.5, Fade.color(color));
+            Words.draw(names[i], x + 7, y + i * EACH + 5.2, Fade.color(color));
         }
     }
 

@@ -73,6 +73,12 @@ public class Svg {
         GlStateManager.disableBlend();
     }
 
+    public void middle(double x, double y, double size, int color) {
+        int scale = Minecraft.getMinecraft().scaledResolution.getScaleFactor();
+        double tall = Math.max(12, Math.round(size * 1.1 * scale / 12) * 12) / (double) scale;
+        draw(x - tall / 2, y - tall / 2, tall, color);
+    }
+
     public double width(double height) {
         load();
         return height * file.shape();

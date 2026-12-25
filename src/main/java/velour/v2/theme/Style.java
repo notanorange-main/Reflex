@@ -10,7 +10,7 @@ import velour.base.motion.Easing;
 import velour.base.motion.Follow;
 
 public class Style {
-    public static double PANEL_ROUND = 5;
+    public static double PANEL_ROUND = 6;
     public static double ROUND = 3;
 
     public static double SPEED = 300;

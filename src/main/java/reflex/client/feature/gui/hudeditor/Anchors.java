@@ -34,8 +34,8 @@ public class Anchors {
         int best = -1;
         double closest = REACH;
         for (int i = 0; i < 9; i++) {
-            double x = module.x + (module.getWidth() - width) * (i % 3) / 2.0;
-            double y = module.y + (module.getHeight() - height) * (i / 3) / 2.0;
+            double x = module.x + (module.wide() - width) * (i % 3) / 2.0;
+            double y = module.y + (module.tall() - height) * (i / 3) / 2.0;
             double away = Math.sqrt(x * x + y * y);
             if (away < closest) {
                 closest = away;
@@ -67,18 +67,17 @@ public class Anchors {
         if (length > SIZE) {
             double end = 1 - SIZE / length;
             Lines.draw(fromX, fromY, fromX + (x - fromX) * end, fromY + (y - fromY) * end, 0.75,
-                    color(Palette.ON, s));
+                    color(0x99FFFFFF, s));
         }
-        Circles.fill(x, y, SIZE, color(Palette.BOX_HOVER, s));
-        Circles.ring(x, y, SIZE, 0.5, color(Palette.ON, s));
-        icon.draw(x - 4.5, y - 4.5, 9, color(Palette.TEXT, s));
+        Circles.fill(x, y, SIZE, color(0x3DFFFFFF, s));
+        icon.middle(x, y, 9, color(Palette.TEXT, s));
     }
 
     private void follow(Module module, int pad, int width, int height) {
         double left = module.x - pad;
         double top = module.y - pad;
-        double right = module.x + module.getWidth() + pad;
-        double bottom = module.y + module.getHeight() + pad;
+        double right = module.x + module.wide() + pad;
+        double bottom = module.y + module.tall() + pad;
 
         double x = keep(width * (found % 3) / 2.0, EDGE, width - EDGE);
         double y = keep(height * (found / 3) / 2.0, EDGE, height - EDGE);

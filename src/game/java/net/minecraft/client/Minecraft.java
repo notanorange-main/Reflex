@@ -1309,6 +1309,7 @@ public class Minecraft implements IThreadListener {
 					int i = Mouse.getEventButton();
 					KeyBinding.setKeyBindState(i - 100, Mouse.getEventButtonState());
 					if (Mouse.getEventButtonState()) {
+						Reflex.INSTANCE.onMouse(i);
 						PointerInputAbstraction.enterMouseModeHook();
 						if (this.thePlayer.isSpectator() && i == 2) {
 							this.ingameGUI.getSpectatorGui().func_175261_b();

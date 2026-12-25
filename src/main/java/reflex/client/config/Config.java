@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import reflex.client.feature.gui.clickgui.ClickGui;
+import reflex.client.feature.hud.impl.custom.Customs;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
 import reflex.client.feature.module.Setting;
@@ -28,9 +29,12 @@ public class Config {
             line(out, module, "x", String.valueOf(module.awayX));
             line(out, module, "y", String.valueOf(module.awayY));
             line(out, module, "anchor", String.valueOf(module.anchor));
+            line(out, module, "size", String.valueOf(module.size));
 
             for (Setting setting : module.settings) {
-                line(out, module, setting.name, setting.get());
+                if (setting.saves()) {
+                    line(out, module, setting.name, setting.get());
+                }
             }
         }
 
@@ -63,10 +67,12 @@ public class Config {
                 ClickGui.load(key, value);
             }
 
-            for (Module module : moduleManager.modules) {
-                if (module.name.equals(moduleName)) {
-                    apply(module, key, value);
-                }
+            Module module = moduleManager.find(moduleName);
+            if (module == null && Customs.kind(moduleName) != null) {
+                module = Customs.add(moduleManager, moduleName);
+            }
+            if (module != null) {
+                apply(module, key, value);
             }
         }
     }
@@ -86,6 +92,8 @@ public class Config {
             module.awayY = Integer.parseInt(value);
         } else if (key.equals("anchor")) {
             module.anchor = Integer.parseInt(value);
+        } else if (key.equals("size")) {
+            module.size = Double.parseDouble(value);
         } else {
             for (Setting setting : module.settings) {
                 if (setting.name.equals(key)) {

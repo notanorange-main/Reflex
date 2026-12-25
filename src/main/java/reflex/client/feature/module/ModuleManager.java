@@ -5,6 +5,11 @@
 
 package reflex.client.feature.module;
 
+import reflex.client.feature.hud.impl.armor.ArmorModule;
+import reflex.client.feature.hud.impl.bossbar.BossBarModule;
+import reflex.client.feature.hud.impl.coords.CoordsModule;
+import reflex.client.feature.hud.impl.cps.CpsModule;
+import reflex.client.feature.hud.impl.keystrokes.KeystrokesModule;
 import reflex.client.feature.hud.impl.music.MusicModule;
 import reflex.client.feature.module.impl.*;
 import reflex.client.feature.module.impl.blur.MenuBlurModule;
@@ -32,6 +37,12 @@ public class ModuleManager {
     // lets other places load mods
     public void loadMods() {
         register(new FpsModule(), "HUD", "chart-no-axes-column");
+        register(new CoordsModule(), "HUD", "map-pin");
+        register(new CpsModule(), "HUD", "mouse-pointer-click");
+        register(new KeystrokesModule(), "HUD", "keyboard");
+        register(music, "HUD", "sixteenth-notes");
+        register(new BossBarModule(), "HUD", "skull");
+        register(new ArmorModule(), "HUD", "shield");
         register(new TabSlideModule(), "Smooth", "list");
         register(new SmoothChatModule(), "Smooth", "message-square");
         register(new MotionBlurModule(), "Visual", "wind");
@@ -40,9 +51,17 @@ public class ModuleManager {
         register(new SmoothZoomModule(), "Smooth", "zoom-in");
         register(new SmoothHotbarModule(), "Smooth", "rectangle-ellipsis");
         register(new FramePacingModule(), "FPS", "gauge");
-        register(music, "HUD", "sixteenth-notes");
         // register(new ChunkSlideModule()); This is too buggy i'll fix this later
     }//yes I am so fucking lazy im not making a category and manually typing it and im using icons i found off lucide
+
+    public Module find(String name) {
+        for (Module module : modules) {
+            if (module.name.equals(name)) {
+                return module;
+            }
+        }
+        return null;
+    }
 
     // adds a module to the list
     public void register(Module module, String category, String icon) {

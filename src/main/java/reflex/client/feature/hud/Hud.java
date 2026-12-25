@@ -33,7 +33,7 @@ public class Hud {
         for (Module module : moduleManager.modules) {
             if (module.enabled) {
                 module.place(size.getScaledWidth(), size.getScaledHeight());
-                module.draw();
+                module.render();
             }
         }
     }

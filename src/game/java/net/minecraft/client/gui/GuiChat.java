@@ -24,6 +24,7 @@ import net.minecraft.util.ChatComponentText;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
+import reflex.client.Reflex;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -182,6 +183,9 @@ public class GuiChat extends GuiScreenVisualViewport {
 
 	protected void mouseClicked0(int parInt1, int parInt2, int parInt3) {
 		if (parInt3 == 0) {
+			if (Reflex.INSTANCE.onChatClick(parInt1, parInt2)) {
+				return;
+			}
 			IChatComponent ichatcomponent = this.mc.ingameGUI.getChatGUI()
 					.getChatComponent(PointerInputAbstraction.getVCursorX(), PointerInputAbstraction.getVCursorY());
 			if (this.handleComponentClick(ichatcomponent)) {

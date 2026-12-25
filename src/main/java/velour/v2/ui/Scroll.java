@@ -23,6 +23,11 @@ public class Scroll {
     private double most = 0;
     private final Follow at = Style.chase();
 
+    private boolean held = false;
+    private boolean moved = false;
+    private int heldY;
+    private double heldAt;
+
     public void begin(int x, int y, int width, int height, int tall) {
         this.x = x;
         this.y = y;
@@ -45,13 +50,41 @@ public class Scroll {
         if (most > 0) {
             double size = height * height / (height + most);
             double spot = (height - size) * at.get() / most;
-            Rects.rounded(x + width + 3, y + spot, 2, size, 1, Fade.color(Palette.BOX_HOVER));
+            Rects.rounded(x + width + 2, y + spot, 1.5, size, 0.75, Fade.color(0x80FFFFFF));
         }
     }
 
     public int mouse(int mouseX, int mouseY) {
         boolean over = mouseX >= x - 2 && mouseX < x + width + 2 && mouseY >= y && mouseY < y + height;
         return over ? mouseY + (int) Math.round(wanted) : -9999;
+    }
+
+    public void grab(int mouseX, int mouseY) {
+        held = mouse(mouseX, mouseY) != -9999;
+        moved = false;
+        heldY = mouseY;
+        heldAt = wanted;
+    }
+
+    public void drag(int mouseY) {
+        if (Math.abs(mouseY - heldY) > 4) {
+            moved = true;
+        }
+        if (held && moved) {
+            wanted = Math.max(0, Math.min(most, heldAt + heldY - mouseY));
+            at.set(wanted);
+        }
+    }
+
+    public boolean drop() {
+        boolean was = held && moved;
+        held = false;
+        moved = false;
+        return was;
+    }
+
+    public boolean moves() {
+        return most > 0;
     }
 
     public void wheel(int amount) {

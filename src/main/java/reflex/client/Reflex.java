@@ -10,7 +10,10 @@ import net.minecraft.client.Minecraft;
 import reflex.client.config.Config;
 import reflex.client.feature.gui.clickgui.ClickGui;
 import reflex.client.feature.hud.Hud;
+import reflex.client.feature.hud.impl.cps.Clicks;
+import reflex.client.feature.hud.impl.custom.CustomButton;
 import reflex.client.feature.hud.impl.music.MusicScreen;
+import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
 
 /**
@@ -60,6 +63,20 @@ public class Reflex {
         Minecraft.getMinecraft().displayGuiScreen(new ClickGui(moduleManager));
     }
 
+    public void onMouse(int button) {
+        Clicks.add(button);
+    }
+
+    public boolean onChatClick(int mouseX, int mouseY) {
+        for (Module module : moduleManager.modules) {
+            if (module.enabled && module instanceof CustomButton && ((CustomButton) module).has(mouseX, mouseY)) {
+                ((CustomButton) module).press();
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Called in Minecraft.runTick() when a key gets pressed
     public void onKey(int key) {
         Minecraft mc = Minecraft.getMinecraft();
@@ -68,6 +85,14 @@ public class Reflex {
         if (key == KeyboardConstants.KEY_RSHIFT && mc.currentScreen == null) {
             mc.displayGuiScreen(new ClickGui(moduleManager));
         }
+        if (mc.currentScreen == null) {
+            for (Module module : moduleManager.modules) {
+                if (module.enabled && module instanceof CustomButton && ((CustomButton) module).key() == key) {
+                    ((CustomButton) module).press();
+                }
+            }
+        }
+
         if (key == KeyboardConstants.KEY_M && mc.currentScreen == null && moduleManager.music.enabled) {
             mc.displayGuiScreen(new MusicScreen(moduleManager.music));
         }

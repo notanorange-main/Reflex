@@ -6,15 +6,14 @@
 package reflex.client.feature.hud.impl.music;
 
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformMusic;
-import velour.base.color.Colors;
 import velour.base.draw.Circles;
 import velour.base.draw.Rects;
-import velour.base.draw.Text;
 import velour.base.motion.Follow;
 import velour.base.motion.Numbers;
 import velour.base.svg.Svg;
-import velour.v1.theme.Palette;
-import velour.v1.theme.Style;
+import velour.v2.theme.Palette;
+import velour.v2.theme.Style;
+import velour.v2.theme.Words;
 
 /**
  * the song + the buttons
@@ -32,24 +31,24 @@ public class MusicCard {
     private int x;
     private int y;
 
-    public void draw(int x, int y, int mouseX, int mouseY) {
+    public void draw(int x, int y, int background, int mouseX, int mouseY) {
         this.x = x;
         this.y = y;
 
-        Rects.rounded(x, y, WIDTH, HEIGHT, Style.ROUND, Colors.fade(Palette.BAR, 0.8));
-        Text.draw(fit(title(), WIDTH - 12), x + 6, y + 6, Palette.TEXT);
-        Text.draw(fit(artist(), WIDTH - 12), x + 6, y + 18, Palette.QUIET);
+        Rects.rounded(x, y, WIDTH, HEIGHT, Style.ROUND, background);
+        Words.draw(fit(title(), WIDTH - 12), x + 6, y + 6, Palette.TEXT);
+        Words.draw(fit(artist(), WIDTH - 12), x + 6, y + 18, Palette.QUIET);
 
         double length = PlatformMusic.length();
         double time = PlatformMusic.time();
         bar.to(length > 0 ? Numbers.clamp(time / length) : 0);
         double done = (WIDTH - 12) * bar.get();
-        Rects.rounded(x + 6, y + 32, WIDTH - 12, 2, 1, Palette.OFF);
-        Rects.rounded(x + 6, y + 32, done, 2, 1, Palette.WINE);
+        Rects.rounded(x + 6, y + 32, WIDTH - 12, 2, 1, Palette.BOX_HOVER);
+        Rects.rounded(x + 6, y + 32, done, 2, 1, Palette.TEXT);
         Circles.fill(x + 6 + done, y + 33, 2.5, Palette.TEXT);
 
-        Text.draw(clock(time), x + 6, y + 43, Palette.QUIET);
-        Text.right(clock(length), x + WIDTH - 6, y + 43, Palette.QUIET);
+        Words.draw(clock(time), x + 6, y + 43, Palette.QUIET);
+        Words.right(clock(length), x + WIDTH - 6, y + 43, Palette.QUIET);
         button(BACK, -22, mouseX, mouseY);
         button(PlatformMusic.playing() ? PAUSE : PLAY, 0, mouseX, mouseY);
         button(NEXT, 22, mouseX, mouseY);
@@ -74,8 +73,17 @@ public class MusicCard {
         return true;
     }
 
+    public static void small(int x, int y) {
+        BACK.draw(x + 5, y + 4, 14, Palette.TEXT);
+        PLAY.draw(x + 25, y + 4, 14, Palette.TEXT);
+        NEXT.draw(x + 45, y + 4, 14, Palette.TEXT);
+        Rects.rounded(x + 2, y + 27, 60, 3, 1.5, Palette.BOX_HOVER);
+        Rects.rounded(x + 2, y + 27, 22, 3, 1.5, Palette.TEXT);
+        Circles.fill(x + 24, y + 28.5, 3, Palette.TEXT);
+    }
+
     private void button(Svg icon, int side, int mouseX, int mouseY) {
-        int color = near(side, mouseX, mouseY) ? Palette.WINE_HOVER : Palette.TEXT;
+        int color = near(side, mouseX, mouseY) ? 0xFFFFFFFF : 0xE0F2F2F2;
         icon.draw(x + WIDTH / 2 + side - 5, y + 42, 10, color);
     }
 
@@ -105,11 +113,11 @@ public class MusicCard {
     }
 
     public static String fit(String text, int room) {
-        if (Text.width(text) <= room) {
+        if (Words.width(text) <= room) {
             return text;
         }
         String shown = text;
-        while (!shown.isEmpty() && Text.width(shown + "...") > room) {
+        while (!shown.isEmpty() && Words.width(shown + "...") > room) {
             shown = shown.substring(0, shown.length() - 1);
         }
         return shown + "...";

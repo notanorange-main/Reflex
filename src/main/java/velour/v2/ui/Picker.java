@@ -36,13 +36,13 @@ public class Picker {
         double p = pill.get();
         double each = (width - 4) / (double) options.length;
 
-        Rects.rounded(x, y, width, HEIGHT, Style.ROUND, Fade.color(Palette.HOLE));
+        Rects.rounded(x, y, width, HEIGHT, Style.ROUND, Fade.color(Palette.BOX));
         Rects.rounded(x + 2 + p * each, y + 2, each, HEIGHT - 4, Style.ROUND - 1,
-                Fade.color(Palette.ON));
+                Fade.color(Palette.PICKED));
 
         for (int i = 0; i < options.length; i++) {
             double near = 1 - Numbers.clamp(Math.abs(p - i));
-            int color = Colors.mix(Palette.QUIET, Palette.DOT, near);
+            int color = Colors.mix(Palette.QUIET, Palette.TEXT, near);
             Words.centered(options[i], x + 2 + (i + 0.5) * each, y + 6, Fade.color(color));
         }
     }

@@ -8,6 +8,7 @@ package reflex.client.feature.module;
 import java.util.ArrayList;
 import java.util.List;
 
+import velour.base.draw.Transform;
 import velour.base.svg.Svg;
 
 /**
@@ -35,6 +36,10 @@ public class Module {
     public int anchor;
     public int awayX;
     public int awayY;
+    public double size = 1;
+    public boolean custom;
+    protected boolean mini;
+    private int homeAnchor;
     private int homeX;
     private int homeY;
 
@@ -60,6 +65,7 @@ public class Module {
     public void setHome() {
         homeX = x;
         homeY = y;
+        homeAnchor = anchor;
         goHome();
     }
 
@@ -68,20 +74,53 @@ public class Module {
         y=homeY;
         awayX= homeX;
         awayY =  homeY;
-        anchor = 0;
+        anchor = homeAnchor;
+        size = 1;
     }
 
     public void stick(int anchor, int width, int height) {
         this.anchor = anchor;
-        awayX = x - (width - getWidth()) * (anchor % 3) / 2;
-        awayY = y - (height - getHeight()) * (anchor / 3) / 2;
+        awayX = x - (width - wide()) * (anchor % 3) / 2;
+        awayY = y - (height - tall()) * (anchor / 3) / 2;
     }
 
     public void place(int width, int height) {
-        int roomX= width- getWidth();
-        int roomY =height - getHeight();
+        int roomX = width - wide();
+        int roomY = height - tall();
         x = Math.max(0,Math.min(awayX + roomX * (anchor % 3) / 2, roomX));
         y = Math.max(0, Math.min(awayY + roomY * (anchor / 3) / 2, roomY));
+    }
+
+    public int wide() {
+        return (int) Math.round(getWidth() * size);
+    }
+
+    public int tall() {
+        return (int) Math.round(getHeight() * size);
+    }
+
+    public void render() {
+        Transform.push();
+        Transform.scale(x, y, size);
+        draw();
+        Transform.pop();
+    }
+
+    public void preview(double left, double top, double width, double height) {
+        int beforeX = x;
+        int beforeY = y;
+        x = 0;
+        y = 0;
+        mini = true;
+        double big = Math.min(width / Math.max(1, getWidth()), height / Math.max(1, getHeight()));
+        Transform.push();
+        Transform.move(left + (width - getWidth() * big) / 2, top + (height - getHeight() * big) / 2);
+        Transform.scale(0, 0, big);
+        draw();
+        Transform.pop();
+        mini = false;
+        x = beforeX;
+        y = beforeY;
     }
 
     public void draw() {
