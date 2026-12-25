@@ -32,6 +32,12 @@ public class Module {
     public int x;
     public int y;
 
+    public int anchor;
+    public int awayX;
+    public int awayY;
+    private int homeX;
+    private int homeY;
+
     // stuffs you can change about it
     public final List<Setting> settings = new ArrayList<Setting>();
 
@@ -49,6 +55,33 @@ public class Module {
     // Flips it on or off
     public void toggle() {
         enabled = !enabled;
+    }
+
+    public void setHome() {
+        homeX = x;
+        homeY = y;
+        goHome();
+    }
+
+    public void goHome() {
+        x=homeX;
+        y=homeY;
+        awayX= homeX;
+        awayY =  homeY;
+        anchor = 0;
+    }
+
+    public void stick(int anchor, int width, int height) {
+        this.anchor = anchor;
+        awayX = x - (width - getWidth()) * (anchor % 3) / 2;
+        awayY = y - (height - getHeight()) * (anchor / 3) / 2;
+    }
+
+    public void place(int width, int height) {
+        int roomX= width- getWidth();
+        int roomY =height - getHeight();
+        x = Math.max(0,Math.min(awayX + roomX * (anchor % 3) / 2, roomX));
+        y = Math.max(0, Math.min(awayY + roomY * (anchor / 3) / 2, roomY));
     }
 
     public void draw() {

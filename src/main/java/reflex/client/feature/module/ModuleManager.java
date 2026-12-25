@@ -48,6 +48,7 @@ public class ModuleManager {
     public void register(Module module, String category, String icon) {
         module.category = category;
         module.icon = new Svg(icon, false);
+        module.setHome();
         modules.add(module);
     }
 }

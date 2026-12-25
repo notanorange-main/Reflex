@@ -1,4 +1,8 @@
 Dec 25
++ Added Anchoring to the HudEditor.
++ Added text displaying what the Hud component is aswell as snapping.
++ Added rectangles behind hud elements in the Hud Editor.
++ Added text to the HudEditor.
 + New main menu.
 + New intro.
 + New panorama.
