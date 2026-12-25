@@ -10,7 +10,7 @@ import reflex.client.config.Config;
 import reflex.client.feature.gui.mainmenu.MainMenu;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
-import velour.base.color.Colors;
+import velour.base.draw.Rects;
 import velour.base.effect.MenuBlur;
 import velour.base.motion.Animation;
 import velour.v2.theme.Fade;
@@ -61,18 +61,25 @@ public class HudEditor extends GuiScreen {
             dragging.y = Math.max(0, Math.min(mouseY - grabY, height - dragging.getHeight()));
         }
 
+        Fade.set(show.get());
         for (Module module : moduleManager.modules) {
             if (module.enabled && module.getWidth() > 0) {
-                drawRect(module.x - 2, module.y - 2, module.x + module.getWidth() + 2,
-                        module.y + module.getHeight() + 2, Colors.fade(0x66FFFFFF, show.get()));
-
+                drawBox(module);
                 module.draw();
             }
         }
 
-        Fade.set(show.get());
         Words.centered("Drag to move", width / 2.0, height - 18, Fade.color(Palette.TEXT));
         Fade.set(1);
+    }
+
+    private void drawBox(Module module) {
+        int x = module.x - 2;
+        int y = module.y - 2;
+        int w = module.getWidth() + 2 * 2;
+        int h = module.getHeight() + 2 * 2;
+        Rects.rounded(x, y, w, h, Style.ROUND,Fade.color(Palette.BOX));
+        Rects.outline(x,y,w,h, Style.ROUND,0.5, Fade.color(Palette.EDGE));
     }
 
     protected void mouseClicked(int mouseX, int mouseY, int button) {
