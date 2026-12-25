@@ -8,7 +8,7 @@ package reflex.client.feature.module.impl.blur;
 import net.minecraft.client.Minecraft;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.Setting;
-import velour.effect.MenuBlur;
+import velour.base.effect.MenuBlur;
 
 /**
  * Blurs the game behind all menus

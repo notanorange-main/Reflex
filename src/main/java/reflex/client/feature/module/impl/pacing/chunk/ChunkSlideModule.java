@@ -7,7 +7,7 @@ package reflex.client.feature.module.impl.pacing.chunk;
 
 import net.minecraft.client.Minecraft;
 import reflex.client.feature.module.Module;
-import velour.motion.Easing;
+import velour.base.motion.Easing;
 
 /**
  * new chunks slide in satifsyinlinyl instead of tping in

@@ -7,7 +7,7 @@ package reflex.client.feature.module.impl.blur;
 
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.Setting;
-import velour.effect.MotionBlur;
+import velour.base.effect.MotionBlur;
 
 /**
  * Blurs the world when you turn

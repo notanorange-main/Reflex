@@ -8,7 +8,7 @@ package reflex.client.feature.module.impl.chat;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.Minecraft;
 import reflex.client.util.EaseOut;
-import velour.draw.Clip;
+import velour.base.draw.Clip;
 
 /**
  * New chat messages slide up, old slide out

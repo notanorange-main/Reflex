@@ -11,14 +11,14 @@ import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.internal.KeyboardConstants;
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformMusic;
 import net.minecraft.client.gui.GuiScreen;
-import velour.color.Colors;
-import velour.draw.Rects;
-import velour.draw.Text;
-import velour.svg.Svg;
-import velour.theme.Palette;
-import velour.theme.Style;
-import velour.ui.Button;
-import velour.ui.Scroll;
+import velour.base.color.Colors;
+import velour.base.draw.Rects;
+import velour.base.draw.Text;
+import velour.base.svg.Svg;
+import velour.v1.theme.Palette;
+import velour.v1.theme.Style;
+import velour.v1.ui.Button;
+import velour.v1.ui.Scroll;
 
 /**
  * press m, all ur songs are here

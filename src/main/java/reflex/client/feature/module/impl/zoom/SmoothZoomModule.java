@@ -6,8 +6,8 @@
 package reflex.client.feature.module.impl.zoom;
 
 import reflex.client.feature.module.Module;
-import velour.motion.Animation;
-import velour.theme.Style;
+import velour.base.motion.Animation;
+import velour.v1.theme.Style;
 
 /**
  * smooth zoom

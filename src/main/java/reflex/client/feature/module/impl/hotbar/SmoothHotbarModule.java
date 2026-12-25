@@ -7,8 +7,8 @@ package reflex.client.feature.module.impl.hotbar;
 
 import net.minecraft.client.Minecraft;
 import reflex.client.feature.module.Module;
-import velour.motion.Animation;
-import velour.theme.Style;
+import velour.base.motion.Animation;
+import velour.v1.theme.Style;
 
 /**
  * that box is your hotbar sldies now <3

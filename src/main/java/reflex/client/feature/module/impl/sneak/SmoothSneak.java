@@ -8,8 +8,8 @@ package reflex.client.feature.module.impl.sneak;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import reflex.client.feature.module.Module;
-import velour.motion.Animation;
-import velour.theme.Style;
+import velour.base.motion.Animation;
+import velour.v1.theme.Style;
 
 /**
  * Makes smoothing sneak isntead of like snapping down

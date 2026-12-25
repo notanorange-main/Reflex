@@ -8,7 +8,7 @@ package reflex.client.feature.module;
 import java.util.ArrayList;
 import java.util.List;
 
-import velour.svg.Svg;
+import velour.base.svg.Svg;
 
 /**
  * One thing in Reflex that can be turned on or off,

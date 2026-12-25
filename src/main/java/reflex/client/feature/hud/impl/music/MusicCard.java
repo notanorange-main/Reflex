@@ -6,15 +6,15 @@
 package reflex.client.feature.hud.impl.music;
 
 import net.lax1dude.eaglercraft.v1_8.internal.PlatformMusic;
-import velour.color.Colors;
-import velour.draw.Circles;
-import velour.draw.Rects;
-import velour.draw.Text;
-import velour.motion.Follow;
-import velour.motion.Numbers;
-import velour.svg.Svg;
-import velour.theme.Palette;
-import velour.theme.Style;
+import velour.base.color.Colors;
+import velour.base.draw.Circles;
+import velour.base.draw.Rects;
+import velour.base.draw.Text;
+import velour.base.motion.Follow;
+import velour.base.motion.Numbers;
+import velour.base.svg.Svg;
+import velour.v1.theme.Palette;
+import velour.v1.theme.Style;
 
 /**
  * the song + the buttons

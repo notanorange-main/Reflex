@@ -9,10 +9,10 @@ import net.minecraft.client.gui.GuiScreen;
 import reflex.client.config.Config;
 import reflex.client.feature.module.Module;
 import reflex.client.feature.module.ModuleManager;
-import velour.color.Colors;
-import velour.effect.MenuBlur;
-import velour.motion.Animation;
-import velour.theme.Style;
+import velour.base.color.Colors;
+import velour.base.effect.MenuBlur;
+import velour.base.motion.Animation;
+import velour.v1.theme.Style;
 
 /**
  * The screen for dragging HUD stuff around
