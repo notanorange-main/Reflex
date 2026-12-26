@@ -36,6 +36,7 @@ import net.minecraft.scoreboard.ScorePlayerTeam;
 import net.minecraft.scoreboard.Team;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
+import reflex.client.feature.module.impl.hit.HitColorModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -357,6 +358,9 @@ public abstract class RendererLivingEntity<T extends EntityLivingBase> extends R
 			float f4 = (float) (i & 255) / 255.0F;
 			GlStateManager.setShaderBlendSrc(f1, f1, f1, 1.0F);
 			GlStateManager.setShaderBlendAdd(f2 * f1 + 0.4F, f3 * f1, f4 * f1, 0.0f);
+			if (flag1 && HitColorModule.on()) {
+				HitColorModule.apply();
+			}
 			return true;
 		}
 	}

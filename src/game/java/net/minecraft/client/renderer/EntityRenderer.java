@@ -95,6 +95,7 @@ import reflex.client.feature.module.impl.blur.MenuBlurModule;
 import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChat;
 import reflex.client.feature.module.impl.hotbar.SmoothHotbarModule;
+import reflex.client.feature.module.impl.light.FullbrightModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlide;
 import reflex.client.feature.module.impl.zoom.SmoothZoomModule;
@@ -851,6 +852,9 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 						f10 = 0.0F;
 					}
 
+					f8 = FullbrightModule.light(f8);
+					f9 = FullbrightModule.light(f9);
+					f10 = FullbrightModule.light(f10);
 					short short1 = 255;
 					int j = (int) (f8 * 255.0F);
 					int k = (int) (f9 * 255.0F);

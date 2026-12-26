@@ -54,6 +54,7 @@ import net.minecraft.util.MovementInput;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.IInteractionObject;
 import net.minecraft.world.World;
+import reflex.client.feature.module.impl.toggle.ToggleSprintModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -673,10 +674,11 @@ public class EntityPlayerSP extends AbstractClientPlayer {
 				this.posZ - (double) this.width * 0.35D);
 		this.pushOutOfBlocks(this.posX + (double) this.width * 0.35D, this.getEntityBoundingBox().minY + 0.5D,
 				this.posZ + (double) this.width * 0.35D);
+		boolean sprintKey = ToggleSprintModule.sprint(this);
 		boolean flag3 = (float) this.getFoodStats().getFoodLevel() > 6.0F || this.capabilities.allowFlying;
 		if (this.onGround && !flag1 && !flag2 && this.movementInput.moveForward >= f && !this.isSprinting() && flag3
 				&& !this.isUsingItem() && !this.isPotionActive(Potion.blindness)) {
-			if (this.sprintToggleTimer <= 0 && !this.mc.gameSettings.keyBindSprint.isKeyDown()) {
+			if (this.sprintToggleTimer <= 0 && !sprintKey) {
 				this.sprintToggleTimer = 7;
 			} else {
 				this.setSprinting(true);
@@ -684,7 +686,7 @@ public class EntityPlayerSP extends AbstractClientPlayer {
 		}
 
 		if (!this.isSprinting() && this.movementInput.moveForward >= f && flag3 && !this.isUsingItem()
-				&& !this.isPotionActive(Potion.blindness) && this.mc.gameSettings.keyBindSprint.isKeyDown()) {
+				&& !this.isPotionActive(Potion.blindness) && sprintKey) {
 			this.setSprinting(true);
 		}
 

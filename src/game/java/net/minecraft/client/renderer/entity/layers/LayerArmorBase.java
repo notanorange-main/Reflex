@@ -21,6 +21,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.optifine.Config;
 import net.optifine.CustomItems;
+import reflex.client.feature.module.impl.hit.HitColorModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -73,7 +74,7 @@ public abstract class LayerArmorBase<T extends ModelBase> implements LayerRender
 	}
 
 	public boolean shouldCombineTextures() {
-		return false;
+		return HitColorModule.armor();
 	}
 
 	private void renderLayer(EntityLivingBase entitylivingbaseIn, float armorSlot, float parFloat2, float parFloat3,

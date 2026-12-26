@@ -1,4 +1,9 @@
 Dec 25
++ Toggle sprint and toggle sneak.
++ Toggle HUD.
++ Fullbright.
++ Hit color.
++ Movement tab in the Click Gui.
 + New look for every button, slider and text box.
 + New look for settings, pause menu and loading screens.
 + New multiplayer screen.

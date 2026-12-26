@@ -51,7 +51,7 @@ import velour.v2.ui.Tabs;
 public class ClickGui extends GuiScreen {
     public static final String CONFIG = "clickgui";
 
-    private static final String[] CATEGORIES = { "All", "HUD", "Smooth", "Visual", "FPS" };
+    private static final String[] CATEGORIES = { "All", "HUD", "Movement", "Smooth", "Visual", "FPS" };
     private static final int SIDE = 82;
     private static final int GAP = 4;
 
