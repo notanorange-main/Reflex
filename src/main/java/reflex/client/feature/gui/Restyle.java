@@ -6,6 +6,7 @@
 package reflex.client.feature.gui;
 
 import net.minecraft.client.Minecraft;
+import reflex.client.Reflex;
 import reflex.client.feature.gui.mainmenu.ColorText;
 import reflex.client.feature.gui.mainmenu.MainMenu;
 import velour.base.color.Colors;
@@ -23,6 +24,11 @@ public class Restyle {
     public static void background(int width, int height) {
         MainMenu.drawWorld();
         Rects.fill(0, 0, width, height, 0x59000000);
+        version(height);
+    }
+
+    public static void version(int height) {
+        Words.FONT.draw(Reflex.fullName(), 8, height - 10.8, Colors.fade(Palette.TEXT, 0.6));
     }
 
     public static void box(int x, int y, int width, int height, double glow, boolean enabled) {

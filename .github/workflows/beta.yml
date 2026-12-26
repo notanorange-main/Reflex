@@ -1,0 +1,123 @@
+name: Beta builds
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: rebuild one commit, leave empty for all the missing ones
+
+concurrency: beta
+
+env:
+  REPOS: Builds-1 Builds-2
+  KEEP: 80
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.find.outputs.todo }}
+      keep: ${{ steps.find.outputs.keep }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          for repo in $REPOS; do
+            gh api "repos/ReflexNextgen/$repo/contents" --jq '.[].name' >> ../done
+          done
+
+          if [ -n "$COMMIT" ]; then
+            git rev-parse "$COMMIT" > ../todo
+          else
+            touch ../todo
+            for commit in $(git rev-list -n $KEEP HEAD); do
+              if git cat-file -e $commit:gradlew && ! grep -q "^${commit:0:7}" ../done; then
+                echo $commit >> ../todo
+              fi
+            done
+          fi
+
+          cat ../todo
+          echo "todo=$(jq -Rn '[inputs]' -c ../todo)" >> $GITHUB_OUTPUT
+          echo "keep=$(git rev-list -n $KEEP HEAD | cut -c1-7 | xargs)" >> $GITHUB_OUTPUT
+
+  build:
+    needs: find
+    if: needs.find.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        commit: ${{ fromJSON(needs.find.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.commit }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: |
+          ID=$(git rev-parse HEAD | cut -c1-7)
+          echo "ID=$ID" >> $GITHUB_ENV
+          mkdir out
+          sed -i "s/CLIENT_VERSION = \".*\"/CLIENT_VERSION = \"$ID\"/" src/main/java/reflex/client/Reflex.java || true
+      - id: gradle
+        run: bash gradlew :target_teavm_javascript:makeMainOfflineDownload
+      - run: |
+          mv target_teavm_javascript/javascript/EaglercraftX_1.8_Offline_en_US.html out/$ID.html
+          git log -1 --format=%s | jq -R --arg id $ID --argjson time $(git log -1 --format=%ct) '{id: $id, text: ., time: $time}' > out/$ID.json
+      - if: failure() && steps.gradle.outcome == 'failure'
+        run: echo "didnt build" > out/$ID.broken
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-${{ env.ID }}
+          path: out
+
+  upload:
+    needs: [find, build]
+    if: always() && needs.build.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: new
+          merge-multiple: true
+      - env:
+          TOKEN: ${{ secrets.WEBSITE_TOKEN }}
+          IDS: ${{ needs.find.outputs.keep }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for repo in $REPOS; do
+            git clone --depth 1 https://x-access-token:$TOKEN@github.com/ReflexNextgen/$repo
+          done
+
+          repos=($REPOS)
+          for file in new/*; do
+            id=$(basename ${file%.*})
+            mv $file ${repos[16#$id % ${#repos[@]}]}/
+          done
+
+          for repo in $REPOS; do
+            cd $repo
+            git add .
+            for file in $(git ls-files '*.html'); do
+              id=${file%.html}
+              [[ $IDS == *$id* ]] || git rm -qf $id.*
+            done
+            find . -name '???????.json' -exec cat {} + | jq -s 'sort_by(-.time)' > builds.json
+            git add .
+            git diff --cached --quiet || git commit -qm "new builds"
+            git push
+            cd ..
+          done

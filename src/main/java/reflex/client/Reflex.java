@@ -23,7 +23,7 @@ import reflex.client.feature.module.ModuleManager;
 public class Reflex {
     public static final String CLIENT_NAME = "Reflex";
     public static final String EDITION = "Nextgen";
-    public static final String CLIENT_VERSION = "0.0.1";
+    public static final String CLIENT_VERSION = "dev";
 
     // The instance for Reflex, the game reaches Reflex through this,
     // so nothing else ever needs to create an object
