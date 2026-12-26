@@ -1,4 +1,6 @@
 Dec 25
++ New look for every button, slider and text box.
++ New look for settings, pause menu and loading screens.
 + New multiplayer screen.
 + Search for your servers.
 + New singleplayer screen.

@@ -1,6 +1,5 @@
 package net.minecraft.client.gui;
 
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.audio.SoundCategory;
@@ -128,11 +127,7 @@ public class GuiScreenOptionsSounds extends GuiScreen {
 							+ GuiScreenOptionsSounds.this.getSoundVolume(this.field_146153_r);
 				}
 
-				GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-				this.drawTexturedModalRect(this.xPosition + (int) (this.field_146156_o * (float) (this.width - 8)),
-						this.yPosition, 0, 66, 4, 20);
-				this.drawTexturedModalRect(this.xPosition + (int) (this.field_146156_o * (float) (this.width - 8)) + 4,
-						this.yPosition, 196, 66, 4, 20);
+				this.drawSlider(this.field_146156_o);
 			}
 		}
 

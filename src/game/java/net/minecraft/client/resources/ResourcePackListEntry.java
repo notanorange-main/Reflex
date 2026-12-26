@@ -15,6 +15,7 @@ import net.minecraft.client.gui.GuiYesNoCallback;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.util.ResourceLocation;
+import reflex.client.feature.gui.Restyle;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -112,18 +113,16 @@ public abstract class ResourcePackListEntry implements GuiListExtended.IGuiListE
 			}
 		}
 
-		int k2 = this.mc.fontRendererObj.getStringWidth(s);
+		int k2 = Restyle.width(s);
 		if (k2 > 157) {
-			s = this.mc.fontRendererObj.trimStringToWidth(s, 157 - this.mc.fontRendererObj.getStringWidth("..."))
-					+ "...";
+			s = Restyle.trim(s, 157 - Restyle.width("..."), false) + "...";
 		}
 
-		this.mc.fontRendererObj.drawStringWithShadow(s, (float) (i + 32 + 2), (float) (j + 1), 16777215);
+		Restyle.text(s, i + 32 + 4, j + 1, 16777215);
 		List list = this.mc.fontRendererObj.listFormattedStringToWidth(s1, 157);
 
 		for (int j2 = 0; j2 < 2 && j2 < list.size(); ++j2) {
-			this.mc.fontRendererObj.drawStringWithShadow((String) list.get(j2), (float) (i + 32 + 2),
-					(float) (j + 12 + 10 * j2), 8421504);
+			Restyle.text((String) list.get(j2), i + 32 + 4, j + 12 + 10 * j2, 0xA0A0A0);
 		}
 
 	}

@@ -1,14 +1,15 @@
 package net.minecraft.client.gui;
 
-import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.*;
-
 import net.lax1dude.eaglercraft.v1_8.Mouse;
 import net.lax1dude.eaglercraft.v1_8.internal.EnumCursorType;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.util.ResourceLocation;
+import reflex.client.feature.gui.Restyle;
+import velour.base.motion.Animation;
+import velour.base.motion.Follow;
+import velour.v2.theme.Style;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -42,6 +43,8 @@ public class GuiButton extends Gui {
 	public boolean visible;
 	protected boolean hovered;
 	public float fontScale = 1.0f;
+	private final Animation glow = Style.slide();
+	private Follow slide;
 
 	public GuiButton(int buttonId, int x, int y, String buttonText) {
 		this(buttonId, x, y, 200, 20, buttonText);
@@ -81,45 +84,31 @@ public class GuiButton extends Gui {
 	 */
 	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
 		if (this.visible) {
-			FontRenderer fontrenderer = mc.fontRendererObj;
-			mc.getTextureManager().bindTexture(buttonTextures);
-			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-			this.hovered = mouseX >= this.xPosition && mouseY >= this.yPosition && mouseX < this.xPosition + this.width
-					&& mouseY < this.yPosition + this.height;
-			if (this.enabled && this.hovered) {
-				Mouse.showCursor(EnumCursorType.HAND);
-			}
-			int i = this.getHoverState(this.hovered);
-			GlStateManager.enableBlend();
-			GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
-			GlStateManager.blendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-			this.drawTexturedModalRect(this.xPosition, this.yPosition, 0, 46 + i * 20, this.width / 2, this.height);
-			this.drawTexturedModalRect(this.xPosition + this.width / 2, this.yPosition, 200 - this.width / 2,
-					46 + i * 20, this.width / 2, this.height);
-			this.mouseDragged(mc, mouseX, mouseY);
-			int j = 14737632;
-			if (!this.enabled) {
-				j = 10526880;
-			} else if (this.hovered) {
-				j = 16777120;
-			}
-
-			if (fontScale == 1.0f) {
-				this.drawCenteredString(fontrenderer, this.displayString, this.xPosition + this.width / 2,
-						this.yPosition + (this.height - 8) / 2, j);
-			} else {
-				float xScale = fontScale;
-				float yScale = 1.0f + (fontScale - 1.0f) * 0.7f;
-				float strWidth = fontrenderer.getStringWidth(displayString) / xScale;
-				GlStateManager.pushMatrix();
-				GlStateManager.translate(this.xPosition + this.width / 2,
-						this.yPosition + (this.height - 8 * yScale) / 2, 1.0f);
-				GlStateManager.scale(xScale, yScale, 1.0f);
-				GlStateManager.translate(-strWidth * 0.5f * xScale, 0.0f, 0.0f);
-				fontrenderer.drawStringWithShadow(displayString, 0, 0, j);
-				GlStateManager.popMatrix();
-			}
+			this.drawBox(mc, mouseX, mouseY);
+			boolean slider = this.isSliderTouchEvents() && this.enabled;
+			Restyle.label(this.displayString, this.xPosition + this.width / 2.0,
+					this.yPosition + this.height / 2.0 - (slider ? 6.5 : 3.5), this.width - 8, this.enabled);
 		}
+	}
+
+	protected void drawBox(Minecraft mc, int mouseX, int mouseY) {
+		this.hovered = mouseX >= this.xPosition && mouseY >= this.yPosition && mouseX < this.xPosition + this.width
+				&& mouseY < this.yPosition + this.height;
+		if (this.enabled && this.hovered) {
+			Mouse.showCursor(EnumCursorType.HAND);
+		}
+		this.glow.to(this.enabled && this.hovered ? 1 : 0);
+		Restyle.box(this.xPosition, this.yPosition, this.width, this.height, this.glow.get(), this.enabled);
+		this.mouseDragged(mc, mouseX, mouseY);
+	}
+
+	protected void drawSlider(double value) {
+		if (this.slide == null) {
+			this.slide = Style.chase();
+			this.slide.set(value);
+		}
+		this.slide.to(value);
+		Restyle.track(this.xPosition, this.yPosition, this.width, this.height, this.slide.get(), this.glow.get());
 	}
 
 	/**+

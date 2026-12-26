@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.util.MathHelper;
+import reflex.client.feature.gui.Restyle;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -429,9 +430,8 @@ public class GuiTextField extends Gui {
 				i -= 4;
 			}
 
-			String s = this.fontRendererInstance.trimStringToWidth(this.text.substring(this.lineScrollOffset),
-					this.getWidth());
-			this.setCursorPosition(this.fontRendererInstance.trimStringToWidth(s, i).length() + this.lineScrollOffset);
+			String s = this.trim(this.text.substring(this.lineScrollOffset), this.getWidth(), false);
+			this.setCursorPosition(this.trim(s, i, false).length() + this.lineScrollOffset);
 		}
 
 	}
@@ -442,17 +442,13 @@ public class GuiTextField extends Gui {
 	public void drawTextBox() {
 		if (this.getVisible()) {
 			if (this.getEnableBackgroundDrawing()) {
-				drawRect(this.xPosition - 1, this.yPosition - 1, this.xPosition + this.width + 1,
-						this.yPosition + this.height + 1, -6250336);
-				drawRect(this.xPosition, this.yPosition, this.xPosition + this.width, this.yPosition + this.height,
-						-16777216);
+				Restyle.field(this.xPosition, this.yPosition, this.width, this.height, this.isFocused, this.isEnabled);
 			}
 
 			int i = this.isEnabled ? this.enabledColor : this.disabledColor;
 			int j = this.cursorPosition - this.lineScrollOffset;
 			int k = this.selectionEnd - this.lineScrollOffset;
-			String s = this.fontRendererInstance.trimStringToWidth(this.text.substring(this.lineScrollOffset),
-					this.getWidth());
+			String s = this.trim(this.text.substring(this.lineScrollOffset), this.getWidth(), false);
 			boolean flag = j >= 0 && j <= s.length();
 			boolean flag1 = this.isFocused && this.cursorCounter / 6 % 2 == 0 && flag;
 			int l = this.enableBackgroundDrawing ? this.xPosition + 4 : this.xPosition;
@@ -464,7 +460,7 @@ public class GuiTextField extends Gui {
 
 			if (s.length() > 0) {
 				String s1 = flag ? s.substring(0, j) : s;
-				j1 = this.fontRendererInstance.drawStringWithShadow(s1, (float) l, (float) i1, i);
+				j1 = this.drawText(s1, l, i1, i);
 			}
 
 			boolean flag2 = this.cursorPosition < this.text.length() || this.text.length() >= this.getMaxStringLength();
@@ -477,23 +473,37 @@ public class GuiTextField extends Gui {
 			}
 
 			if (s.length() > 0 && flag && j < s.length()) {
-				j1 = this.fontRendererInstance.drawStringWithShadow(s.substring(j), (float) j1, (float) i1, i);
+				j1 = this.drawText(s.substring(j), j1, i1, i);
 			}
 
 			if (flag1) {
-				if (flag2) {
+				if (flag2 || this.enableBackgroundDrawing) {
 					Gui.drawRect(k1, i1 - 1, k1 + 1, i1 + 1 + this.fontRendererInstance.FONT_HEIGHT, -3092272);
 				} else {
-					this.fontRendererInstance.drawStringWithShadow("_", (float) k1, (float) i1, i);
+					this.drawText("_", k1, i1, i);
 				}
 			}
 
 			if (k != j) {
-				int l1 = l + this.fontRendererInstance.getStringWidth(s.substring(0, k));
+				int l1 = l + this.widthOf(s.substring(0, k));
 				this.drawCursorVertical(k1, i1 - 1, l1 - 1, i1 + 1 + this.fontRendererInstance.FONT_HEIGHT);
 			}
 
 		}
+	}
+
+	private String trim(String part, int room, boolean fromEnd) {
+		return this.enableBackgroundDrawing ? Restyle.trim(part, room, fromEnd)
+				: this.fontRendererInstance.trimStringToWidth(part, room, fromEnd);
+	}
+
+	private int widthOf(String part) {
+		return this.enableBackgroundDrawing ? Restyle.width(part) : this.fontRendererInstance.getStringWidth(part);
+	}
+
+	private int drawText(String part, int x, int y, int color) {
+		return this.enableBackgroundDrawing ? (int) Math.ceil(Restyle.text(part, x, y, color)) + 1
+				: this.fontRendererInstance.drawStringWithShadow(part, (float) x, (float) y, color);
 	}
 
 	/**+
@@ -644,10 +654,10 @@ public class GuiTextField extends Gui {
 			}
 
 			int j = this.getWidth();
-			String s = this.fontRendererInstance.trimStringToWidth(this.text.substring(this.lineScrollOffset), j);
+			String s = this.trim(this.text.substring(this.lineScrollOffset), j, false);
 			int k = s.length() + this.lineScrollOffset;
 			if (parInt1 == this.lineScrollOffset) {
-				this.lineScrollOffset -= this.fontRendererInstance.trimStringToWidth(this.text, j, true).length();
+				this.lineScrollOffset -= this.trim(this.text, j, true).length();
 			}
 
 			if (parInt1 > k) {

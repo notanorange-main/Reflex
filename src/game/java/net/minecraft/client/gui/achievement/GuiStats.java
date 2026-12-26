@@ -30,6 +30,7 @@ import net.minecraft.stats.StatCrafting;
 import net.minecraft.stats.StatFileWriter;
 import net.minecraft.stats.StatList;
 import net.minecraft.util.ResourceLocation;
+import reflex.client.feature.gui.Restyle;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -342,12 +343,12 @@ public class GuiStats extends GuiScreen implements IProgressMeter {
 			if (parStatBase != null) {
 				String s = parStatBase.format(GuiStats.this.field_146546_t.readStat(parStatBase));
 				GuiStats.this.drawString(GuiStats.this.fontRendererObj, s,
-						parInt1 - GuiStats.this.fontRendererObj.getStringWidth(s), parInt2 + 5,
+						parInt1 - Restyle.width(s), parInt2 + 5,
 						parFlag ? 16777215 : 9474192);
 			} else {
 				String s1 = "-";
 				GuiStats.this.drawString(GuiStats.this.fontRendererObj, s1,
-						parInt1 - GuiStats.this.fontRendererObj.getStringWidth(s1), parInt2 + 5,
+						parInt1 - Restyle.width(s1), parInt2 + 5,
 						parFlag ? 16777215 : 9474192);
 			}
 
@@ -382,10 +383,10 @@ public class GuiStats extends GuiScreen implements IProgressMeter {
 					if (s.length() > 0) {
 						int i1 = i + 12;
 						int j1 = j - 12;
-						int k1 = GuiStats.this.fontRendererObj.getStringWidth(s);
+						int k1 = Restyle.width(s);
 						GuiStats.this.drawGradientRect(i1 - 3, j1 - 3, i1 + k1 + 3, j1 + 8 + 3, -1073741824,
 								-1073741824);
-						GuiStats.this.fontRendererObj.drawStringWithShadow(s, (float) i1, (float) j1, -1);
+						Restyle.text(s, i1, j1, -1);
 					}
 				}
 
@@ -401,9 +402,9 @@ public class GuiStats extends GuiScreen implements IProgressMeter {
 				if (s1.length() > 0) {
 					int i = parInt1 + 12;
 					int j = parInt2 - 12;
-					int k = GuiStats.this.fontRendererObj.getStringWidth(s1);
+					int k = Restyle.width(s1);
 					GuiStats.this.drawGradientRect(i - 3, j - 3, i + k + 3, j + 8 + 3, -1073741824, -1073741824);
-					GuiStats.this.fontRendererObj.drawStringWithShadow(s1, (float) i, (float) j, -1);
+					Restyle.text(s1, i, j, -1);
 				}
 
 			}
@@ -554,7 +555,7 @@ public class GuiStats extends GuiScreen implements IProgressMeter {
 					k + 1, i % 2 == 0 ? 16777215 : 9474192);
 			String s = statbase.format(GuiStats.this.field_146546_t.readStat(statbase));
 			GuiStats.this.drawString(GuiStats.this.fontRendererObj, s,
-					j + 2 + 213 - GuiStats.this.fontRendererObj.getStringWidth(s), k + 1,
+					j + 2 + 213 - Restyle.width(s), k + 1,
 					i % 2 == 0 ? 16777215 : 9474192);
 		}
 	}

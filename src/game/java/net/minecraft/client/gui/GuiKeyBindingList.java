@@ -9,6 +9,7 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.EnumChatFormatting;
+import reflex.client.feature.gui.Restyle;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -88,16 +89,13 @@ public class GuiKeyBindingList extends GuiListExtended {
 
 	public class CategoryEntry implements GuiListExtended.IGuiListEntry {
 		private final String labelText;
-		private final int labelWidth;
 
 		public CategoryEntry(String parString1) {
 			this.labelText = I18n.format(parString1, new Object[0]);
-			this.labelWidth = GuiKeyBindingList.this.mc.fontRendererObj.getStringWidth(this.labelText);
 		}
 
 		public void drawEntry(int var1, int var2, int i, int var4, int j, int var6, int var7, boolean var8) {
-			GuiKeyBindingList.this.mc.fontRendererObj.drawString(this.labelText,
-					GuiKeyBindingList.this.mc.currentScreen.width / 2 - this.labelWidth / 2,
+			Restyle.centered(this.labelText, GuiKeyBindingList.this.mc.currentScreen.width / 2.0,
 					i + j - GuiKeyBindingList.this.mc.fontRendererObj.FONT_HEIGHT - 1, 16777215);
 		}
 
@@ -121,14 +119,14 @@ public class GuiKeyBindingList extends GuiListExtended {
 		private KeyEntry(KeyBinding parKeyBinding) {
 			this.keybinding = parKeyBinding;
 			this.keyDesc = I18n.format(parKeyBinding.getKeyDescription(), new Object[0]);
-			this.btnChangeKeyBinding = new GuiButton(0, 0, 0, 75, 20,
+			this.btnChangeKeyBinding = new GuiButton(0, 0, 0, 75, 18,
 					I18n.format(parKeyBinding.getKeyDescription(), new Object[0]));
-			this.btnReset = new GuiButton(0, 0, 0, 50, 20, I18n.format("controls.reset", new Object[0]));
+			this.btnReset = new GuiButton(0, 0, 0, 50, 18, I18n.format("controls.reset", new Object[0]));
 		}
 
 		public void drawEntry(int var1, int i, int j, int var4, int k, int l, int i1, boolean var8) {
 			boolean flag = GuiKeyBindingList.this.field_148191_k.buttonId == this.keybinding;
-			GuiKeyBindingList.this.mc.fontRendererObj.drawString(this.keyDesc,
+			Restyle.text(this.keyDesc,
 					i + 90 - GuiKeyBindingList.this.maxListLabelWidth,
 					j + k / 2 - GuiKeyBindingList.this.mc.fontRendererObj.FONT_HEIGHT / 2, 16777215);
 			this.btnReset.xPosition = i + 190;

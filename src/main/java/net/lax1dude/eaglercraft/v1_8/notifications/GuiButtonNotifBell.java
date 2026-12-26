@@ -16,16 +16,15 @@
 
 package net.lax1dude.eaglercraft.v1_8.notifications;
 
-import net.lax1dude.eaglercraft.v1_8.Mouse;
-import net.lax1dude.eaglercraft.v1_8.internal.EnumCursorType;
-import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.util.ResourceLocation;
+import reflex.client.feature.gui.Restyle;
+import velour.base.draw.Rects;
+import velour.base.svg.Svg;
 
 public class GuiButtonNotifBell extends GuiButton {
 
-	private static final ResourceLocation eaglerTextures = new ResourceLocation("eagler:gui/eagler_gui.png");
+	private static final Svg BELL = new Svg("bell", false);
 
 	private int unread = 0;
 
@@ -39,31 +38,13 @@ public class GuiButtonNotifBell extends GuiButton {
 
 	public void drawButton(Minecraft minecraft, int i, int j) {
 		if (this.visible) {
-			minecraft.getTextureManager().bindTexture(eaglerTextures);
-			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-			boolean flag = i >= this.xPosition && j >= this.yPosition && i < this.xPosition + this.width
-					&& j < this.yPosition + this.height;
-			int k = 0;
-			int c = 14737632;
-			if (flag) {
-				k += this.height;
-				c = 16777120;
-				Mouse.showCursor(EnumCursorType.HAND);
-			}
-
-			drawTexturedModalRect(xPosition, yPosition, unread > 0 ? 116 : 136, k, width, height);
-			
-			if(unread > 0) {
-				GlStateManager.pushMatrix();
-				GlStateManager.translate(xPosition + 15.5f, yPosition + 11.0f, 0.0f);
-				if(unread >= 10) {
-					GlStateManager.translate(0.0f, 1.0f, 0.0f);
-					GlStateManager.scale(0.5f, 0.5f, 0.5f);
-				}else {
-					GlStateManager.scale(0.75f, 0.75f, 0.75f);
-				}
-				drawCenteredString(minecraft.fontRendererObj, Integer.toString(unread), 0, 0, c);
-				GlStateManager.popMatrix();
+			this.drawBox(minecraft, i, j);
+			Restyle.icon(BELL, this.xPosition, this.yPosition, this.width, this.height, this.enabled);
+			if (unread > 0) {
+				String count = unread > 99 ? "99" : Integer.toString(unread);
+				int wide = Restyle.width(count) + 4;
+				Rects.rounded(this.xPosition + this.width - wide + 3, this.yPosition - 3, wide, 10, 5, 0xFFD8404F);
+				Restyle.centered(count, this.xPosition + this.width - wide / 2.0 + 3, this.yPosition - 2, 0xFFFFFF);
 			}
 		}
 	}

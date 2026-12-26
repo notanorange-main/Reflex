@@ -16,15 +16,11 @@
 
 package net.lax1dude.eaglercraft.v1_8.minecraft;
 
-import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.*;
-
-import net.lax1dude.eaglercraft.v1_8.Mouse;
-import net.lax1dude.eaglercraft.v1_8.internal.EnumCursorType;
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.util.ResourceLocation;
+import reflex.client.feature.gui.Restyle;
 
 public class GuiButtonWithStupidIcons extends GuiButton {
 
@@ -79,34 +75,17 @@ public class GuiButtonWithStupidIcons extends GuiButton {
 
 	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
 		if (this.visible) {
-			FontRenderer fontrenderer = mc.fontRendererObj;
-			mc.getTextureManager().bindTexture(buttonTextures);
-			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-			this.hovered = mouseX >= this.xPosition && mouseY >= this.yPosition && mouseX < this.xPosition + this.width
-					&& mouseY < this.yPosition + this.height;
-			if (this.enabled && this.hovered) {
-				Mouse.showCursor(EnumCursorType.HAND);
+			if (leftIcon == null && rightIcon == null) {
+				super.drawButton(mc, mouseX, mouseY);
+				return;
 			}
-			int i = this.getHoverState(this.hovered);
-			GlStateManager.enableBlend();
-			GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
-			GlStateManager.blendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-			this.drawTexturedModalRect(this.xPosition, this.yPosition, 0, 46 + i * 20, this.width / 2, this.height);
-			this.drawTexturedModalRect(this.xPosition + this.width / 2, this.yPosition, 200 - this.width / 2,
-					46 + i * 20, this.width / 2, this.height);
-			this.mouseDragged(mc, mouseX, mouseY);
-			int j = 14737632;
-			if (!this.enabled) {
-				j = 10526880;
-			} else if (this.hovered) {
-				j = 16777120;
-			}
-
-			int strWidth = fontrenderer.getStringWidth(displayString);
+			this.drawBox(mc, mouseX, mouseY);
+			int strWidth = Restyle.width(displayString);
 			int strWidthAdj = strWidth - (leftIcon != null ? (int) (16 * leftIconAspect) : 0)
 					+ (rightIcon != null ? (int) (16 * rightIconAspect) : 0);
-			this.drawString(fontrenderer, this.displayString, this.xPosition + (this.width - strWidthAdj) / 2,
-					this.yPosition + (this.height - 8) / 2, j);
+			Restyle.label(this.displayString, this.xPosition + (this.width - strWidthAdj) / 2 + strWidth / 2.0,
+					this.yPosition + this.height / 2.0 - 3.5, this.width, this.enabled);
+			GlStateManager.enableBlend();
 			if(leftIcon != null) {
 				GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
 				mc.getTextureManager().bindTexture(leftIcon);

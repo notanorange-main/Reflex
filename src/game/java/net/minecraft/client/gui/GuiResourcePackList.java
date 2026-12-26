@@ -5,7 +5,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.resources.ResourcePackListEntry;
-import net.minecraft.util.EnumChatFormatting;
+import reflex.client.feature.gui.Restyle;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -43,9 +43,7 @@ public abstract class GuiResourcePackList extends GuiListExtended {
 	 * Handles drawing a list's header row.
 	 */
 	protected void drawListHeader(int i, int j, Tessellator var3) {
-		String s = EnumChatFormatting.UNDERLINE + "" + EnumChatFormatting.BOLD + this.getListHeader();
-		this.mc.fontRendererObj.drawString(s, i + this.width / 2 - this.mc.fontRendererObj.getStringWidth(s) / 2,
-				Math.min(this.top + 3, j), 16777215);
+		Restyle.centered(this.getListHeader(), i + this.width / 2.0, Math.min(this.top + 3, j), 16777215);
 	}
 
 	protected abstract String getListHeader();

@@ -13,8 +13,9 @@ import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.MathHelper;
+import reflex.client.feature.gui.Restyle;
+import velour.base.draw.Clip;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -217,33 +218,11 @@ public abstract class GuiSlot {
 			this.mouseY = mouseYIn;
 			this.drawBackground();
 			int i = this.getScrollBarX();
-			int j = i + 6;
 			this.bindAmountScrolled();
 			GlStateManager.disableLighting();
 			GlStateManager.disableFog();
 			Tessellator tessellator = Tessellator.getInstance();
-			WorldRenderer worldrenderer = tessellator.getWorldRenderer();
-			this.mc.getTextureManager().bindTexture(Gui.optionsBackground);
-			GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-			float f = 32.0F;
-			worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-			worldrenderer.pos((double) this.left, (double) this.bottom, 0.0D)
-					.tex((double) ((float) this.left / f),
-							(double) ((float) (this.bottom + (int) this.amountScrolled) / f))
-					.color(32, 32, 32, 255).endVertex();
-			worldrenderer.pos((double) this.right, (double) this.bottom, 0.0D)
-					.tex((double) ((float) this.right / f),
-							(double) ((float) (this.bottom + (int) this.amountScrolled) / f))
-					.color(32, 32, 32, 255).endVertex();
-			worldrenderer.pos((double) this.right, (double) this.top, 0.0D)
-					.tex((double) ((float) this.right / f),
-							(double) ((float) (this.top + (int) this.amountScrolled) / f))
-					.color(32, 32, 32, 255).endVertex();
-			worldrenderer.pos((double) this.left, (double) this.top, 0.0D)
-					.tex((double) ((float) this.left / f),
-							(double) ((float) (this.top + (int) this.amountScrolled) / f))
-					.color(32, 32, 32, 255).endVertex();
-			tessellator.draw();
+			Clip.start(this.left, this.top, this.width, this.bottom - this.top);
 			int k = this.left + this.width / 2 - this.getListWidth() / 2 + 2;
 			int l = this.top + 4 - (int) this.amountScrolled;
 			if (this.hasListHeader) {
@@ -251,35 +230,8 @@ public abstract class GuiSlot {
 			}
 
 			this.drawSelectionBox(k, l, mouseXIn, mouseYIn, this.getSize());
+			Clip.stop();
 			GlStateManager.disableDepth();
-			byte b0 = 4;
-			this.overlayBackground(0, this.top, 255, 255);
-			this.overlayBackground(this.bottom, this.height, 255, 255);
-			GlStateManager.enableBlend();
-			GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 0, 1);
-			GlStateManager.disableAlpha();
-			GlStateManager.shadeModel(GL_SMOOTH);
-			GlStateManager.disableTexture2D();
-			worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-			worldrenderer.pos((double) this.left, (double) (this.top + b0), 0.0D).tex(0.0D, 1.0D).color(0, 0, 0, 0)
-					.endVertex();
-			worldrenderer.pos((double) this.right, (double) (this.top + b0), 0.0D).tex(1.0D, 1.0D).color(0, 0, 0, 0)
-					.endVertex();
-			worldrenderer.pos((double) this.right, (double) this.top, 0.0D).tex(1.0D, 0.0D).color(0, 0, 0, 255)
-					.endVertex();
-			worldrenderer.pos((double) this.left, (double) this.top, 0.0D).tex(0.0D, 0.0D).color(0, 0, 0, 255)
-					.endVertex();
-			tessellator.draw();
-			worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-			worldrenderer.pos((double) this.left, (double) this.bottom, 0.0D).tex(0.0D, 1.0D).color(0, 0, 0, 255)
-					.endVertex();
-			worldrenderer.pos((double) this.right, (double) this.bottom, 0.0D).tex(1.0D, 1.0D).color(0, 0, 0, 255)
-					.endVertex();
-			worldrenderer.pos((double) this.right, (double) (this.bottom - b0), 0.0D).tex(1.0D, 0.0D).color(0, 0, 0, 0)
-					.endVertex();
-			worldrenderer.pos((double) this.left, (double) (this.bottom - b0), 0.0D).tex(0.0D, 0.0D).color(0, 0, 0, 0)
-					.endVertex();
-			tessellator.draw();
 			int i1 = this.func_148135_f();
 			if (i1 > 0) {
 				int j1 = (this.bottom - this.top) * (this.bottom - this.top) / this.getContentHeight();
@@ -289,31 +241,7 @@ public abstract class GuiSlot {
 					k1 = this.top;
 				}
 
-				worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-				worldrenderer.pos((double) i, (double) this.bottom, 0.0D).tex(0.0D, 1.0D).color(0, 0, 0, 255)
-						.endVertex();
-				worldrenderer.pos((double) j, (double) this.bottom, 0.0D).tex(1.0D, 1.0D).color(0, 0, 0, 255)
-						.endVertex();
-				worldrenderer.pos((double) j, (double) this.top, 0.0D).tex(1.0D, 0.0D).color(0, 0, 0, 255).endVertex();
-				worldrenderer.pos((double) i, (double) this.top, 0.0D).tex(0.0D, 0.0D).color(0, 0, 0, 255).endVertex();
-				tessellator.draw();
-				worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-				worldrenderer.pos((double) i, (double) (k1 + j1), 0.0D).tex(0.0D, 1.0D).color(128, 128, 128, 255)
-						.endVertex();
-				worldrenderer.pos((double) j, (double) (k1 + j1), 0.0D).tex(1.0D, 1.0D).color(128, 128, 128, 255)
-						.endVertex();
-				worldrenderer.pos((double) j, (double) k1, 0.0D).tex(1.0D, 0.0D).color(128, 128, 128, 255).endVertex();
-				worldrenderer.pos((double) i, (double) k1, 0.0D).tex(0.0D, 0.0D).color(128, 128, 128, 255).endVertex();
-				tessellator.draw();
-				worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-				worldrenderer.pos((double) i, (double) (k1 + j1 - 1), 0.0D).tex(0.0D, 1.0D).color(192, 192, 192, 255)
-						.endVertex();
-				worldrenderer.pos((double) (j - 1), (double) (k1 + j1 - 1), 0.0D).tex(1.0D, 1.0D)
-						.color(192, 192, 192, 255).endVertex();
-				worldrenderer.pos((double) (j - 1), (double) k1, 0.0D).tex(1.0D, 0.0D).color(192, 192, 192, 255)
-						.endVertex();
-				worldrenderer.pos((double) i, (double) k1, 0.0D).tex(0.0D, 0.0D).color(192, 192, 192, 255).endVertex();
-				tessellator.draw();
+				Restyle.scrollBar(i, this.top + 2, this.bottom - this.top - 4, k1, j1);
 			}
 
 			this.func_148142_b(mouseXIn, mouseYIn);
@@ -434,9 +362,6 @@ public abstract class GuiSlot {
 	 * Draws the selection box around the selected slot element.
 	 */
 	protected void drawSelectionBox(int mouseXIn, int mouseYIn, int parInt3, int parInt4, int i) {
-		Tessellator tessellator = Tessellator.getInstance();
-		WorldRenderer worldrenderer = tessellator.getWorldRenderer();
-
 		for (int j = 0; j < i; ++j) {
 			int k = mouseYIn + j * this.slotHeight + this.headerPadding;
 			int l = this.slotHeight - 4;
@@ -447,27 +372,7 @@ public abstract class GuiSlot {
 			if (this.showSelectionBox && this.isSelected(j)) {
 				int i1 = this.left + (this.width / 2 - this.getListWidth() / 2);
 				int j1 = this.left + this.width / 2 + this.getListWidth() / 2;
-				GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-				GlStateManager.disableTexture2D();
-				worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-				worldrenderer.pos((double) i1, (double) (k + l + 2), 0.0D).tex(0.0D, 1.0D).color(128, 128, 128, 255)
-						.endVertex();
-				worldrenderer.pos((double) j1, (double) (k + l + 2), 0.0D).tex(1.0D, 1.0D).color(128, 128, 128, 255)
-						.endVertex();
-				worldrenderer.pos((double) j1, (double) (k - 2), 0.0D).tex(1.0D, 0.0D).color(128, 128, 128, 255)
-						.endVertex();
-				worldrenderer.pos((double) i1, (double) (k - 2), 0.0D).tex(0.0D, 0.0D).color(128, 128, 128, 255)
-						.endVertex();
-				worldrenderer.pos((double) (i1 + 1), (double) (k + l + 1), 0.0D).tex(0.0D, 1.0D).color(0, 0, 0, 255)
-						.endVertex();
-				worldrenderer.pos((double) (j1 - 1), (double) (k + l + 1), 0.0D).tex(1.0D, 1.0D).color(0, 0, 0, 255)
-						.endVertex();
-				worldrenderer.pos((double) (j1 - 1), (double) (k - 1), 0.0D).tex(1.0D, 0.0D).color(0, 0, 0, 255)
-						.endVertex();
-				worldrenderer.pos((double) (i1 + 1), (double) (k - 1), 0.0D).tex(0.0D, 0.0D).color(0, 0, 0, 255)
-						.endVertex();
-				tessellator.draw();
-				GlStateManager.enableTexture2D();
+				Restyle.picked(i1, k - 2, j1 - i1, l + 4);
 				if (parInt3 >= i1 && parInt3 <= j1 && parInt4 >= k - 2 && parInt4 <= k + l + 1) {
 					Mouse.showCursor(EnumCursorType.HAND);
 				}
@@ -486,29 +391,6 @@ public abstract class GuiSlot {
 
 	protected int getScrollBarX() {
 		return this.width / 2 + 124;
-	}
-
-	/**+
-	 * Overlays the background to hide scrolled items
-	 */
-	protected void overlayBackground(int startY, int endY, int startAlpha, int endAlpha) {
-		Tessellator tessellator = Tessellator.getInstance();
-		WorldRenderer worldrenderer = tessellator.getWorldRenderer();
-		this.mc.getTextureManager().bindTexture(Gui.optionsBackground);
-		GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-		float f = 32.0F;
-		worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-		worldrenderer.pos((double) this.left, (double) endY, 0.0D).tex(0.0D, (double) ((float) endY / 32.0F))
-				.color(64, 64, 64, endAlpha).endVertex();
-		worldrenderer.pos((double) (this.left + this.width), (double) endY, 0.0D)
-				.tex((double) ((float) this.width / 32.0F), (double) ((float) endY / 32.0F)).color(64, 64, 64, endAlpha)
-				.endVertex();
-		worldrenderer.pos((double) (this.left + this.width), (double) startY, 0.0D)
-				.tex((double) ((float) this.width / 32.0F), (double) ((float) startY / 32.0F))
-				.color(64, 64, 64, startAlpha).endVertex();
-		worldrenderer.pos((double) this.left, (double) startY, 0.0D).tex(0.0D, (double) ((float) startY / 32.0F))
-				.color(64, 64, 64, startAlpha).endVertex();
-		tessellator.draw();
 	}
 
 	/**+

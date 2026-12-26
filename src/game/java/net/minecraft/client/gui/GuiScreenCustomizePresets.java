@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.gen.ChunkProviderSettings;
+import reflex.client.feature.gui.Restyle;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -279,7 +280,7 @@ public class GuiScreenCustomizePresets extends GuiScreen {
 			GuiScreenCustomizePresets.Info guiscreencustomizepresets$info = (GuiScreenCustomizePresets.Info) GuiScreenCustomizePresets.field_175310_f
 					.get(i);
 			this.func_178051_a(j, k, guiscreencustomizepresets$info.field_178953_b);
-			GuiScreenCustomizePresets.this.fontRendererObj.drawString(guiscreencustomizepresets$info.field_178955_a,
+			Restyle.text(guiscreencustomizepresets$info.field_178955_a,
 					j + 32 + 10, k + 14, 16777215);
 		}
 	}

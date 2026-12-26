@@ -16,6 +16,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.gen.FlatGeneratorInfo;
 import net.minecraft.world.gen.FlatLayerInfo;
+import reflex.client.feature.gui.Restyle;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -244,7 +245,7 @@ public class GuiCreateFlatWorld extends GuiScreen {
 			}
 
 			this.func_148225_a(j, k, itemstack);
-			GuiCreateFlatWorld.this.fontRendererObj.drawString(s, j + 18 + 5, k + 3, 16777215);
+			Restyle.text(s, j + 18 + 5, k + 3, 16777215);
 			String s1;
 			if (i == 0) {
 				s1 = I18n.format("createWorld.customize.flat.layer.top",
@@ -257,8 +258,8 @@ public class GuiCreateFlatWorld extends GuiScreen {
 						new Object[] { Integer.valueOf(flatlayerinfo.getLayerCount()) });
 			}
 
-			GuiCreateFlatWorld.this.fontRendererObj.drawString(s1,
-					j + 2 + 213 - GuiCreateFlatWorld.this.fontRendererObj.getStringWidth(s1), k + 3, 16777215);
+			Restyle.text(s1,
+					j + 2 + 213 - Restyle.width(s1), k + 3, 16777215);
 		}
 
 		protected int getScrollBarX() {

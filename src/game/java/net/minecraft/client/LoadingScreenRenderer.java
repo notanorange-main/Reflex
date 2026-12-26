@@ -4,12 +4,12 @@ import static net.lax1dude.eaglercraft.v1_8.opengl.RealOpenGLEnums.*;
 
 import net.lax1dude.eaglercraft.v1_8.opengl.GlStateManager;
 import net.lax1dude.eaglercraft.v1_8.opengl.WorldRenderer;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.IProgressUpdate;
+import reflex.client.feature.gui.Restyle;
+import velour.base.draw.Rects;
+import velour.v2.theme.Palette;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -132,50 +132,21 @@ public class LoadingScreenRenderer implements IProgressUpdate {
 				GlStateManager.clear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 				GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
 
-				Tessellator tessellator = Tessellator.getInstance();
-				WorldRenderer worldrenderer = tessellator.getWorldRenderer();
-				this.mc.getTextureManager().bindTexture(Gui.optionsBackground);
-				float f = 32.0F;
-				worldrenderer.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-				worldrenderer.pos(0.0D, (double) l, 0.0D).tex(0.0D, (double) ((float) l / f)).color(64, 64, 64, 255)
-						.endVertex();
-				worldrenderer.pos((double) k, (double) l, 0.0D).tex((double) ((float) k / f), (double) ((float) l / f))
-						.color(64, 64, 64, 255).endVertex();
-				worldrenderer.pos((double) k, 0.0D, 0.0D).tex((double) ((float) k / f), 0.0D).color(64, 64, 64, 255)
-						.endVertex();
-				worldrenderer.pos(0.0D, 0.0D, 0.0D).tex(0.0D, 0.0D).color(64, 64, 64, 255).endVertex();
-				tessellator.draw();
+				Restyle.background(k, l);
 				if (progress >= 0) {
 					byte b0 = 100;
 					byte b1 = 2;
 					int i1 = k / 2 - b0 / 2;
 					int j1 = l / 2 + 16;
-					GlStateManager.disableTexture2D();
-					worldrenderer.begin(7, DefaultVertexFormats.POSITION_COLOR);
-					worldrenderer.pos((double) i1, (double) j1, 0.0D).color(128, 128, 128, 255).endVertex();
-					worldrenderer.pos((double) i1, (double) (j1 + b1), 0.0D).color(128, 128, 128, 255).endVertex();
-					worldrenderer.pos((double) (i1 + b0), (double) (j1 + b1), 0.0D).color(128, 128, 128, 255)
-							.endVertex();
-					worldrenderer.pos((double) (i1 + b0), (double) j1, 0.0D).color(128, 128, 128, 255).endVertex();
-					worldrenderer.pos((double) i1, (double) j1, 0.0D).color(128, 255, 128, 255).endVertex();
-					worldrenderer.pos((double) i1, (double) (j1 + b1), 0.0D).color(128, 255, 128, 255).endVertex();
-					worldrenderer.pos((double) (i1 + progress), (double) (j1 + b1), 0.0D).color(128, 255, 128, 255)
-							.endVertex();
-					worldrenderer.pos((double) (i1 + progress), (double) j1, 0.0D).color(128, 255, 128, 255)
-							.endVertex();
-					tessellator.draw();
-					GlStateManager.enableTexture2D();
+					Rects.rounded(i1, j1, b0, b1, 1, Palette.BOX_HOVER);
+					Rects.rounded(i1, j1, Math.min(b0, progress), b1, 1, Palette.ON);
 				}
 
 				GlStateManager.enableBlend();
 				GlStateManager.tryBlendFuncSeparate(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, 1, 0);
-				this.mc.fontRendererObj.drawStringWithShadow(this.currentlyDisplayedText,
-						(float) ((k - this.mc.fontRendererObj.getStringWidth(this.currentlyDisplayedText)) / 2),
-						(float) (l / 2 - 4 - 16), 16777215);
+				Restyle.centered(this.currentlyDisplayedText, k / 2.0, l / 2 - 4 - 16, 16777215);
 				if (this.message != null) {
-					this.mc.fontRendererObj.drawStringWithShadow(this.message,
-							(float) ((k - this.mc.fontRendererObj.getStringWidth(this.message)) / 2),
-							(float) (l / 2 - 4 + 8), 16777215);
+					Restyle.centered(this.message, k / 2.0, l / 2 - 4 + 8, 16777215);
 				}
 				this.mc.updateDisplay();
 			}

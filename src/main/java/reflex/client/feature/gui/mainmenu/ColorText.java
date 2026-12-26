@@ -11,12 +11,21 @@ import velour.base.color.Colors;
 import velour.base.font.Font;
 import velour.v2.theme.Fade;
 
-class ColorText {
+public class ColorText {
     private static final char MARK = '\u00A7';
 
     static void draw(Font font, String text, double x, double y, int room, int normal) {
-        text = text.trim();
+        line(font, text.trim(), x, y, room, normal);
+    }
+
+    public static double line(Font font, String text, double x, double y, double room, int normal) {
         FontRenderer pixels = Minecraft.getMinecraft().fontRendererObj;
+        if (foreign(text)) {
+            String shown = pixels.trimStringToWidth(text, (int) room);
+            pixels.drawString(shown, (int) Math.round(x), (int) y, Fade.color(normal));
+            return x + pixels.getStringWidth(shown);
+        }
+
         int color = normal;
         double end = x + room;
         int at = 0;
@@ -37,7 +46,7 @@ class ColorText {
             if (strange) {
                 int wide = pixels.getStringWidth(part);
                 if (x + wide > end) {
-                    return;
+                    return x;
                 }
                 pixels.drawString(part, (int) Math.round(x), (int) y, Fade.color(color));
                 x += wide;
@@ -45,12 +54,42 @@ class ColorText {
                 String shown = fit(font, part, end - x);
                 font.draw(shown, x, y, Fade.color(color));
                 if (shown.length() < part.length()) {
-                    return;
+                    return x;
                 }
                 x += font.width(part);
             }
             at = to;
         }
+        return x;
+    }
+
+    public static int width(Font font, String text) {
+        FontRenderer pixels = Minecraft.getMinecraft().fontRendererObj;
+        if (foreign(text)) {
+            return pixels.getStringWidth(text);
+        }
+        StringBuilder normal = new StringBuilder();
+        int wide = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char letter = text.charAt(i);
+            if (letter == MARK) {
+                i++;
+            } else if (letter > 255) {
+                wide += pixels.getStringWidth(String.valueOf(letter));
+            } else {
+                normal.append(letter);
+            }
+        }
+        return wide + font.width(normal.toString());
+    }
+
+    private static boolean foreign(String text) {
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) > 255 && Character.isLetter(text.charAt(i))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static String fit(Font font, String text, double room) {
