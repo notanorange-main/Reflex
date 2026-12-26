@@ -96,6 +96,8 @@ import reflex.client.feature.module.impl.blur.MotionBlurModule;
 import reflex.client.feature.module.impl.chat.SmoothChat;
 import reflex.client.feature.module.impl.hotbar.SmoothHotbarModule;
 import reflex.client.feature.module.impl.light.FullbrightModule;
+import reflex.client.feature.module.impl.look.FreelookModule;
+import reflex.client.feature.module.impl.look.SnaplookModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlide;
 import reflex.client.feature.module.impl.zoom.SmoothZoomModule;
@@ -903,6 +905,8 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			this.prevFrameTime = Minecraft.getSystemTime();
 		}
 
+		FreelookModule.tick();
+		SnaplookModule.tick();
 		if (this.mc.inGameHasFocus && flag) {
 			this.mc.mouseHelper.mouseXYChange();
 			float f = this.mc.gameSettings.mouseSensitivity * 0.6F + 0.2F;
@@ -924,11 +928,15 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 				this.smoothCamPartialTicks = parFloat1;
 				f2 = this.smoothCamFilterX * f4;
 				f3 = this.smoothCamFilterY * f4;
-				this.mc.thePlayer.setAngles(f2, f3 * (float) b0);
+				if (!FreelookModule.turn(f2, f3 * (float) b0)) {
+					this.mc.thePlayer.setAngles(f2, f3 * (float) b0);
+				}
 			} else {
 				this.smoothCamYaw = 0.0F;
 				this.smoothCamPitch = 0.0F;
-				this.mc.thePlayer.setAngles(f2, f3 * (float) b0);
+				if (!FreelookModule.turn(f2, f3 * (float) b0)) {
+					this.mc.thePlayer.setAngles(f2, f3 * (float) b0);
+				}
 			}
 		}
 
@@ -1135,6 +1143,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 		}
 
 		this.getMouseOver(partialTicks);
+		FreelookModule.startCamera(this.mc.getRenderViewEntity());
 
 		boolean fxaa = !this.mc.gameSettings.shaders
 				&& ((this.mc.gameSettings.fxaa == 0 && this.mc.gameSettings.fancyGraphics)
@@ -1199,6 +1208,7 @@ public class EntityRenderer implements IResourceManagerReloadListener {
 			}
 		}
 
+		FreelookModule.stopCamera();
 		if (fxaa) {
 			EffectPipelineFXAA.end();
 		}

@@ -37,6 +37,7 @@ import net.minecraft.scoreboard.Team;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.MathHelper;
 import reflex.client.feature.module.impl.hit.HitColorModule;
+import reflex.client.feature.module.impl.look.FreelookModule;
 
 /**+
  * This portion of EaglercraftX contains deobfuscated Minecraft 1.8 source code.
@@ -151,6 +152,7 @@ public abstract class RendererLivingEntity<T extends EntityLivingBase> extends R
 
 			float f9 = entitylivingbase.prevRotationPitch
 					+ (entitylivingbase.rotationPitch - entitylivingbase.prevRotationPitch) * f1;
+			f9 = FreelookModule.headPitch(entitylivingbase, f1, f9);
 			this.renderLivingAt(entitylivingbase, d0, d1, d2);
 			float f10 = this.handleRotationFloat(entitylivingbase, f1);
 			this.rotateCorpse(entitylivingbase, f10, f2, f1);

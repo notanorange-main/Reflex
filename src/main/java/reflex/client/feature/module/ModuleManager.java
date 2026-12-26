@@ -19,6 +19,8 @@ import reflex.client.feature.module.impl.chat.SmoothChatModule;
 import reflex.client.feature.module.impl.hit.HitColorModule;
 import reflex.client.feature.module.impl.hotbar.SmoothHotbarModule;
 import reflex.client.feature.module.impl.light.FullbrightModule;
+import reflex.client.feature.module.impl.look.FreelookModule;
+import reflex.client.feature.module.impl.look.SnaplookModule;
 import reflex.client.feature.module.impl.pacing.FramePacingModule;
 import reflex.client.feature.module.impl.sneak.SmoothSneak;
 import reflex.client.feature.module.impl.tab.TabSlideModule;
@@ -58,6 +60,8 @@ public class ModuleManager {
         register(new MenuBlurModule(), "Visual", "app-window");
         register(new FullbrightModule(), "Visual", "sun");
         register(new HitColorModule(), "Visual", "swords");
+        register(new FreelookModule(), "Visual", "rotate-3d");
+        register(new SnaplookModule(), "Visual", "camera");
         register(new SmoothZoomModule(), "Smooth", "zoom-in");
         register(new SmoothHotbarModule(), "Smooth", "rectangle-ellipsis");
         register(new FramePacingModule(), "FPS", "gauge");
