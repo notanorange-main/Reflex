@@ -24,8 +24,8 @@ import net.lax1dude.eaglercraft.v1_8.sp.ipc.IPCPacket1CIssueDetected;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.GuiSelectWorld;
 import net.minecraft.client.resources.I18n;
+import reflex.client.feature.gui.mainmenu.Worlds;
 
 public class GuiScreenIntegratedServerStartup extends GuiScreen {
 
@@ -70,7 +70,7 @@ public class GuiScreenIntegratedServerStartup extends GuiScreen {
 			if(crashReport != null) {
 				mc.displayGuiScreen(GuiScreenIntegratedServerBusy.createException(new GuiMainMenu(), "singleplayer.failed.notStarted", crashReport));
 			}else if(SingleplayerServerController.isIntegratedServerWorkerStarted()) {
-				GuiScreen cont = new GuiSelectWorld(backScreen);
+				GuiScreen cont = new Worlds(backScreen);
 				if(SingleplayerServerController.isRunningSingleThreadMode()) {
 					cont = new GuiScreenIntegratedServerFailed("singleplayer.failed.singleThreadWarning.1", "singleplayer.failed.singleThreadWarning.2", cont);
 				} else if (!EagRuntime.getConfiguration().isRamdiskMode()

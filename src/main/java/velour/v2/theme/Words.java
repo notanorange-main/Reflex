@@ -9,7 +9,7 @@ import velour.base.draw.Transform;
 import velour.base.font.Font;
 
 public class Words {
-    private static final Font FONT = new Font("inter", 8, 6.3);
+    public static final Font FONT = new Font("inter", 8, 6.3);
     private static final Font BIG = new Font("inter", 12, 9.4);
 
     public static void draw(String text, double x, double y, int color) {

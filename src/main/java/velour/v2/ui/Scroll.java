@@ -91,6 +91,10 @@ public class Scroll {
         wanted = Math.max(0, Math.min(most, wanted - amount * 30));
     }
 
+    public void show(int from, int tall) {
+        wanted = Math.max(0, Math.min(most, Math.max(from + tall - height, Math.min(wanted, from))));
+    }
+
     public void top() {
         wanted = 0;
         at.set(0);

@@ -22,6 +22,14 @@ public class Spot {
         return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
     }
 
+    public int left() {
+        return x;
+    }
+
+    public int top() {
+        return y;
+    }
+
     public double across(int mouseX, int edge) {
         return (mouseX - x - edge) / (double) (width - edge * 2);
     }

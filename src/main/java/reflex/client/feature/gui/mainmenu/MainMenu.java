@@ -20,7 +20,6 @@ import net.lax1dude.eaglercraft.v1_8.sp.gui.GuiScreenIntegratedServerStartup;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.audio.SoundCategory;
 import net.minecraft.client.gui.GuiMainMenu;
-import net.minecraft.client.gui.GuiMultiplayer;
 import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.ResourceLocation;
@@ -39,9 +38,9 @@ public class MainMenu extends GuiMainMenu {
     private static final Font FONT = new Font("inter", 8, 2.91);
 
     private static final String[] NAMES = { "Singleplayer", "Multiplayer", "Open Mods", "Settings" };
-    private static final int WIDE = 130;
-    private static final int TALL = 18;
-    private static final int GAP = 2;
+    private static final int WIDE = 160;
+    private static final int TALL = 20;
+    private static final int GAP = 3;
     private static final int PROFILE = NAMES.length;
     private static final int NEWS = PROFILE + 1;
 
@@ -162,7 +161,7 @@ public class MainMenu extends GuiMainMenu {
     }
 
     private int boxY(int index) {
-        return index < PROFILE ? height / 2 - 10 + (TALL + GAP) * Math.min(index, 2) : 6;
+        return index < PROFILE ? height / 2 - 16 + (TALL + GAP) * Math.min(index, 2) : 6;
     }
 
     private int boxWidth(int index) {
@@ -239,7 +238,7 @@ public class MainMenu extends GuiMainMenu {
         if (index == 0) {
             mc.displayGuiScreen(new GuiScreenIntegratedServerStartup(this));
         } else if (index == 1) {
-            GuiScreen servers = new GuiMultiplayer(this);
+            GuiScreen servers = new Servers(this);
             boolean warned = mc.gameSettings.hasShownProfanityFilter
                     || EagRuntime.getConfiguration().isForceProfanityFilter();
             mc.displayGuiScreen(warned ? servers : new GuiScreenContentWarning(servers));

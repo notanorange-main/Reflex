@@ -37,7 +37,7 @@ public class Intro {
     private static final int WHITE = 0xFFFFFFFF;
     private static final int LOTUS = 0xD9FFFFFF;
     private static final double BIG = 125;
-    private static final double SMALL = 46.5;
+    private static final double SMALL = 30;
 
     private final Svg big = new Svg("lotus", false);
     private final Svg small = new Svg("lotus", false);
@@ -150,7 +150,7 @@ public class Intro {
     public void draw(int width, int height, double see) {
         double home = clear();
         double y = -17 * out(part(open, 0.4, 0.9)) + 7 * smooth(part(pressed, DROP + 0.15, 1));
-        y += (-33.35 - y) * home;
+        y += (-43 - y) * home;
         double scale = 1 + (SMALL / BIG - 1) * home;
         flower(width / 2, height / 2.0 + y, scale, see);
 

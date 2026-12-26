@@ -1,4 +1,14 @@
 Dec 25
++ New multiplayer screen.
++ Search for your servers.
++ New singleplayer screen.
++ Search for your worlds.
+/ Bigger main menu buttons.
++ HUD library.
++ Custom text, boxes and buttons for your HUD.
++ Keystrokes, CPS and Coords mods.
++ Boss bar and Armor mods.
++ Change the HUD colors.
 + Added Anchoring to the HudEditor.
 + Added text displaying what the Hud component is aswell as snapping.
 + Added rectangles behind hud elements in the Hud Editor.

@@ -97,6 +97,7 @@ import net.minecraft.client.gui.GuiGameOver;
 import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.client.gui.GuiIngameMenu;
 import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.client.gui.GuiMultiplayer;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSleepMP;
 import net.minecraft.client.gui.ScaledResolution;
@@ -202,6 +203,7 @@ import net.optifine.Config;
 import reflex.client.Reflex;
 import reflex.client.feature.gui.mainmenu.Loading;
 import reflex.client.feature.gui.mainmenu.MainMenu;
+import reflex.client.feature.gui.mainmenu.Servers;
 import reflex.client.feature.module.impl.pacing.FramePacingModule;
 
 /**+
@@ -703,6 +705,9 @@ public class Minecraft implements IThreadListener {
 
 		if (guiScreenIn instanceof GuiMainMenu && !(guiScreenIn instanceof MainMenu) && !this.isDemo()) {
 			guiScreenIn = new MainMenu();
+		}
+		if (guiScreenIn instanceof GuiMultiplayer) {
+			guiScreenIn = new Servers(new MainMenu());
 		}
 
 		if (guiScreenIn instanceof GuiMainMenu) {

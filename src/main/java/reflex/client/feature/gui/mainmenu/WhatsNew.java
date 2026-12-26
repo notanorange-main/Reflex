@@ -5,6 +5,9 @@
 
 package reflex.client.feature.gui.mainmenu;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.lax1dude.eaglercraft.v1_8.EagRuntime;
 import velour.base.color.Colors;
 import velour.base.draw.Clip;
@@ -46,25 +49,55 @@ public class WhatsNew {
     private boolean dragging;
     private int dragY;
 
+    private double fromX = 4;
+    private double fromY = 6;
     private double left;
     private double top;
 
     public WhatsNew() {
         String text = EagRuntime.getResourceString("/assets/reflex/whatsnew.txt");
-        lines = text == null ? new String[0] : text.replace("\r", "").trim().split("\n+");
+        List<String> all = new ArrayList<String>();
+        if (text != null) {
+            for (String line : text.replace("\r", "").trim().split("\n+")) {
+                wrap(line, all);
+            }
+        }
+        lines = all.toArray(new String[0]);
         spots = new double[lines.length];
         for (int i = 0; i < lines.length; i++) {
-            if (date(i)) {
+            if (date(lines[i])) {
                 tall += i == 0 ? 6 : 12;
             }
+            if (lines[i].startsWith("  ")) {
+                tall -= 4;
+            }
             spots[i] = tall;
-            tall += date(i) ? 13 : ROW;
+            tall += date(lines[i]) ? 13 : ROW;
         }
         tall += 12;
     }
 
-    private boolean date(int i) {
-        return lines[i].length() < 2 || lines[i].charAt(1) != ' ' || "+-/".indexOf(lines[i].charAt(0)) < 0;
+    private static void wrap(String line, List<String> all) {
+        if (date(line)) {
+            all.add(line);
+            return;
+        }
+        String start = line.substring(0, 2);
+        String row = "";
+        for (String word : line.substring(2).split(" ")) {
+            String next = row.length() == 0 ? word : row + " " + word;
+            if (row.length() > 0 && FONT.width(next) > WIDE - 38) {
+                all.add(start + row);
+                start = "  ";
+                next = word;
+            }
+            row = next;
+        }
+        all.add(start + row);
+    }
+
+    private static boolean date(String line) {
+        return line.length() < 2 || line.charAt(1) != ' ' || "+-/ ".indexOf(line.charAt(0)) < 0;
     }
 
     public static int width() {
@@ -73,6 +106,11 @@ public class WhatsNew {
 
     public static void drawButton(double see) {
         FONT.draw(TITLE, 8, 14, Colors.fade(WHITE, see));
+    }
+
+    public void from(double x, double y) {
+        fromX = x;
+        fromY = y;
     }
 
     public void show(boolean on) {
@@ -115,8 +153,8 @@ public class WhatsNew {
         double a = Easing.IN_OUT.apply(Numbers.clamp(time / 0.72));
         double b = Easing.IN_OUT.apply(Numbers.clamp((time - 0.08) / 0.72));
         double see = Numbers.clamp(time * 5);
-        left = mix(4, (width - WIDE) / 2.0, a);
-        top = mix(6, (height - TALL) / 2.0, b);
+        left = mix(fromX, (width - WIDE) / 2.0, a);
+        top = mix(fromY, (height - TALL) / 2.0, b);
         double w = mix(width(), WIDE, a);
         double h = mix(16, TALL, b);
 
@@ -175,11 +213,13 @@ public class WhatsNew {
     }
 
     private void row(int i, double x, double y, double see) {
-        if (date(i)) {
+        if (date(lines[i])) {
             DATE.draw(lines[i], x, y, Colors.fade(WHITE, 0.65 * see));
             return;
         }
-        FONT.draw("[" + lines[i].charAt(0) + "]", x, y, Colors.fade(WHITE, 0.6 * see));
+        if (lines[i].charAt(0) != ' ') {
+            FONT.draw("[" + lines[i].charAt(0) + "]", x, y, Colors.fade(WHITE, 0.6 * see));
+        }
         FONT.draw(lines[i].substring(2), x + 14, y, Colors.fade(WHITE, see));
     }
 
