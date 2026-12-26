@@ -1,5 +1,6 @@
 wispcraft.js is Wispcraft by Mercury Workshop: https://github.com/MercuryWorkshop/wispcraft (commit 64077e4, ISC)
 Changed so only java:// servers go through it, everything else connects like normal.
+Also fixed the uuid it gives the game when youre signed in.
 
 It has epoxy-tls 2.1.19-1 built in: https://github.com/r58Playz/epoxy-tls (AGPL-3.0), license below.
 
