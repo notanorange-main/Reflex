@@ -1,4 +1,5 @@
 Dec 26
++ Wispcraft, join Java servers with java:// before the ip.
 + Freelook.
 + Snaplook.
 

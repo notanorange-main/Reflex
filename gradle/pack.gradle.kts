@@ -4,6 +4,7 @@ import java.util.zip.Deflater
 import java.util.zip.DeflaterOutputStream
 
 
+val wispcraft = rootProject.file("target_teavm_javascript/javascript/wispcraft.js")
 val letters = ('!'..'~').filter { it !in "<>&\"'\\`" }.take(85).joinToString("")
 
 fun base85(bytes: ByteArray): String {
@@ -52,6 +53,7 @@ tasks.matching { it.name.startsWith("make") && (it.name.endsWith("OfflineDownloa
 			if (html.contains("id=\"launch_assets\">\n\"data:")) {
 				html = pack(html, "launch_assets", "\n</script>", { Base64.getDecoder().decode(it.trim('"').substringAfter("base64,")) }, false)
 			}
+			html = html.replace("id=\"wispcraft\">", "id=\"wispcraft\">\n" + wispcraft.readText())
 			file.writeText(html)
 			println("${file.name}: ${before.length / 1000000} mb -> ${html.length / 1000000} mb")
 		}
