@@ -18,6 +18,8 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
  * any .ttf in assets/velour/fonts, always sharp cuz it makes the letters for ur gui scale
  */
 public class Font {
+    public static boolean on = true;
+
     private final String name;
     private final double size;
     private final double line;
@@ -36,6 +38,16 @@ public class Font {
     public void draw(String text, double x, double y, int color) {
         //cant even see it
         if (color >>> 24 < 4 || text.length() == 0) {
+            return;
+        }
+        if (!on) {
+            GlStateManager.enableBlend();
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(x, y + line - 7 * size / 8, 0);
+            GlStateManager.scale(size / 8, size / 8, 1);
+            Minecraft.getMinecraft().fontRendererObj.drawString(text, 0, 0, color);
+            GlStateManager.popMatrix();
+            GlStateManager.disableBlend();
             return;
         }
 
@@ -110,6 +122,9 @@ public class Font {
     }
 
     public int width(String text) {
+        if (!on) {
+            return (int) Math.ceil(Minecraft.getMinecraft().fontRendererObj.getStringWidth(text) * size / 8);
+        }
         load();
 
         int total = 0;

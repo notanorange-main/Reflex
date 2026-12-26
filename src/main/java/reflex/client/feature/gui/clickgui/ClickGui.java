@@ -28,6 +28,7 @@ import reflex.client.feature.module.setting.SwitchSetting;
 import velour.base.color.Colors;
 import velour.base.draw.Rects;
 import velour.base.effect.MenuBlur;
+import velour.base.font.Font;
 import velour.base.motion.Animation;
 import velour.base.svg.Svg;
 import velour.v2.theme.Fade;
@@ -57,7 +58,8 @@ public class ClickGui extends GuiScreen {
     private static final Setting layout = new Setting("Layout", "List", "Grid");
     private static final ColorSetting mainColor = new ColorSetting("Main color", 0xFFFFFFFF);
     private static final SwitchSetting blur = new SwitchSetting("Blur behind menu", true);
-    private static final List<Setting> OPTIONS = Arrays.asList(layout, mainColor, blur);
+    private static final SwitchSetting font = new SwitchSetting("Custom font", true);
+    private static final List<Setting> OPTIONS = Arrays.asList(layout, mainColor, blur, font);
     private static final Segments sort = new Segments("Normal", "Alphabetical", "On first");
 
     private static final Svg LOGO = new Svg("lotus", false);
@@ -138,6 +140,7 @@ public class ClickGui extends GuiScreen {
         }
 
         velour.v1.theme.Palette.WINE = mainColor.color();
+        Font.on = font.isOn();
         velour.v1.theme.Palette.WINE_HOVER = Colors.mix(velour.v1.theme.Palette.WINE, 0xFFFFFFFF, 0.16);
         drawBehind();
         clean();
@@ -589,6 +592,7 @@ public class ClickGui extends GuiScreen {
                 setting.set(value);
             }
         }
+        Font.on = font.isOn();
         if (key.equals("Sort")) {
             sort.set(value);
         }
